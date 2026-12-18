@@ -15,8 +15,9 @@ const warn = message => warnings.push(message);
 
 // 1. Project root stays clean. README.md, README.fa.md, .gitignore and .gitattributes are the public repository files.
 // ScreenShot/ is a local-only working folder (git-ignored); the published copies live in docs/screenshots/.
+// .git and .workbuddy-ai are tool folders that exist only in a working copy.
 const allowedRoot = new Set(['Start-RTL-Panel.cmd', 'Help.txt', 'app', 'docs', 'archive', 'Agent Harness Dir',
-  'README.md', 'README.fa.md', '.gitignore', '.gitattributes', 'ScreenShot', '.workbuddy-ai']);
+  'README.md', 'README.fa.md', '.gitignore', '.gitattributes', 'ScreenShot', '.workbuddy-ai', '.git']);
 for (const entry of readdirSync(root)) if (!allowedRoot.has(entry)) fail(`Root must stay clean: unexpected "${entry}" (allowed: ${[...allowedRoot].join(', ')}).`);
 
 // 2. Every harness has a page with the mandatory sections and a version-matrix row for its current revision.

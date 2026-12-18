@@ -9,7 +9,7 @@ The history does not say which agent produced which revision, so earlier revisio
 
 - **Harness / revision** none (landing pages, repository metadata, documentation cleanup, screenshots).
 - **Changed** Added root `README.md` (English) and `README.fa.md` (Persian), `.gitignore`, `.gitattributes` and two sanitized screenshots under `docs/screenshots/`. Replaced local user paths and removed personal archive links from `docs/PROJECT-CHAT-HISTORY.md`, `docs/harnesses/t3code.md`, `docs/LEGACY-APPROACHES.md` and `archive/legacy/*`; updated `docs/README.md`, `docs/README.fa.md`, `docs/CONTRIBUTING-AGENTS.md`, `docs/harnesses/README.md`. `app/tools/verify-docs.mjs` now allows the public root files (and the local-only `ScreenShot/` folder, which stays git-ignored).
-- **Verified** `verify-docs` passes on a clean export of the commit; the committed tree contains no IRANYekan files, no font fingerprint, no personal paths or links.
+- **Verified** `verify-docs` passes on a clean export of the commit and in the local working copy (where `.git`, `ScreenShot/`, `app/fonts/iranyekan/` and the font fingerprint exist); the committed tree contains no IRANYekan files, no font fingerprint, no personal paths or links.
 - **Open / not verified** Publishing to GitHub is left to the owner (`gh repo create ... --push`).
 
 ## 2026-12-17 - Codex (GPT-6) - Hermes DevTools snippet
