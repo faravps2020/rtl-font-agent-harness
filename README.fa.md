@@ -1,3 +1,5 @@
+<div align="center" dir="rtl">
+
 # RTL Font Agent Harness
 
 [English](README.md) · **فارسی**
@@ -10,9 +12,13 @@
 
 **راست‌به‌چپ، فونت فارسی و عرض راحتِ گفت‌وگو برای همان برنامه‌های ایجنت دسکتاپی که هر روز استفاده می‌کنید.**
 
-RTL Font Agent Harness یک پنل محلی ویندوز است که به برنامه‌های کدنویسی و گفت‌وگوی ایجنت دسکتاپ — Claude Desktop، Codex، Antigravity، DeepSeek Harness، Cursor، Kiro، OpenCode، Hermes Agent، WorkBuddy AI، QwenWork، AutoClaw و چند برنامهٔ دیگر — کمک می‌کند **گفت‌وگوهای فارسی و راست‌به‌چپ** را درست نشان دهند: جهت خودکار راست‌به‌چپ، ۱۵ فونت فارسی با مجوز آزاد (پیش‌فرض: وزیرمتن) و عرض واکنش‌گرای گفت‌وگو؛ تنظیمات هر برنامه جداگانه ذخیره می‌شود.
+</div>
 
-<img src="docs/screenshots/panel-home.jpg" width="760" alt="پنل RTL Font Agent Harness — صفحهٔ اصلی و کارت برنامه‌ها">
+<div dir="rtl">
+
+پنل RTL Font Agent Harness یک ابزار محلی ویندوز است که به برنامه‌های کدنویسی و گفت‌وگوی ایجنت دسکتاپ — Claude Desktop، Codex، Antigravity، DeepSeek Harness، Cursor، Kiro، OpenCode، Hermes Agent، WorkBuddy AI، QwenWork، AutoClaw و چند برنامهٔ دیگر — کمک می‌کند **گفت‌وگوهای فارسی و راست‌به‌چپ** را درست نشان دهند: جهت خودکار راست‌به‌چپ، ۱۵ فونت فارسی با مجوز آزاد (پیش‌فرض: وزیرمتن) و عرض واکنش‌گرای گفت‌وگو؛ تنظیمات هر برنامه جداگانه ذخیره می‌شود.
+
+<p align="center"><img src="docs/screenshots/panel-home.jpg" width="760" alt="پنل RTL Font Agent Harness — صفحهٔ اصلی و کارت برنامه‌ها"></p>
 
 ## چرا این پنل ساخته شد
 
@@ -50,17 +56,17 @@ RTL Font Agent Harness یک پنل محلی ویندوز است که به برن
 
 نسخه‌های بالا همان بیلدهایی هستند که بررسی سازگاری رویشان تأیید شده است. بیلدهای تازه‌تر هنگام اعمال دوباره بررسی می‌شوند: اگر به‌روزرسانی، نشانه‌هایی را که پنل به آن‌ها وصل می‌شود جابه‌جا کرده باشد، پنل نسخه را «ناسازگار» اعلام می‌کند و چیزی نمی‌نویسد.
 
-<img src="docs/screenshots/harness-antigravity.jpg" width="760" alt="صفحهٔ Antigravity: کارت نصب، پیش‌نمایش زندهٔ گفت‌وگوی فارسی و تنظیمات ظاهر چت">
+<p align="center"><img src="docs/screenshots/harness-antigravity.jpg" width="760" alt="صفحهٔ Antigravity: کارت نصب، پیش‌نمایش زندهٔ گفت‌وگوی فارسی و تنظیمات ظاهر چت"></p>
 
 ## شروع سریع
 
-1. [Node.js نسخهٔ ۲۰ یا بالاتر](https://nodejs.org) را نصب کنید — پروژه هیچ وابستگی npm ندارد.
+1. نسخهٔ ۲۰ یا بالاتر [Node.js](https://nodejs.org) را نصب کنید — پروژه هیچ وابستگی npm ندارد.
 2. پروژه را بگیرید: `git clone https://github.com/faravps2020/rtl-font-agent-harness.git` یا از **Code → Download ZIP** استفاده کنید و زیپ را استخراج کنید.
 3. در پوشهٔ پروژه روی **`Start-RTL-Panel.cmd`** دوبار کلیک کنید. مرورگر پنل را باز می‌کند و در همان اجرای اول، فونت‌های همراه برای حساب ویندوز شما نصب می‌شوند.
 4. کارت برنامه‌ای را که می‌خواهید انتخاب کنید و نسخه و مسیر تشخیص‌داده‌شده را ببینید. اگر تشخیص خودکار درست نبود، فایل اجرایی را انتخاب کنید یا مسیر را دستی وارد کنید.
 5. برنامه را ببندید، روی **اعمال تنظیمات** بزنید (اگر نسخهٔ جدیدتری از پچ موجود باشد، عنوانش **به‌روزرسانی پچ** می‌شود) و بعد برنامه را از خود پنل یا میان‌بر همیشگی‌تان باز کنید.
 
-Claude Desktop، WorkBuddy AI، Codex Desktop، Hermes Agent و T3 Code پچ فایلی نمی‌شوند: پنل برای این برنامه‌ها راهنمای گام‌به‌گام همان نقطهٔ توسعهٔ رسمی خودشان را نشان می‌دهد.
+برنامه‌های Claude Desktop، WorkBuddy AI، Codex Desktop، Hermes Agent و T3 Code پچ فایلی نمی‌شوند: پنل برای این برنامه‌ها راهنمای گام‌به‌گام همان نقطهٔ توسعهٔ رسمی خودشان را نشان می‌دهد.
 
 > فایل `app/panel/index.html` را مستقیم باز نکنید. فقط صفحه‌ای که `Start-RTL-Panel.cmd` باز می‌کند به تشخیص نصب و تغییر فایل‌ها دسترسی دارد.
 
@@ -71,6 +77,8 @@ Claude Desktop، WorkBuddy AI، Codex Desktop، Hermes Agent و T3 Code پچ ف�
 - دسترسی مدیر فقط برای برنامه‌هایی که در `Program Files` نصب شده‌اند (مثلاً QwenWork)
 
 ## چطور کار می‌کند
+
+<div dir="ltr">
 
 ```text
 Start-RTL-Panel.cmd ──► node app/server/server.mjs ──► http://127.0.0.1:<port>/ در مرورگر شما
@@ -87,6 +95,8 @@ Start-RTL-Panel.cmd ──► node app/server/server.mjs ──► http://127.0.
                                      ▼  برنامهٔ پچ‌شده عادی بالا می‌آید و هنگام اجرا این را اجرا می‌کند:
    app/inject/electron-hook.cjs ─► insertCSS(chat.css) + renderer.js (جهت، فونت، عرض)
 ```
+
+</div>
 
 هر برنامه یکی از شش نوع تحویل را می‌گیرد:
 
@@ -119,6 +129,8 @@ Start-RTL-Panel.cmd ──► node app/server/server.mjs ──► http://127.0.
 
 ## خط فرمان
 
+<div dir="ltr">
+
 ```powershell
 node app\server\server.mjs status  --harness qwenwork     # تشخیص نصب و خواندن وضعیت (فقط خواندنی)
 node app\server\server.mjs check   --harness qwenwork     # ساخت و اعتبارسنجی پچ در حافظه (فقط خواندنی)
@@ -126,6 +138,8 @@ node app\server\server.mjs install --harness deepseek --path "C:\Path\To\DeepSee
 node app\server\server.mjs restore --harness antigravity
 node app\server\server.mjs fonts [status|install|reinstall|uninstall]
 ```
+
+</div>
 
 متغیرهای محیطی: `RTL_ES_STATE_DIR` (پوشهٔ داده‌های کاربر)، `RTL_ES_PORT` (پورت ثابت پنل)، `RTL_ES_NO_BROWSER=1` (باز نکردن مرورگر) و مسیرهای اختیاری نصب برای هر برنامه مانند `RTL_ES_INSTALL_DIR`، `RTL_ES_DEEPSEEK_DIR`، `RTL_ES_QWENWORK_DIR`، `RTL_ES_AUTOCLAW_DIR`، `RTL_ES_OPENCODE_DIR`، `RTL_ES_CURSOR_DIR`، `RTL_ES_KIRO_DIR`، `RTL_ES_KIMI_DIR`، `RTL_ES_GEMINI_DIR`، `RTL_ES_WORKBUDDY_DIR`، `RTL_ES_CLAUDE_DIR`، `RTL_ES_CODEX_DIR`، `RTL_ES_CRAFTANYTHING_DIR`.
 
@@ -144,12 +158,16 @@ node app\server\server.mjs fonts [status|install|reinstall|uninstall]
 
 ## مشارکت
 
-Issue و Pull Request پذیرفته می‌شود. اگر زبان، صفحهٔ برنامه یا اصلاحی اضافه می‌کنید، [docs/CONTRIBUTING-AGENTS.md](docs/CONTRIBUTING-AGENTS.md) را رعایت کنید و این‌ها را اجرا کنید:
+از Issue و Pull Request استقبال می‌شود. اگر زبان، صفحهٔ برنامه یا اصلاحی اضافه می‌کنید، [docs/CONTRIBUTING-AGENTS.md](docs/CONTRIBUTING-AGENTS.md) را رعایت کنید و این‌ها را اجرا کنید:
+
+<div dir="ltr">
 
 ```powershell
 node app\tools\verify-docs.mjs
 node app\server\server.mjs check --harness <id>
 ```
+
+</div>
 
 ## مجوز
 
@@ -158,3 +176,7 @@ node app\server\server.mjs check --harness <id>
 ## سلب مسئولیت
 
 این یک پروژهٔ مستقل است و هیچ وابستگی، تأیید یا حمایتی از سوی سازندگان برنامه‌های پشتیبانی‌شده ندارد. همهٔ نام‌ها و نشان‌های تجاری متعلق به صاحبانشان است. تغییر در برنامه‌ها با مسئولیت خودتان است — پنل همیشه پشتیبان تأییدشده و بازگردانی یک‌کلیکی نگه می‌دارد، ولی به‌روزرسانی برنامه می‌تواند در هر زمان پچ را از بین ببرد.
+
+<sub>فونت روی گیت‌هاب: گیت‌هاب استایل و فونت سفارشی را از README حذف می‌کند، پس وزیرمتن از داخل مخزن به همهٔ بازدیدکنندگان تحمیل نمی‌شود؛ برای دیدن متن‌ها با وزیرمتن، استایل اختیاری <a href="docs/github-vazirmatn.user.css">docs/github-vazirmatn.user.css</a> را با افزونهٔ Stylus نصب کنید.</sub>
+
+</div>

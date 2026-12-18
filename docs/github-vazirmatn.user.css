@@ -1,0 +1,27 @@
+/* ==UserStyle==
+@name           GitHub — Vazirmatn for Persian text
+@namespace      github.com/faravps2020/rtl-font-agent-harness
+@version        1.0.0
+@description    Shows GitHub Markdown (READMEs, issues, pull requests, wikis, gists) in the Vazirmatn Persian font. Install Vazirmatn on your computer first — the RTL Font Agent Harness installer does it for your Windows account.
+@author         faravps2020
+==/UserStyle== */
+
+/* Optional, browser-side only. GitHub strips <style>, style="..." and <font> from README files,
+   so a repository cannot load a custom font on github.com by itself.
+   Install this with the Stylus extension (https://add0n.com/stylus.html), or paste the CSS
+   inside @-moz-document into any other user-CSS tool. */
+
+@-moz-document domain("github.com"), domain("gist.github.com") {
+  .markdown-body {
+    font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif !important;
+  }
+
+  /* Keep code, diffs and terminal output in a monospace font. */
+  .markdown-body code,
+  .markdown-body pre,
+  .markdown-body tt,
+  .markdown-body kbd,
+  .markdown-body samp {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace !important;
+  }
+}

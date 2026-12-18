@@ -12,6 +12,7 @@ New here? Start with the project landing page: [README.md](../README.md) (Englis
 |---|---|
 | Use the panel (Persian guide) | [README.fa.md](README.fa.md) |
 | Use the panel (one line) | `Help.txt` in the project root |
+| Read the Persian guide on GitHub in Vazirmatn | [github-vazirmatn.user.css](github-vazirmatn.user.css) — optional Stylus userstyle (GitHub strips custom fonts from READMEs) |
 | Add my language to the panel | [TRANSLATING.md](TRANSLATING.md) |
 
 Requirements: Windows, Node.js 20+, no npm packages. Everything the panel stores for you lives in
@@ -51,6 +52,7 @@ app/
   tools/                   maintenance scripts (verify-docs.mjs)
 docs/                      this documentation
   screenshots/             panel screenshots used by the README files
+  github-vazirmatn.user.css  optional Stylus userstyle: shows GitHub Markdown in Vazirmatn
 archive/
   snapshots/               older zipped builds of this panel (QwenWork, AutoClaw, Kimi eras)
   legacy/                  frozen earlier experiments (read-only history, see its README)

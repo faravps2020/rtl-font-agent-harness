@@ -5,6 +5,13 @@ Attribution of work before 2026-11-27 is **inferred**: [PROJECT-CHAT-HISTORY.md]
 screenshots in ChatGPT/Codex library files (personal archive links removed from the public copy), so the earlier agent is recorded as "Codex (OpenAI Codex/ChatGPT agent, inferred)".
 The history does not say which agent produced which revision, so earlier revisions are attributed as a group.
 
+## 2026-12-18 - WorkBuddy AI (DeepSeek-V4.1-Flash) - RTL layout for the Persian guides on GitHub
+
+- **Harness / revision** none (README.fa.md, docs/README.fa.md, docs/github-vazirmatn.user.css, docs/README.md).
+- **Changed** Wrapped both Persian guides in `<div dir="rtl">` (centered header block, body right-to-left, tables inherit RTL, code blocks wrapped in `<div dir="ltr">`), reworded the few paragraphs, list items and headings that began with Latin words so GitHub's per-block `dir="auto"` resolves to RTL, and added the optional Stylus userstyle `docs/github-vazirmatn.user.css` (GitHub strips `<style>`, `style="..."` and `<font>` from READMEs, so the Vazirmatn font cannot be forced from the repository itself).
+- **Verified** Rendered both files with GitHub's Markdown API: `<div dir="rtl">` wrapper and three RTL tables kept, code blocks inside `<div dir="ltr">`, every body block resolves RTL. Checked the live blob page with a temporary probe branch (deleted afterwards): `<style>` is escaped, `style` and `<font>` are stripped, `dir` and `align` are kept.
+- **Open / not verified** Vazirmatn on github.com needs the userstyle in the visitor's browser; not testable from the repository.
+
 ## 2026-12-18 - WorkBuddy AI (DeepSeek-V4.1-Flash) - Public release preparation
 
 - **Harness / revision** none (landing pages, repository metadata, documentation cleanup, screenshots).
