@@ -1,0 +1,54 @@
+/* Keep DeepSeek's measured column width and its native chat gutters. */
+html:is([data-rtl-es-layout="fit"], [data-rtl-es-layout="wide"]) [data-conversation-content] {
+  --rtl-es-deepseek-available: max(0px, calc(var(--dsh-conversation-column-width, 100%)
+    - 2 * (var(--dsh-composer-side-clearance, 16px) + 16px) - var(--dsh-scrollbar-width, 0px)));
+  --dsh-composer-card-max-width: calc(var(--dsh-chat-content-width)
+    + 2 * var(--dsh-composer-side-clearance, 16px)) !important;
+}
+
+html[data-rtl-es-layout="fit"] [data-conversation-content] {
+  --dsh-chat-content-width: var(--rtl-es-deepseek-available) !important;
+}
+
+html[data-rtl-es-layout="wide"] [data-conversation-content] {
+  --dsh-chat-content-width: min(var(--rtl-es-width), var(--rtl-es-deepseek-available)) !important;
+}
+
+html:is([data-rtl-es-layout="fit"], [data-rtl-es-layout="wide"]) [data-conversation-content] > [data-width-handle] {
+  display: none !important;
+}
+
+html[data-rtl-es-font] :is([data-conversation-content] :is(.__DSH_MARKDOWN__, [data-message-bubble]), [data-input-scroll] :is([data-lexical-editor], textarea)) {
+  font-family: var(--rtl-es-font) !important;
+}
+:is([data-conversation-content] :is(.__DSH_MARKDOWN__, [data-message-bubble]), [data-input-scroll] :is([data-lexical-editor], textarea, [data-lexical-editor] p)) {
+  font-size: var(--rtl-es-size) !important;
+  line-height: var(--rtl-es-leading) !important;
+}
+html[data-rtl-es-dir] [data-rtl-es-dir="rtl"] {
+  direction: rtl !important; text-align: start !important; unicode-bidi: isolate !important;
+}
+html[data-rtl-es-dir] [data-rtl-es-dir="ltr"] {
+  direction: ltr !important; text-align: start !important; unicode-bidi: isolate !important;
+}
+html[data-rtl-es-dir] :is(ul, ol)[data-rtl-es-dir] {
+  padding-left: 0 !important; padding-right: 0 !important; padding-inline-start: 1.65em !important;
+}
+html[data-rtl-es-dir] [data-conversation-content] blockquote[data-rtl-es-dir="rtl"] {
+  border-inline-end: 0 !important;
+  border-inline-start: 2px solid var(--dsw-alias-label-caption, #888) !important;
+  padding-inline-end: 0 !important;
+  padding-inline-start: 14px !important;
+}
+html[data-rtl-es-dir] :is([data-conversation-content], [data-input-scroll]) :is(
+  pre, code, kbd, samp, [data-code-wrap], [data-code-block-content], [data-code-block-banner], .katex, .mermaid
+) {
+  direction: ltr !important; unicode-bidi: isolate !important;
+}
+html[data-rtl-es-dir] [data-conversation-content] :is(pre, [data-code-wrap], [data-code-block-content], [data-code-block-banner]) {
+  text-align: left !important;
+}
+html[data-rtl-es-font] [data-conversation-content] :is(pre, code, kbd, samp, [data-code-block-content]) {
+  font-family: var(--dsw-font-family-mono, ui-monospace, Consolas, monospace) !important;
+}
+[data-conversation-content] .__DSH_MARKDOWN__ :is(img, video, pre) { max-inline-size: 100%; }

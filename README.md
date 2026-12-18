@@ -1,0 +1,160 @@
+# RTL Font Agent Harness
+
+**English** · [فارسی](README.fa.md)
+
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D4?logo=windows11&logoColor=white)](#requirements)
+[![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?logo=nodedotjs&logoColor=white)](#requirements)
+[![npm dependencies](https://img.shields.io/badge/npm%20dependencies-none-success)](#requirements)
+[![Local only](https://img.shields.io/badge/network-local--only-blueviolet)](#privacy-and-safety)
+[![Agent harnesses](https://img.shields.io/badge/agent%20harnesses-15-orange)](#supported-apps)
+
+**Right-to-left text, Persian fonts and a comfortable chat width for the desktop AI agent apps you already use.**
+
+RTL Font Agent Harness is a local Windows control panel that teaches desktop AI coding and chat apps — Claude Desktop, Codex, Antigravity, DeepSeek Harness, Cursor, Kiro, OpenCode, Hermes Agent, WorkBuddy AI, QwenWork, AutoClaw and more — to handle **Persian / RTL conversations** properly: automatic right-to-left direction, 15 open-licensed Persian fonts (Vazirmatn by default) and a responsive chat width, saved separately for each app.
+
+<img src="docs/screenshots/panel-home.jpg" width="760" alt="RTL Font Agent Harness panel — home screen with harness cards">
+
+## Why this exists
+
+Most AI desktop apps are built for English. Paste a Persian question and you get left-aligned text, a Latin font that mangles Persian letters, and a chat column that stays cramped or stretched. This panel fixes all three from one place, without editing the app's source code by hand, and keeps a verified backup so you can always go back.
+
+## Highlights
+
+- **Automatic text direction** — every message, paragraph, list, table, title and composer is tagged RTL or LTR from its own text. English sentences, URLs, Windows paths and code blocks keep their natural left-to-right direction.
+- **15 Persian fonts included** — Vazirmatn (the default), Shabnam, Sahel, Samim, Parastoo, Tanha, Nahid, Gandom, Mikhak, Nika, Arad, Estedad, Behdad, Ganjnameh and Shahab, all under the SIL Open Font License. They are installed for your Windows account on first run, without administrator rights. You can also pick any font already installed in Windows.
+- **Chat width that fits** — fill the window or set a custom maximum width; the column still shrinks gracefully in a narrow window. Font size and line spacing sliders are included, with a live preview that uses the very same renderer and stylesheet that get injected.
+- **Safe by design** — the original app file is backed up with its SHA-256 before anything changes. **Restore original** verifies the hash and puts the exact bytes back. A build the panel does not recognise is reported as unsupported instead of being touched.
+- **Reapply after updates** — opt in per app and the panel re-applies your saved appearance once a compatible update is installed and the app has closed.
+- **Local only** — a small server on `127.0.0.1` with a per-run token and a strict Content-Security-Policy. No accounts, no telemetry, no remote fonts or scripts. Settings live in `%LOCALAPPDATA%\RTL Font Agent Harness`.
+- **Bilingual panel** — English and فارسی interface, four page themes (system, light, dark and a warm reading-paper mode), right-to-left layout for Persian.
+
+## Supported apps
+
+| App | What the panel does | Verified against |
+|---|---|---|
+| **T3 Code** | Detects and launches the app and points you to its built-in **Settings → Appearance** (fonts, sizes, chat width, themes). Nothing is patched. | 0.1.12 (Beta) |
+| **Hermes Agent** | Builds a local desktop appearance plugin (plus a DevTools snippet) for chat width, typography and RTL. | MSIX 2026.8388.516.0 · r2 |
+| **Antigravity** | Patches the app's chat Hub: RTL direction, Persian font and chat width. | 2.40.0 · patch r4 |
+| **DeepSeek Harness** | Patches the chat view: direction, font and a fill-the-window width. | 0.3.0-rc.2 · patch r5 |
+| **QwenWork** | Patches chats, sessions, titles and the sidebar. Needs **Run as administrator** when the app lives in Program Files. | 2.1.0 · patch r7 |
+| **AutoClaw** | Patches Tasks: chat titles, tables, messages and the composer. | 2.6.1 · patch r3 |
+| **OpenCode Desktop** | Patches conversation width, text direction and fonts for messages, titles, questions and the composer. | 2.4.5 · patch r1 |
+| **Cursor** | Patches the Agent view and IDE chat: text direction, font and conversation width. | 3.32.24 · patch r1 |
+| **Kiro** | Patches Kiro's built-in chat webviews (so the separate Niro RTL extension is no longer needed). | 1.4.178 · patch r1 |
+| **WorkBuddy AI** | Generates a DevTools snippet for direction, font and chat width, and can enable WorkBuddy's built-in Developer Tools. | 5.12.5 · snippet r2 |
+| **Claude Desktop** | Generates one DevTools snippet that styles **Chat, Cowork and Code** alike. | 18.35363.2.0 · snippet r4 |
+| **Codex Desktop** | Rewrites the content font inside Codex's own exportable theme (**Appearance → Import**). | 26.1117.4957.0 |
+| **Kimi Desktop** | Detects the install and reports compatibility. The archive is integrity-protected, so appearance cannot be patched. | 3.2.28 |
+| **Gemini Desktop** | Detects the install and guides you through Gemini Web as an app with the RTL AI Studio extension. | 1.24.1 |
+| **Craft Anything** | Detects, verifies and launches the app; its native UI cannot be patched. | 0.6.1 |
+
+Versions above are the builds the compatibility checks were verified against. Newer builds are checked again at apply time: if an update moved the anchors the panel hooks into, it reports the build as unsupported instead of writing anything.
+
+<img src="docs/screenshots/harness-antigravity.jpg" width="760" alt="Antigravity page: installation card, live preview of a Persian RTL conversation and chat appearance controls">
+
+## Quick start
+
+1. Install [Node.js 20 or later](https://nodejs.org) — the project has no npm dependencies.
+2. Get the project: `git clone https://github.com/faravps2020/rtl-font-agent-harness.git`, or use **Code → Download ZIP** and extract it.
+3. Double-click **`Start-RTL-Panel.cmd`** in the project folder. Your browser opens the panel, and the first run installs the bundled fonts for your Windows account.
+4. Pick the app card you want to improve and check the detected version and path. If detection misses, choose the executable or type the path by hand.
+5. Close the app, click **Apply settings** (it reads **Update patch** when a newer revision is available), then reopen the app from the panel or your usual shortcut.
+
+Claude Desktop, WorkBuddy AI, Codex Desktop, Hermes Agent and T3 Code are not file-patched: the panel shows step-by-step guidance for each app's own extension points instead.
+
+> Do not open `app/panel/index.html` directly. Only the page opened by `Start-RTL-Panel.cmd` can detect installations and change files.
+
+### Requirements
+
+- Windows 10 or 11
+- Node.js 20 or later (nothing to `npm install`)
+- Administrator rights only for apps installed under `Program Files` (for example QwenWork)
+
+## How it works
+
+```text
+Start-RTL-Panel.cmd ──► node app/server/server.mjs ──► http://127.0.0.1:<port>/ in your browser
+                                     │
+   browser panel (app/panel)         │  JSON API with a per-run token
+   cards → settings → live preview   │  /api/harnesses  /api/state  /api/scan  /api/select
+                                     │  /api/save  /api/install  /api/restore  /api/launch  /api/fonts
+                                     ▼
+   app/server/  discovery.mjs · install.mjs · asar.mjs · msix.mjs · fonts.mjs · state.mjs
+                                     │
+                                     ▼
+   app/harnesses/<id>/  — per-app inspector (is this build supported, where do I hook in?) + hook text
+                                     │
+                                     ▼  patched app starts normally and runs at runtime:
+   app/inject/electron-hook.cjs ─► insertCSS(chat.css) + renderer.js (direction, font, width)
+```
+
+Each app gets one of six delivery kinds:
+
+| Kind | What Apply does | Apps |
+|---|---|---|
+| `patch` | Backs up the app archive or entry file in a SHA-256-named `.bak`, then installs the hook and assets. Restore puts the exact original back. | Antigravity, DeepSeek Harness, QwenWork, AutoClaw, OpenCode, Cursor, Kiro |
+| `plugin` | Builds a local desktop plugin under your Hermes home folder. | Hermes Agent |
+| `snippet` | Builds a JavaScript snippet you paste into DevTools → **Sources → Snippets**. | Claude Desktop, WorkBuddy AI |
+| `native` | Rewrites the content font in the app's own exportable theme. | Codex Desktop |
+| `builtin` | Nothing to patch — the app already has these settings; the panel detects, launches and guides. | T3 Code |
+| `diagnostics` | Detects the install, verifies the version and reports what is possible. | Kimi Desktop, Gemini Desktop, Craft Anything |
+
+Inside a patched app, `electron-hook.cjs` attaches to the app's trusted window and, on `dom-ready`, injects the stylesheet and the shared `renderer.js`. The renderer sets font, size, line-height and width CSS variables on `<html>`, registers the bundled fonts, and tags each target element with `data-rtl-es-dir="rtl|ltr"` based on its own text (URLs, paths and code do not vote). Settings are watched, so **Save** in the panel updates open chats within a second.
+
+## Privacy and safety
+
+- **Nothing leaves your computer.** The server listens on `127.0.0.1` only, rejects requests whose `Host` is not its own address, requires a per-run random token plus a matching `Origin` for every POST, and serves a strict Content-Security-Policy.
+- **No accounts, no analytics, no telemetry.** Fonts, scripts and styles are served from the project folder — no CDN, no Google Fonts.
+- **Verified backups.** Applying records the app version, the original SHA-256 and the revision next to the hook. Restoring checks the hash before putting the original file back.
+- **Careful process control.** Close / force-end only targets processes whose full executable path matches the selected installation.
+- **Your data stays yours.** Panel state is written to `%LOCALAPPDATA%\RTL Font Agent Harness` (override with `RTL_ES_STATE_DIR`).
+
+## Fonts and licences
+
+All bundled fonts are licensed under the **SIL Open Font License 1.1**; the licence file sits next to each family in `app/fonts/<family>/`.
+
+- **Included:** Vazirmatn, Shabnam, Sahel, Samim, Parastoo, Tanha, Nahid, Gandom, Mikhak, Nika, Arad, Estedad, Behdad, Ganjnameh, Shahab.
+- **Not included:** IRANYekan is a commercial font and is not part of this repository. If you own a licensed copy, place its `.ttf` files in `app/fonts/iranyekan/`; the panel installs them as a system font (`IRANYekanWeb`) and never embeds them in patches.
+- **Remove the bundled fonts** at any time with `node app\server\server.mjs fonts uninstall` (only files and registry values created by this project are removed).
+
+## Command line
+
+```powershell
+node app\server\server.mjs status  --harness qwenwork     # detect the install and read state (read-only)
+node app\server\server.mjs check   --harness qwenwork     # build and validate the patch in memory (read-only)
+node app\server\server.mjs install --harness deepseek --path "C:\Path\To\DeepSeek Harness"
+node app\server\server.mjs restore --harness antigravity
+node app\server\server.mjs fonts [status|install|reinstall|uninstall]
+```
+
+Environment variables: `RTL_ES_STATE_DIR` (user data folder), `RTL_ES_PORT` (fixed panel port), `RTL_ES_NO_BROWSER=1` (do not open the browser), and per-app install overrides such as `RTL_ES_INSTALL_DIR`, `RTL_ES_DEEPSEEK_DIR`, `RTL_ES_QWENWORK_DIR`, `RTL_ES_AUTOCLAW_DIR`, `RTL_ES_OPENCODE_DIR`, `RTL_ES_CURSOR_DIR`, `RTL_ES_KIRO_DIR`, `RTL_ES_KIMI_DIR`, `RTL_ES_GEMINI_DIR`, `RTL_ES_WORKBUDDY_DIR`, `RTL_ES_CLAUDE_DIR`, `RTL_ES_CODEX_DIR`, `RTL_ES_CRAFTANYTHING_DIR`.
+
+## Documentation
+
+| Document | What it gives you |
+|---|---|
+| [docs/README.md](docs/README.md) | Documentation index and folder map |
+| [docs/README.fa.md](docs/README.fa.md) | راهنمای کامل کاربر (فارسی) |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the panel, installer, patches and injected code fit together |
+| [docs/harnesses/](docs/harnesses/README.md) | One page per app: identity, version matrix, how RTL / font / width work today, what to do when a new version breaks it |
+| [docs/CONTRIBUTING-AGENTS.md](docs/CONTRIBUTING-AGENTS.md) | Rules for contributors and AI agents working on the project |
+| [docs/TRANSLATING.md](docs/TRANSLATING.md) | How to add a language to the panel |
+| [docs/LEGACY-APPROACHES.md](docs/LEGACY-APPROACHES.md) | Older techniques (Stylus, userscripts, ASAR patchers, plugins) kept for reference |
+| [docs/AGENT-LOG.md](docs/AGENT-LOG.md) | Chronological log of changes and what was verified |
+
+## Contributing
+
+Issues and pull requests are welcome. If you add a language, a harness page or a fix, follow [docs/CONTRIBUTING-AGENTS.md](docs/CONTRIBUTING-AGENTS.md) and run:
+
+```powershell
+node app\tools\verify-docs.mjs
+node app\server\server.mjs check --harness <id>
+```
+
+## Licence
+
+No open-source licence has been declared for the application code in this repository yet. The bundled fonts are licensed under the SIL Open Font License 1.1 (see `app/fonts/<family>/`).
+
+## Disclaimer
+
+This is an independent project. It is not affiliated with, endorsed by or sponsored by the vendors of the applications it supports. All product names and trademarks belong to their respective owners. Modifying an application is done at your own risk — the panel always keeps a verified backup and a one-click restore, but an app update can replace a patch at any time.

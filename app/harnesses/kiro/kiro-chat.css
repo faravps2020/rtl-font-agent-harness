@@ -1,0 +1,47 @@
+/* This layer also takes precedence over important rules left by the old RTL extension. */
+@layer rtl-es-kiro {
+  :root[data-rtl-es-font] :is(__RTL_TEXT_TARGETS__) {
+    font-family: var(--rtl-es-font) !important;
+  }
+
+  :root :is(.agent-message-markdown, .kiro-chat-message-markdown, .kiro-streaming-text, .user-message-text, .chat-input-content) {
+    font-size: var(--rtl-es-size) !important;
+    line-height: var(--rtl-es-leading) !important;
+    min-inline-size: 0;
+  }
+
+  :root[data-rtl-es-dir] :is(__RTL_TEXT_TARGETS__)[data-rtl-es-dir="rtl"] {
+    direction: rtl !important;
+    text-align: start !important;
+    unicode-bidi: isolate !important;
+  }
+
+  :root[data-rtl-es-dir] :is(__RTL_TEXT_TARGETS__)[data-rtl-es-dir="ltr"] {
+    direction: ltr !important;
+    text-align: start !important;
+    unicode-bidi: isolate !important;
+  }
+
+  :root[data-rtl-es-dir] :is(.kiro-chat-message, .agent-message, .user-message-text, .kiro-streaming-text) :is(pre, code, kbd) {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: isolate !important;
+  }
+
+  :root[data-rtl-es-dir] .chat-input-content p[data-rtl-es-dir="rtl"].is-editor-empty::before {
+    float: right !important;
+  }
+
+  :root[data-rtl-es-layout] :is(.session-view-container, .session-view-input-row, .session-view-input-toolbar) {
+    max-inline-size: var(--rtl-es-width) !important;
+  }
+
+  :root[data-rtl-es-layout] :is(.kiro-chat-message-markdown, .agent-message-markdown, .kiro-streaming-text, .user-message-text) table {
+    inline-size: 100% !important;
+    table-layout: fixed !important;
+  }
+
+  :root[data-rtl-es-layout] :is(.kiro-chat-message-markdown, .agent-message-markdown, .kiro-streaming-text, .user-message-text) :is(td, th) {
+    overflow-wrap: anywhere !important;
+  }
+}

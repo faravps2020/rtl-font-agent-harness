@@ -1,0 +1,163 @@
+/* ==UserStyle==
+@name           NotebookLM RTL Vazir (v3.7.2 - MindMap Fix)
+@namespace      github.com/openstyles/stylus/notebooklm.google.com
+@version        3.7.2
+@description    Stable v3.7 + Follow-up Chips Fix + Mind Map Font Fix (No RTL on Map).
+@author         Me & You & AI
+@updateURL      https://your-repository-url/notebooklm-rtl-vazir.user.css
+==/UserStyle== */
+
+@-moz-document domain("notebooklm.google.com") {
+/* --- Font Definition --- */
+    @font-face {
+        font-family: 'Vazirmatn';
+        src: url('https://raw.githubusercontent.com/rastikerdar/vazirmatn/master/fonts/webfonts/Vazirmatn-Regular.woff2') format('woff2'),
+             url('https://raw.githubusercontent.com/rastikerdar/vazirmatn/master/fonts/webfonts/Vazirmatn-Regular.woff') format('woff');
+        font-weight: normal;
+        font-display: swap;
+    }
+
+    /* --- 1. Main Page Header Title --- */
+    .title-container .title-label-inner,
+    .title-container .title-input {
+        font-family: 'Vazirmatn', sans-serif !important;
+    }
+    .title-container editable-project-title {
+        direction: rtl;
+        text-align: right;
+    }
+
+    /* --- 2. Sources Panel --- */
+    .source-title {
+        font-family: 'Vazirmatn', sans-serif !important;
+    }
+    .source-panel .summary {
+        direction: rtl !important;
+        text-align: right !important;
+        line-height: 1.8em !important;
+    }
+    .source-panel .summary p,
+    .source-panel .summary strong {
+        font-family: 'Vazirmatn', sans-serif !important;
+    }
+    .key-topics-chip .mat-mdc-chip-action-label {
+        font-family: 'Vazirmatn', sans-serif !important;
+    }
+    .source-panel .scroll-area {
+        direction: rtl !important;
+        text-align: right !important;
+        line-height: 1.8em !important;
+    }
+    .source-panel .scroll-area span,
+    .source-panel .scroll-area b {
+        font-family: 'Vazirmatn', sans-serif !important;
+    }
+
+    /* --- 3. Studio Panel --- */
+    .artifact-title,
+    .audio-title {
+        font-family: 'Vazirmatn', sans-serif !important;
+    }
+
+    /* --- 4. Chat Panel (Content & RTL Layout) --- */
+    h1.notebook-title,
+    .notebook-summary .summary-content,
+    .from-user-message-inner-content .message-text-content {
+        font-family: 'Vazirmatn', sans-serif !important;
+        direction: rtl !important;
+        text-align: right !important;
+    }
+    .notebook-summary .summary-content,
+    .to-user-container .message-text-content {
+        line-height: 1.8em !important;
+    }
+    .to-user-container .message-text-content {
+        direction: rtl !important;
+        text-align: right !important;
+    }
+    .to-user-container .message-text-content span,
+    .to-user-container .message-text-content b {
+        font-family: 'Vazirmatn', sans-serif !important;
+    }
+    .to-user-container {
+        margin-left: auto !important;
+        margin-right: 0 !important;
+    }
+    .from-user-container {
+        margin-right: auto !important;
+        margin-left: 0 !important;
+    }
+
+    /* --- 5. Chat Input Box (Omnibar) & Suggestions --- */
+    .omnibar-container {
+        direction: rtl !important;
+    }
+    .query-box-input,
+    .query-box-input::placeholder {
+        font-family: 'Vazirmatn', sans-serif !important;
+        text-align: right !important;
+    }
+
+    /* Old Chips Selector */
+    .chip-container .mat-mdc-chip-action-label {
+        font-family: 'Vazirmatn', sans-serif !important;
+    }
+
+    /* Follow-up Chips Fix */
+    .follow-up-chip, 
+    .follow-up-chip .line {
+        font-family: 'Vazirmatn', sans-serif !important;
+        text-align: right !important;
+        direction: rtl !important;
+    }
+
+    .omnibar-container .scroll-button mat-icon {
+        transform: scaleX(-1) !important;
+    }
+
+    /* --- 6. Popups & Modals --- */
+    .note-header__editable-title {
+        font-family: 'Vazirmatn', sans-serif !important;
+        direction: rtl !important;
+        text-align: right !important;
+    }
+    .note-editor {
+        direction: rtl !important;
+        text-align: right !important;
+        line-height: 1.8em !important;
+    }
+    .note-editor span,
+    .note-editor b {
+        font-family: 'Vazirmatn', sans-serif !important;
+    }
+    textarea.mat-mdc-form-field-textarea-control {
+        font-family: 'Vazirmatn', sans-serif !important;
+        direction: rtl !important;
+        text-align: right !important;
+    }
+    textarea.mat-mdc-form-field-textarea-control::placeholder {
+        text-align: right !important;
+        white-space: pre-wrap !important;
+        opacity: 0.65 !important;
+    }
+
+    /* --- 7. Homepage (Dashboard) --- */
+    .project-button-title {
+        font-family: 'Vazirmatn', sans-serif !important;
+    }
+
+    /* --- 8. MIND MAP FIXES (New Addition) --- */
+    /* Headers inside the Mind Map Modal */
+    .mindmap-title,
+    .mindmap-subtitle,
+    .mindmap-feedback-button {
+        font-family: 'Vazirmatn', sans-serif !important;
+    }
+
+    /* SVG Nodes (The Tree Text) */
+    /* Targeting 'text.node-name' overrides the inline style from Google */
+    text.node-name,
+    .mindmap-viewer text {
+        font-family: 'Vazirmatn', sans-serif !important;
+    }
+}

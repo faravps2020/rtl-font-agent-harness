@@ -1,0 +1,3 @@
+- insert:
+    - id: font-and-rtl
+      name: '@local/font-and-rtl'

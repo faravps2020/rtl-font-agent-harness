@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "RTL Direction (ES V2)",
+    "description": "Automatic right-to-left direction (dir=auto) for chat bubbles, markdown blocks and the composer, with a manual RTL / LTR / Auto override. Fonts are not modified."
+  }
+}

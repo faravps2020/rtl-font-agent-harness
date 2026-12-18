@@ -1,0 +1,45 @@
+:root[data-rtl-es-layout] {
+  --container-session: var(--rtl-es-width) !important;
+}
+
+:root[data-rtl-es-font] :is(__RTL_TEXT_TARGETS__) {
+  font-family: var(--rtl-es-font) !important;
+}
+
+:root :is([data-slot="user-message-text"], [data-component="composer-editor"],
+  [data-slot="session-chat-panel"] [data-component="markdown"] :is(p, li, blockquote, td, th)) {
+  font-size: var(--rtl-es-size) !important;
+  line-height: var(--rtl-es-leading) !important;
+}
+
+:root[data-rtl-es-dir] :is(__RTL_TEXT_TARGETS__)[data-rtl-es-dir="rtl"] {
+  direction: rtl !important;
+  text-align: start !important;
+  unicode-bidi: isolate !important;
+}
+
+:root[data-rtl-es-dir] :is(__RTL_TEXT_TARGETS__)[data-rtl-es-dir="ltr"] {
+  direction: ltr !important;
+  text-align: start !important;
+  unicode-bidi: isolate !important;
+}
+
+:root[data-rtl-es-dir] [data-slot="session-chat-panel"] [data-component="markdown"] :is(pre, code, [data-component="markdown-code"]) {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate !important;
+}
+
+:root[data-rtl-es-dir] [data-component="session-question-dock"] [data-slot="question-option-main"]:has([data-rtl-es-dir="rtl"]) {
+  direction: rtl !important;
+  text-align: start !important;
+}
+
+:root[data-rtl-es-layout] [data-slot="session-chat-panel"] [data-component="markdown-table"] {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+:root[data-rtl-es-layout] [data-slot="session-chat-panel"] [data-component="markdown-table"] :is(th, td) {
+  overflow-wrap: anywhere;
+}

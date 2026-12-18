@@ -1,0 +1,42 @@
+:root[data-rtl-es-font] :is(__RTL_TEXT_TARGETS__) {
+  font-family: var(--rtl-es-font) !important;
+}
+
+:root :is(.composer-human-message-content, .composer-human-message-content p,
+  .composer-messages-container .markdown-root, .virtualized-composer-messages-content-shell .markdown-root,
+  .composer-bar [contenteditable], [data-component="agent-conversation-composer"] [contenteditable]) {
+  font-size: var(--rtl-es-size) !important;
+  line-height: var(--rtl-es-leading) !important;
+}
+
+:root[data-rtl-es-dir] :is(__RTL_TEXT_TARGETS__)[data-rtl-es-dir="rtl"] {
+  direction: rtl !important;
+  text-align: start !important;
+  unicode-bidi: isolate !important;
+}
+
+:root[data-rtl-es-dir] :is(__RTL_TEXT_TARGETS__)[data-rtl-es-dir="ltr"] {
+  direction: ltr !important;
+  text-align: start !important;
+  unicode-bidi: isolate !important;
+}
+
+:root[data-rtl-es-dir] :is(.composer-messages-container, .virtualized-composer-messages-content-shell)
+  :is(.markdown-root, .composer-human-message-content) :is(pre, code, kbd) {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate !important;
+}
+
+:root[data-rtl-es-layout] :is(.monaco-workbench, .composer-bar, .composer-messages-container,
+  [data-component="agent-conversation-composer"], [data-component="agent-conversation-composer-viewport"]) {
+  --composer-max-width: var(--rtl-es-width) !important;
+}
+
+:root[data-rtl-es-layout] :is(.composer-messages-container, .virtualized-composer-messages-content-shell) .markdown-root table {
+  max-inline-size: 100%;
+}
+
+:root[data-rtl-es-layout] :is(.composer-messages-container, .virtualized-composer-messages-content-shell) .markdown-root :is(th, td) {
+  overflow-wrap: anywhere;
+}

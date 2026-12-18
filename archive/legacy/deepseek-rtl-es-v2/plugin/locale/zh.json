@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "RTL 文本方向（ES V2）",
+    "description": "为对话气泡、Markdown 区块和输入框自动处理从右到左（dir=auto）方向，并可手动选择 RTL / LTR / 自动。不修改字体。"
+  }
+}

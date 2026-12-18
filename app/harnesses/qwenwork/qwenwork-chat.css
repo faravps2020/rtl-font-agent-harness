@@ -1,0 +1,83 @@
+:root[data-rtl-es-font] :is(__QWEN_TEXT_TARGETS__) {
+  font-family: var(--rtl-es-font) !important;
+}
+
+/* Conversation titles in the window header and in every sidebar section (Pinned, Projects, Recent).
+   All task rows share one component; only the section id differs ("__pinned_section__",
+   "__projects_section__", "none"), so do not pin this to a single section. */
+:root[data-rtl-es-font] :is(
+  [data-refreshed-window-header] .font-chat-title :is(.truncate, [role="textbox"]),
+  [data-section-id] [data-task-entry-id] [data-slot="list-label-text"]
+) {
+  font-family: var(--rtl-es-font) !important;
+}
+
+:root[data-rtl-es-dir="auto"] :is(
+  [data-refreshed-window-header] .font-chat-title .truncate,
+  [data-section-id] [data-task-entry-id] [data-slot="list-label-text"]
+) {
+  unicode-bidi: plaintext;
+}
+
+/* QwenWork gives formatted segments in sent messages their own typography. */
+:root[data-rtl-es-font] :is(
+  [data-conversation-user-text],
+  [data-slot="session-user-query"] [data-slot="session-user-text"],
+  .qw-im-own-message-colors [data-slot="message-content"]
+)
+  :is(div, p, span, a, mark, strong, b, em, i, del, s, li, blockquote):not(:is(pre, code, kbd, samp, svg, button, [role="button"], [aria-hidden="true"]) *) {
+  font-family: var(--rtl-es-font) !important;
+}
+
+:root :is(__QWEN_TEXT_TARGETS__):not(:is(h1, h2, h3, h4, h5, h6)) {
+  font-size: var(--rtl-es-size) !important;
+  line-height: var(--rtl-es-leading) !important;
+}
+
+:root[data-rtl-es-dir] :is(__QWEN_TEXT_TARGETS__)[data-rtl-es-dir="rtl"] {
+  direction: rtl !important;
+  text-align: start !important;
+  unicode-bidi: isolate;
+}
+
+:root[data-rtl-es-dir] :is(__QWEN_TEXT_TARGETS__)[data-rtl-es-dir="ltr"] {
+  direction: ltr !important;
+  text-align: start !important;
+  unicode-bidi: isolate;
+}
+
+/* Put the option number at the reading edge when its label or description is RTL. */
+:root[data-rtl-es-dir] [data-slot="session-question-option"]:has([data-rtl-es-dir="rtl"]) {
+  direction: rtl !important;
+  text-align: start !important;
+}
+
+:root[data-rtl-es-dir] :is(__QWEN_TEXT_TARGETS__) :is(pre, code) {
+  direction: ltr !important;
+  unicode-bidi: isolate;
+}
+
+:root[data-rtl-es-dir] :is(__QWEN_TEXT_TARGETS__) pre {
+  text-align: left !important;
+}
+
+/* Keep outside list markers inside the scrollable conversation. */
+:root[data-rtl-es-dir] :is([data-chat-container], [data-slot="session-scroll"], .qw-im-message-list)
+  :is(ul, ol)[data-rtl-es-dir="rtl"] {
+  padding-inline-start: 1.75em !important;
+}
+
+:root :is([data-chat-container] > div[style*="max-width"], [data-slot="session-feed-content"]) {
+  box-sizing: border-box;
+  padding-right: 12px;
+}
+
+:root[data-rtl-es-layout] :is(
+  [data-chat-container] > div[style*="max-width"],
+  div.mx-auto[style*="max-width"]:has([data-voice-input-target="chat-input"]),
+  [data-slot="session-feed-content"],
+  [data-slot="session-home-composer"],
+  [data-slot="session-home-composer"] > div:has([data-slot="composer"])
+) {
+  max-width: min(100%, var(--rtl-es-width)) !important;
+}

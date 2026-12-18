@@ -1,0 +1,25 @@
+# ── Local / machine-specific files — never publish ───────────────────────────
+
+# Per-machine font fingerprint: contains the computer name, Windows user and paths.
+app/fonts/.installed-fonts.json
+
+# Commercial IRANYekan fonts (proprietary, not redistributable).
+# Keep your own licensed copy here locally; it is installed as a system font only
+# and is never embedded in patches.
+app/fonts/iranyekan/
+
+# Local working screenshots. The published copies live in docs/screenshots/.
+ScreenShot/
+
+# Generated application-icon cache (app/icon-cache/.gitignore also covers this folder).
+app/icon-cache/*
+!app/icon-cache/.gitignore
+
+# Local assistant workspace data (not part of the project)
+.workbuddy-ai/
+
+# OS / editor noise
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.log

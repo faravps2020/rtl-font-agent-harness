@@ -1,0 +1,201 @@
+[
+  {
+    "id": "iranyekan",
+    "label": "ایران‌یکان وب",
+    "faces": [],
+    "private": true
+  },
+  {
+    "id": "vazirmatn",
+    "label": "وزیرمتن",
+    "faces": [
+      [
+        "vazir/Vazirmatn[wght].ttf",
+        "100 900"
+      ]
+    ],
+    "license": "vazir/OFL.txt"
+  },
+  {
+    "id": "shabnam",
+    "label": "شبنم",
+    "faces": [
+      [
+        "shabnam/Shabnam-Thin.ttf",
+        "100"
+      ],
+      [
+        "shabnam/Shabnam-Light.ttf",
+        "300"
+      ],
+      [
+        "shabnam/Shabnam.ttf",
+        "400"
+      ],
+      [
+        "shabnam/Shabnam-Medium.ttf",
+        "500"
+      ],
+      [
+        "shabnam/Shabnam-Bold.ttf",
+        "700"
+      ]
+    ],
+    "license": "shabnam/OFL.txt"
+  },
+  {
+    "id": "sahel",
+    "label": "ساحل",
+    "faces": [
+      [
+        "sahel/Sahel-VF.ttf",
+        "100 900"
+      ]
+    ],
+    "license": "sahel/OFL.txt"
+  },
+  {
+    "id": "samim",
+    "label": "صمیم",
+    "faces": [
+      [
+        "samim/Samim.ttf",
+        "400"
+      ],
+      [
+        "samim/Samim-Medium.ttf",
+        "500"
+      ],
+      [
+        "samim/Samim-Bold.ttf",
+        "700"
+      ]
+    ],
+    "license": "samim/OFL.txt"
+  },
+  {
+    "id": "parastoo",
+    "label": "پرستو",
+    "faces": [
+      [
+        "parastoo/Parastoo.ttf",
+        "400"
+      ],
+      [
+        "parastoo/Parastoo-Bold.ttf",
+        "700"
+      ]
+    ],
+    "license": "parastoo/OFL.txt"
+  },
+  {
+    "id": "tanha",
+    "label": "تنها",
+    "faces": [
+      [
+        "tanha/Tanha.ttf",
+        "400"
+      ]
+    ],
+    "license": "tanha/LICENSE"
+  },
+  {
+    "id": "nahid",
+    "label": "ناهید",
+    "faces": [
+      [
+        "nahid/Nahid.ttf",
+        "400"
+      ]
+    ],
+    "license": "nahid/LICENSE"
+  },
+  {
+    "id": "gandom",
+    "label": "گندم",
+    "faces": [
+      [
+        "gandom/Gandom.ttf",
+        "400"
+      ]
+    ],
+    "license": "gandom/OFL.txt"
+  },
+  {
+    "id": "mikhak",
+    "label": "میخک",
+    "faces": [
+      [
+        "mikhak/Mikhak[DSTY,KSHD,wght].ttf",
+        "100 900"
+      ]
+    ],
+    "license": "mikhak/OFL.txt"
+  },
+  {
+    "id": "nika",
+    "label": "نیکا",
+    "faces": [
+      [
+        "nika/Nika-Regular.ttf",
+        "400"
+      ]
+    ],
+    "license": "nika/OFL.txt"
+  },
+  {
+    "id": "arad",
+    "label": "آراد",
+    "faces": [
+      [
+        "arad/Arad-VF.ttf",
+        "100 900"
+      ]
+    ],
+    "license": "arad/OFL.txt"
+  },
+  {
+    "id": "estedad",
+    "label": "استعداد",
+    "faces": [
+      [
+        "estedad/Estedad[KSHD,wght].ttf",
+        "100 900"
+      ]
+    ],
+    "license": "estedad/OFL.txt"
+  },
+  {
+    "id": "behdad",
+    "label": "بهداد",
+    "faces": [
+      [
+        "behdad/Behdad-Regular.ttf",
+        "400"
+      ]
+    ],
+    "license": "behdad/OFL.txt"
+  },
+  {
+    "id": "ganjname",
+    "label": "گنج‌نامه",
+    "faces": [
+      [
+        "ganjname/GanjNamehSans-Regular.ttf",
+        "400"
+      ]
+    ],
+    "license": "ganjname/OFL.txt"
+  },
+  {
+    "id": "shahab",
+    "label": "شهاب",
+    "faces": [
+      [
+        "shahab/Shahab-Regular.ttf",
+        "400"
+      ]
+    ],
+    "license": "shahab/OFL.txt"
+  }
+]

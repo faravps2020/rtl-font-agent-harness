@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "字体选择与波斯语/阿拉伯语RTL排版",
+    "description": "在设置中选择自定义字体（Vazirmatn、Shabnam等），并为对话气泡自动处理RTL文本方向（dir=auto）。"
+  }
+}

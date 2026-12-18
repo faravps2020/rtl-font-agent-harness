@@ -1,0 +1,39 @@
+/*
+ * Extracted from the legacy hand-edited Cursor core stylesheet (kept outside the project):
+ *   cursor/workbench.desktop.main.css  (934,799 bytes, minified, file mtime 2025-04-25; Cursor version NOT recorded in the file)
+ * Inferred original location inside an install (from the layout of the current Cursor 3.21.16 install):
+ *   <Cursor>/resources/app/out/vs/workbench/workbench.desktop.main.css
+ *
+ * Only the chat-width-related rules are kept here; the full file is intentionally not copied.
+ * The file has NO Persian font names and no [dir] / :dir() / RTL-detection logic that I could identify.
+ * Its 12 "direction:rtl" rules are Cursor's own (left-side ellipsis for file paths), not RTL support for chat text.
+ *
+ * LIKELY HAND EDIT (inference): --composer-max-width is "unset" in this file.
+ * In the currently installed Cursor 3.21.16 the same ".monaco-workbench{...}" rule contains:
+ *     --quick-input-width:580px;--composer-max-width:840px;
+ * and ".composer-bar" uses max-width:var(--composer-max-width,840px).
+ */
+
+/* The real rule is ".monaco-workbench{ ...hundreds of custom properties... }"; only its tail is shown: */
+.monaco-workbench{ /* ... */ --quick-input-width:580px;--composer-max-width:unset}
+
+.composer-bar{
+  margin:0 auto;
+  max-width:var(--composer-max-width)}
+
+.auxiliarybar .composite.title.has-composite-bar{
+  margin:0 auto!important;
+  max-width:var(--composer-max-width)}
+
+.composer-human-message{
+  align-self:flex-end;
+  background-color:var(--vscode-input-background);
+  border:1px solid color-mix(in srgb,var(--vscode-input-border) 60%,transparent);
+  border-radius:.5rem;
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  min-width:150px;
+  position:relative;
+  transition:background-color .1s ease-in-out,border .1s ease-in-out;
+  width:100%}

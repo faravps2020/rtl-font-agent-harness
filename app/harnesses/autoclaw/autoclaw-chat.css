@@ -1,0 +1,84 @@
+:root[data-rtl-es-font] :is(__RTL_TEXT_TARGETS__) {
+  font-family: var(--rtl-es-font) !important;
+}
+
+:root :is(__RTL_TEXT_TARGETS__):not(:is(h1, h2, h3, h4, h5, h6, .auto-designer-main-title, .zwork-session-title, [data-session-id] > span.truncate)) {
+  font-size: var(--rtl-es-size) !important;
+  line-height: var(--rtl-es-leading) !important;
+}
+
+:root[data-rtl-es-dir] :is(__RTL_TEXT_TARGETS__)[data-rtl-es-dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: isolate;
+}
+
+:root[data-rtl-es-dir] :is(__RTL_TEXT_TARGETS__)[data-rtl-es-dir="ltr"] {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate;
+}
+
+/* The inline text detects direction. Its block parent aligns the wrapped lines. */
+:root[data-rtl-es-dir] .msg-user-text-bubble > .markdown-body:has(> .zwork-user-text[data-rtl-es-dir="rtl"]) {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+:root[data-rtl-es-dir] .msg-user-text-bubble > .markdown-body:has(> .zwork-user-text[data-rtl-es-dir="ltr"]) {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+/* Task titles live inside navigation buttons. Keep their text direction local. */
+:root[data-rtl-es-dir="auto"] [data-session-id] :is(.zwork-session-title, span.truncate) {
+  unicode-bidi: plaintext;
+}
+
+:root[data-rtl-es-dir="rtl"] [data-session-id] :is(.zwork-session-title, span.truncate) {
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+:root[data-rtl-es-dir] .markdown-body :is(pre, code) {
+  direction: ltr !important;
+  unicode-bidi: isolate;
+}
+
+:root[data-rtl-es-dir] .markdown-body pre {
+  text-align: left !important;
+}
+
+:root[data-rtl-es-dir] .markdown-body :is(ul, ol)[data-rtl-es-dir="rtl"] {
+  padding-left: 0 !important;
+  padding-right: 1.75em !important;
+}
+
+.markdown-body .zwork-markdown-table-scroll {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+:root[data-rtl-es-dir] .zwork-markdown-table-scroll:has(> table[data-rtl-es-dir="rtl"]) {
+  direction: rtl;
+}
+
+.markdown-body .zwork-markdown-table-scroll > table :is(th, td) {
+  min-inline-size: 7ch;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+:root[data-rtl-es-layout] :is(.chat-messages:not(.chat-messages-virtuoso), .chat-messages-virtuoso .chat-virtuoso-scroller [data-index]) {
+  box-sizing: border-box;
+  padding-inline: max(clamp(12px, 2.5%, 24px), calc((100% - var(--rtl-es-width)) / 2)) !important;
+}
+
+:root[data-rtl-es-layout] .zwork-conversation-composer-stack > .zwork-file-composer {
+  padding-inline: max(clamp(12px, 2.5%, 24px), calc((100% - var(--rtl-es-width)) / 2)) !important;
+}
+
+:root[data-rtl-es-layout] .zwork-conversation-composer-stack :is(.zwork-composer-column, .input-box) {
+  inline-size: 100% !important;
+  max-inline-size: var(--rtl-es-width);
+}

@@ -1,0 +1,44 @@
+:root[data-rtl-es-layout]:not([data-onboarding-demo]) {
+  --composer-width: var(--rtl-es-width) !important;
+}
+
+:root[data-rtl-es-font] :is(__HERMES_TEXT_TARGETS__):not(:is(pre, code, kbd, samp, .katex, .mermaid) *) {
+  font-family: var(--rtl-es-font) !important;
+}
+
+:root :is(__HERMES_TEXT_TARGETS__):not(:is(h1, h2, h3, h4, h5, h6, pre, code)):not(:is(pre, code, kbd, samp, .katex, .mermaid) *) {
+  font-size: var(--rtl-es-size) !important;
+  line-height: var(--rtl-es-leading) !important;
+}
+
+:root[data-rtl-es-dir] :is(__HERMES_TEXT_TARGETS__)[data-rtl-es-dir="rtl"]:not(:is(pre, code, kbd, samp, .katex, .mermaid) *) {
+  direction: rtl !important;
+  text-align: start !important;
+  unicode-bidi: isolate;
+}
+
+:root[data-rtl-es-dir] :is(__HERMES_TEXT_TARGETS__)[data-rtl-es-dir="ltr"]:not(:is(pre, code, kbd, samp, .katex, .mermaid) *) {
+  direction: ltr !important;
+  text-align: start !important;
+  unicode-bidi: isolate;
+}
+
+:root[data-rtl-es-dir] [data-slot="aui_assistant-message-content"] .aui-md :is(ul, ol)[data-rtl-es-dir="rtl"] {
+  padding-inline-start: 1.75em !important;
+  padding-inline-end: 0 !important;
+}
+
+:root[data-rtl-es-dir] [data-slot="aui_assistant-message-content"] .aui-md-table:has(> table[data-rtl-es-dir="rtl"]) {
+  direction: rtl;
+}
+
+:root [data-slot="aui_assistant-message-content"] .aui-md-table {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+:root[data-rtl-es-dir] :is([data-slot="aui_assistant-message-content"], [data-slot="aui_user-message-text"])
+  :is(pre, code, kbd, samp, .katex, .mermaid) {
+  direction: ltr !important;
+  unicode-bidi: isolate;
+}

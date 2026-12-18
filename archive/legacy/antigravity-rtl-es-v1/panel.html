@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>RTL ES — تنظیمات Antigravity</title>
+  <link rel="stylesheet" href="./chat.css">
+  <link rel="stylesheet" href="./panel.css">
+  <script src="./renderer.js" defer></script>
+  <script src="./panel.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./panel.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span dir="ltr"><b>RTL ES</b><small>Antigravity</small></span>
+      </a>
+      <a href="#installation" class="header-link"><i aria-hidden="true"></i><span id="connection">وضعیت اتصال</span></a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="hero">
+      <div>
+        <p class="product" dir="ltr">Antigravity Desktop</p>
+        <h1>ظاهر گفت‌وگو</h1>
+        <p class="intro">راست‌چین، تایپوگرافی فارسی و عرض چت را تنظیم کن و نتیجه را هم‌زمان ببین.</p>
+      </div>
+    </div>
+
+    <noscript><div class="offline">برای پنل عملیاتی، فایل <code dir="ltr">Start-RTL-Panel.cmd</code> را از پوشهٔ پروژه اجرا کن.</div></noscript>
+    <aside class="offline" id="offline" hidden>
+      <div><strong id="offline-title">حالت پیش‌نمایش</strong><p id="offline-detail">برای بررسی مسیر نصب و اعمال تغییرات در Antigravity، پنل محلی را از پوشهٔ پروژه اجرا کن.</p></div>
+      <kbd dir="ltr">Start-RTL-Panel.cmd</kbd>
+    </aside>
+
+    <div class="workspace">
+      <div class="controls">
+        <section class="card installation" id="installation" aria-labelledby="installation-title">
+          <div class="card-head">
+            <h2 id="installation-title">نصب Antigravity</h2>
+            <span class="badge" id="state" data-state="pending" role="status">در حال بررسی</span>
+          </div>
+          <p id="detail" class="muted">در حال تشخیص مسیر روی این دستگاه…</p>
+          <div id="selected" class="selected" hidden>
+            <div><span id="source"></span><samp id="version" dir="ltr"></samp></div>
+            <code id="install-path" dir="ltr"></code>
+          </div>
+          <label class="stack" id="candidate-row" hidden>نسخه‌های پیدا‌شده
+            <select id="candidate-list">
+              <option value="">مسیر را انتخاب کن</option>
+            </select>
+          </label>
+          <div class="buttons path-buttons" id="path-buttons" hidden>
+            <button type="button" class="button quiet" id="scan">بررسی دوباره</button>
+            <button type="button" class="button secondary" id="browse">انتخاب فایل اجرایی</button>
+          </div>
+          <details id="manual" hidden>
+            <summary>وارد کردن مسیر با دست</summary>
+            <form id="path-form" class="manual-form">
+              <label for="path-input">مسیر پوشهٔ نصب یا فایل اجرایی</label>
+              <input id="path-input" required type="text" dir="ltr" maxlength="1024" autocomplete="off" placeholder="D:\Apps\Antigravity\Antigravity.exe">
+              <button type="submit" class="button secondary">تأیید مسیر</button>
+            </form>
+          </details>
+          <div class="buttons install-buttons" id="install-buttons" hidden>
+            <button type="button" class="button primary" id="install" disabled>اعمال تنظیمات</button>
+            <button type="button" class="button secondary" id="launch" disabled>اجرای برنامه</button>
+            <button type="button" class="button quiet" id="restore" hidden disabled>بازگردانی نسخهٔ اصلی</button>
+          </div>
+          <p id="target-notice" class="notice" role="status" aria-live="polite" hidden></p>
+        </section>
+
+        <section class="card settings" aria-labelledby="settings-title">
+          <div class="card-head"><h2 id="settings-title">تنظیمات چت</h2></div>
+          <form id="settings-form">
+            <fieldset id="fields">
+              <div class="form-grid">
+                <label class="stack">جهت متن
+                  <select name="direction">
+                    <option value="auto">خودکار</option>
+                    <option value="rtl">راست‌چین</option>
+                    <option value="ltr">چپ‌چین</option>
+                    <option value="original">جهت خود برنامه</option>
+                  </select>
+                </label>
+                <label class="stack">فونت
+                  <select name="font">
+                    <option value="vazirmatn">وزیرمتن</option>
+                    <option value="estedad">استعداد</option>
+                    <option value="samim">صمیم</option>
+                    <option value="original">فونت خود برنامه</option>
+                    <option value="custom">فونت ویندوز</option>
+                  </select>
+                </label>
+              </div>
+              <label class="stack" id="custom-row" hidden>نام فونت در ویندوز
+                <input name="customFont" maxlength="70" dir="auto" autocomplete="off" placeholder="Tahoma">
+              </label>
+              <div class="form-grid">
+                <div class="slider">
+                  <label for="fontSize">اندازهٔ متن <output id="size-value" dir="ltr">15 px</output></label>
+                  <input id="fontSize" name="fontSize" type="range" min="12" max="26" step="1" value="15">
+                </div>
+                <div class="slider">
+                  <label for="lineHeight">فاصلهٔ خطوط <output id="height-value" dir="ltr">1.85</output></label>
+                  <input id="lineHeight" name="lineHeight" type="range" min="1.35" max="2.5" step="0.05" value="1.85">
+                </div>
+              </div>
+              <div class="form-grid">
+                <label class="stack">عرض گفت‌وگو
+                  <select name="layout">
+                    <option value="wide">عرض دلخواه</option>
+                    <option value="fit">پر کردن پنجره</option>
+                    <option value="original">عرض خود برنامه</option>
+                  </select>
+                </label>
+                <div class="slider" id="width-row">
+                  <label for="width">حداکثر عرض <output id="width-value" dir="ltr">1080 px</output></label>
+                  <input id="width" name="width" type="range" min="680" max="1800" step="10" value="1080">
+                </div>
+              </div>
+              <button type="submit" class="button primary save" id="save" hidden>ذخیرهٔ تنظیمات</button>
+            </fieldset>
+          </form>
+          <p id="settings-notice" class="notice" role="status" aria-live="polite" hidden></p>
+        </section>
+      </div>
+
+      <section class="card preview" aria-labelledby="preview-title">
+        <div class="card-head preview-head">
+          <div><h2 id="preview-title">پیش‌نمایش چت</h2><p>متن فارسی، انگلیسی و کد</p></div>
+          <span class="live"><i aria-hidden="true"></i> زنده</span>
+        </div>
+        <div class="example" dir="ltr">
+          <div class="example-top">
+            <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span dir="rtl">گفت‌وگوی نمونه</span>
+          </div>
+          <div class="example-content" data-testid="conversation-view">
+            <div class="conversation-sample">
+              <div data-testid="user-message-content" class="sample-question"><div data-quotable dir="auto">چطور از پروژه یک نسخهٔ پشتیبان بگیرم؟</div></div>
+              <div class="sample-reply">
+                <div class="sample-sender" aria-hidden="true"><b>✦</b><span>Antigravity</span></div>
+                <div data-markdown-root class="sample-answer">
+                  <h3 dir="auto">راهنمای پشتیبان‌گیری</h3>
+                  <p dir="auto">نسخهٔ جدید به‌صورت محلی ذخیره می‌شود. برای شروع، این دو مرحله را انجام بده.</p>
+                  <ul>
+                    <li dir="auto"><strong>Export:</strong> مسیر ذخیره را انتخاب کن و فایل را در پوشهٔ پروژه قرار بده.</li>
+                    <li dir="auto">با دستور زیر بررسی کن فایل در پوشهٔ پشتیبان وجود دارد.</li>
+                  </ul>
+                  <pre dir="ltr"><code>Get-ChildItem -Path .\backups</code></pre>
+                  <p dir="ltr" class="sample-english">The command lists the files in your backup folder.</p>
+                </div>
+              </div>
+              <div data-testid="agent-input-box" class="sample-composer">
+                <div data-lexical-editor contenteditable="true" role="textbox" aria-label="نمونهٔ قابل تایپ" aria-multiline="true"><p dir="auto">اینجا متن دلخواهت را امتحان کن…</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

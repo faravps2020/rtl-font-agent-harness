@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>RTL Font Agent Harness</title>
+  <link rel="stylesheet" href="./fonts.css">
+  <link rel="stylesheet" href="./chat.css">
+  <link rel="stylesheet" href="./panel.css">
+  <script src="./renderer.js" defer></script>
+  <script src="./font-options.js" defer></script>
+  <script src="./panel.js" defer></script>
+</head>
+<body data-harness="home">
+  <!-- Original fallback marks for programs whose installed icon is unavailable. -->
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-hermes" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="15" fill="#172e30"/>
+      <path d="M18 18v28m28-28v28M18 32h28" fill="none" stroke="#91e1cd" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="32" cy="32" r="4" fill="#f1c58a"/>
+    </symbol>
+    <symbol id="i-antigravity" viewBox="0 0 64 64">
+      <defs>
+        <linearGradient id="g-ag-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2564"/><stop offset="1" stop-color="#5b3bd8"/></linearGradient>
+        <linearGradient id="g-ag-fg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#c4b5fd"/></linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="15" fill="url(#g-ag-bg)"/>
+      <path d="M17 47 32 15 47 47" fill="none" stroke="url(#g-ag-fg)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M24.5 38h15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-deepseek" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="15" fill="#4d6bfe"/>
+      <path d="M13 37c0-9.500 7.800-16 17.500-16 5.400 0 8.200 1.700 11.500 1.700 2.700 0 4.600-1.500 6.400-4.200 1.100 3.400.7 6.700-1.200 9.300 3 2 4.600 4.700 4.800 8-2.700-1.400-5.400-1.400-7.700.4-3.300 4.600-8.700 7.500-15.600 7.500C21 44 13 41.500 13 37Z" fill="#fff"/>
+      <circle cx="40" cy="30" r="1.900" fill="#4d6bfe"/>
+    </symbol>
+    <symbol id="i-qwenwork" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="15" fill="#0e0e0e"/>
+      <g fill="#55e895">
+        <path d="M18 16h14l4 4v8h-8v18H18z"/>
+        <path d="M18 16h14l4 4v8h-8v18H18z" transform="rotate(120 32 32)" fill="#86f7b8"/>
+        <path d="M18 16h14l4 4v8h-8v18H18z" transform="rotate(240 32 32)" fill="#3fb36b"/>
+      </g>
+    </symbol>
+    <symbol id="i-opencode" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="15" fill="#201e27"/>
+      <path d="M16 18h32v28H16z" fill="none" stroke="#f5eefa" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="m22 26 6 5-6 5m12 0h8" fill="none" stroke="#d8b9eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-cursor" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="15" fill="#25262a"/>
+      <path d="m20 16 25 17-12 2-5 12-8-31Z" fill="none" stroke="#eef0f5" stroke-width="4" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-kiro" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="15" fill="#5939a6"/>
+      <path d="M19 45V19m0 16 23-16M26 31l18 14" fill="none" stroke="#f3ebff" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-craftanything" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="15" fill="#28365c"/>
+      <path d="M32 14 46 24v16L32 50 18 40V24l14-10Zm0 18 14-8M32 32l-14-8m14 8v18" fill="none" stroke="#dce7ff" stroke-width="3.5" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-autoclaw" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="15" fill="#fc5d1e"/>
+      <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">
+        <path d="M20 16c4 11 4 21-2 32"/><path d="M32 14c4 12 4 24-2 36"/><path d="M44 16c4 11 4 21-2 32"/>
+      </g>
+    </symbol>
+    <symbol id="i-workbuddy" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="15" fill="#193859"/>
+      <path d="M16 22h32v18H32l-8 7v-7h-8z" fill="none" stroke="#dbedff" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M23 31h18" stroke="#9ccaef" stroke-width="3.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-gemini" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="15" fill="#274477"/>
+      <path d="M16 18h32v22H30l-8 7v-7h-6z" fill="none" stroke="#e1edff" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M24 26h16m-16 6h11" stroke="#a8cafc" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-kimi" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="15" fill="#101114"/>
+      <g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 17v30"/><path d="M41 17 25 33l18 14"/>
+      </g>
+      <circle cx="46" cy="18" r="4.500" fill="#1783ff"/>
+    </symbol>
+    <symbol id="i-claude" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="15" fill="#d97757"/>
+      <g fill="none" stroke="#fff4ec" stroke-width="5" stroke-linecap="round">
+        <path d="M32 11v14"/><path d="M32 11v14" transform="rotate(45 32 32)"/><path d="M32 11v14" transform="rotate(90 32 32)"/>
+        <path d="M32 11v14" transform="rotate(135 32 32)"/><path d="M32 11v14" transform="rotate(180 32 32)"/>
+        <path d="M32 11v14" transform="rotate(225 32 32)"/><path d="M32 11v14" transform="rotate(270 32 32)"/>
+        <path d="M32 11v14" transform="rotate(315 32 32)"/>
+      </g>
+    </symbol>
+    <symbol id="i-codex" viewBox="0 0 64 64">
+      <defs><linearGradient id="g-cx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7aa2ff"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+      <rect width="64" height="64" rx="15" fill="#0f1020"/>
+      <path d="M21 46c-5 0-9-3.600-9-8.400 0-4 2.800-7.200 6.600-8 1.400-5.600 6.400-9.600 12.400-9.600 6.800 0 12.200 5 12.900 11.400C48.800 32 52 35.200 52 39.400c0 3.800-3.200 6.600-7.200 6.600Z" fill="url(#g-cx)"/>
+      <path d="m26 31 6 5-6 5M35 42h7" fill="none" stroke="#0f1020" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-t3code" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="15" fill="#0a0a0a"/>
+      <g fill="none" stroke="#fff" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 22h24M22 22v24"/>
+        <path d="M38 22h15l-7 10c5 0 8 3 8 7s-3 7-9 7h-6"/>
+      </g>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M5.300 18.700l1.800-1.800M16.900 7.100l1.800-1.800"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500Z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-system" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></g></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.500C10.500 5 8 4.500 4 4.500v13c4 0 6.500.5 8 2 1.500-1.500 4-2 8-2v-13c-4 0-6.500.5-8 2Z"/><path d="M12 6.500v13"/></g></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.800 2.700 4 5.700 4 9s-1.200 6.300-4 9c-2.800-2.700-4-5.700-4-9s1.200-6.300 4-9Z"/></g></symbol>
+    <symbol id="i-caret" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 6 9 12l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#/">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span dir="ltr"><b>RTL + Font + Responsive</b><small>Agent Harness</small></span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="theme-button" id="theme-button" data-mode="system">
+          <svg class="ico" aria-hidden="true"><use id="theme-icon" href="#i-system"/></svg>
+        </button>
+        <span class="conn" id="connection-wrap"><i aria-hidden="true"></i><span id="connection" data-i18n="header.connecting">Connecting…</span></span>
+        <div class="lang" id="lang">
+          <button type="button" class="lang-button" id="lang-button" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu">
+            <svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg>
+            <span id="lang-current">English</span>
+            <svg class="ico caret" aria-hidden="true"><use href="#i-caret"/></svg>
+          </button>
+          <div class="lang-menu" id="lang-menu" role="menu" hidden>
+            <p class="lang-title" data-i18n="lang.title">Interface language</p>
+            <div id="lang-options"></div>
+            <p class="lang-hint" data-i18n="lang.hint">More languages are coming. To add one, copy en.json in app/panel/i18n, translate it and register it in languages.json.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <aside class="offline" id="launch-note" hidden>
+      <div><strong>Start the panel first</strong><p>This page was opened straight from disk. Double-click <code>Start-RTL-Panel.cmd</code> in the project folder instead: it starts the local server and opens this page for you.</p></div>
+    </aside>
+    <aside class="offline" id="offline" hidden>
+      <div><strong id="offline-title" data-i18n="offline.title">Preview mode</strong><p id="offline-detail" data-i18n="offline.detail">Start the local panel to detect installs and apply changes.</p></div>
+      <kbd dir="ltr">Start-RTL-Panel.cmd</kbd>
+    </aside>
+
+    <!-- HOME: the first thing people see is the harness picker -->
+    <section id="home-view" aria-labelledby="home-title">
+      <div class="home-hero">
+        <p class="eyebrow" dir="ltr">Agent Harness · Windows</p>
+        <h1 id="home-title" data-i18n="home.title">Choose your agent harness</h1>
+        <p class="lead" data-i18n="home.lead">Set right-to-left direction, a Persian font and a comfortable chat width for the desktop app you use. Pick it below.</p>
+      </div>
+      <ul class="harness-grid" id="harness-grid" aria-label="Agent harnesses"></ul>
+      <section class="how" aria-labelledby="how-title">
+        <h2 id="how-title" data-i18n="home.how.title">How it works</h2>
+        <ol>
+          <li><b>1</b><span data-i18n="home.how.1">Pick the app you want to improve.</span></li>
+          <li><b>2</b><span data-i18n="home.how.2">Adjust direction, font and width and watch the live preview.</span></li>
+          <li><b>3</b><span data-i18n="home.how.3">Apply. Depending on the app this patches it (with an automatic backup you can restore) or gives you a short snippet to run once.</span></li>
+        </ol>
+      </section>
+    </section>
+
+    <!-- HARNESS: settings for the chosen app -->
+    <section id="harness-view" hidden>
+      <nav class="switcher" aria-label="Agent harnesses">
+        <a class="back" href="#/"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg><span data-i18n="nav.all">All harnesses</span></a>
+        <div class="tabs" id="switcher" role="tablist"></div>
+      </nav>
+
+      <div class="hero harness-hero">
+        <span class="app-icon hero-icon" id="hero-icon" aria-hidden="true"></span>
+        <div class="hero-text">
+          <p class="product" id="hero-kind" dir="auto"></p>
+          <h1 id="hero-name"></h1>
+          <p class="intro" id="hero-desc"></p>
+        </div>
+        <div class="hero-meta" aria-live="polite">
+          <span class="hero-version" id="hero-version" dir="ltr"></span>
+        </div>
+      </div>
+
+      <div class="workspace" id="workspace">
+        <div class="controls">
+          <!-- Harnesses of kind "builtin" (T3 Code): the app has these options itself, so we only point the way. -->
+          <section class="card callout" id="builtin-card" hidden aria-labelledby="builtin-title">
+            <p class="callout-badge" data-i18n="builtin.badge">No patch needed</p>
+            <h2 id="builtin-title" data-i18n="builtin.title">Set everything inside T3 Code</h2>
+            <p data-i18n-rich="builtin.lead"></p>
+            <ul class="ticks">
+              <li data-i18n="builtin.f1">Interface, prompt, code and terminal fonts, each with its own size</li>
+              <li data-i18n="builtin.f2">Chat width: Comfortable, Wide or Full</li>
+              <li data-i18n="builtin.f3">Light, dark and custom themes</li>
+              <li data-i18n="builtin.f4">Runs your coding agents (for example Codex and Claude Code) from one place</li>
+            </ul>
+            <h3 data-i18n="builtin.stepsTitle">How to apply your settings</h3>
+            <ol class="steps">
+              <li data-i18n-rich="builtin.step1"></li>
+              <li data-i18n-rich="builtin.step2"></li>
+              <li data-i18n-rich="builtin.step3"></li>
+              <li data-i18n-rich="builtin.step4"></li>
+            </ol>
+            <p class="muted" data-i18n="builtin.note">This panel does not touch any T3 Code file, so there is nothing to re-apply after an update.</p>
+          </section>
+
+          <details class="card" id="hermes-guide" hidden>
+            <summary data-i18n="hermes.guide.title"></summary>
+            <ul class="steps">
+              <li data-i18n-rich="hermes.guide.type"></li>
+              <li data-i18n-rich="hermes.guide.direction"></li>
+              <li data-i18n-rich="hermes.guide.layout"></li>
+              <li data-i18n-rich="hermes.guide.reload"></li>
+            </ul>
+          </details>
+
+          <section class="card callout" id="gemini-web" hidden aria-labelledby="gemini-web-title">
+            <h2 id="gemini-web-title" data-i18n="gemini.web.title"></h2>
+            <p data-i18n="gemini.web.lead"></p>
+            <ol class="steps">
+              <li data-i18n-rich="gemini.web.profile"></li>
+              <li data-i18n-rich="gemini.web.appearance"></li>
+              <li data-i18n-rich="gemini.web.install"></li>
+            </ol>
+            <div class="buttons">
+              <a class="button primary" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" data-i18n="gemini.web.open"></a>
+            </div>
+          </section>
+
+          <section class="card installation" id="installation" aria-labelledby="installation-title">
+            <div class="card-head">
+              <h2 id="installation-title"></h2>
+              <span class="badge" id="state" data-state="pending" role="status" data-i18n="state.pending.label">Checking</span>
+            </div>
+            <p id="detail" class="muted" data-i18n="state.pending.detail">Looking for the app on this computer…</p>
+            <div id="selected" class="selected" hidden>
+              <div><span id="source"></span><samp id="version" dir="ltr"></samp></div>
+              <code id="install-path" dir="ltr"></code>
+            </div>
+            <label class="stack" id="candidate-row" hidden><span data-i18n="install.candidates">Versions found</span>
+              <select id="candidate-list">
+                <option value="" data-i18n="install.chooseOption">Choose a location</option>
+              </select>
+            </label>
+            <div class="buttons path-buttons" id="path-buttons" hidden>
+              <button type="button" class="button quiet" id="scan" data-i18n="install.rescan">Scan again</button>
+              <button type="button" class="button secondary" id="browse" data-i18n="install.browse">Choose executable…</button>
+            </div>
+            <details id="manual" hidden>
+              <summary data-i18n="install.manual">Enter the path by hand</summary>
+              <form id="path-form" class="manual-form">
+                <label for="path-input" data-i18n="install.pathLabel">Install folder or executable path</label>
+                <input id="path-input" required type="text" dir="ltr" maxlength="1024" autocomplete="off" placeholder="D:\Apps\App.exe">
+                <button type="submit" class="button secondary" data-i18n="install.pathConfirm">Verify path</button>
+              </form>
+            </details>
+            <div class="buttons install-buttons" id="install-buttons" hidden>
+              <button type="button" class="button primary" id="install" disabled data-i18n="install.apply">Apply settings</button>
+              <button type="button" class="button secondary" id="launch" disabled data-i18n="install.launch">Launch app</button>
+              <button type="button" class="button quiet" id="restore" hidden disabled data-i18n="install.restore">Restore original</button>
+            </div>
+            <div class="auto-repair" id="auto-repair-row" hidden>
+              <label class="auto-repair-toggle">
+                <span class="auto-repair-title" data-i18n="repair.label"></span>
+                <span class="auto-repair-control">
+                  <input type="checkbox" id="auto-repair" role="switch" aria-describedby="auto-repair-help">
+                  <span class="auto-repair-track" aria-hidden="true"></span>
+                </span>
+              </label>
+              <p class="muted" id="auto-repair-help" data-i18n="repair.help"></p>
+              <p class="auto-repair-waiting" id="auto-repair-waiting" role="status" hidden></p>
+              <details class="auto-repair-guide" id="auto-repair-guide">
+                <summary data-i18n="repair.guide"></summary>
+                <ul>
+                  <li data-i18n-rich="repair.service"></li>
+                  <li data-i18n-rich="repair.exit"></li>
+                  <li data-i18n-rich="repair.permission"></li>
+                </ul>
+              </details>
+            </div>
+
+            <div id="claude-tools" hidden>
+              <div class="buttons">
+                <button type="button" class="button primary" id="copy-claude" data-i18n="claude.copy">Copy appearance code</button>
+                <button type="button" class="button quiet" id="reset-claude" data-i18n="claude.reset">Copy restore code</button>
+              </div>
+              <label class="stack" id="claude-code-fallback" hidden><span data-i18n="claude.fallback">Copy the code from this box</span>
+                <textarea id="claude-code" rows="4" dir="ltr" readonly spellcheck="false"></textarea>
+              </label>
+              <details class="guide" id="claude-guide">
+                <summary data-i18n="claude.guide.title">Step-by-step: apply the look in Claude Desktop</summary>
+                <div class="guide-body">
+                  <ol>
+                    <li data-i18n-rich="claude.guide.1"></li>
+                    <li data-i18n-rich="claude.guide.2"></li>
+                    <li data-i18n-rich="claude.guide.3"></li>
+                    <li data-i18n-rich="claude.guide.4"></li>
+                    <li data-i18n-rich="claude.guide.5"></li>
+                  </ol>
+                  <p data-i18n-rich="claude.guide.after"></p>
+                  <p data-i18n-rich="claude.guide.change"></p>
+                  <p data-i18n-rich="claude.guide.undo"></p>
+                </div>
+              </details>
+            </div>
+
+            <div id="hermes-tools" hidden>
+              <div class="buttons">
+                <button type="button" class="button primary" id="copy-hermes" data-i18n="claude.copy"></button>
+                <button type="button" class="button quiet" id="reset-hermes" data-i18n="claude.reset"></button>
+              </div>
+              <label class="stack" id="hermes-code-fallback" hidden><span data-i18n="claude.fallback"></span>
+                <textarea id="hermes-code" rows="4" dir="ltr" readonly spellcheck="false"></textarea>
+              </label>
+              <details class="guide" id="hermes-snippet-guide">
+                <summary data-i18n="hermes.snippetTitle"></summary>
+                <div class="guide-body"><p data-i18n-rich="hermes.snippetSteps"></p><p data-i18n-rich="hermes.snippetAfter"></p></div>
+              </details>
+            </div>
+
+            <div id="workbuddy-tools" hidden>
+              <div class="buttons">
+                <button type="button" class="button primary" id="copy-workbuddy" data-i18n="claude.copy"></button>
+                <button type="button" class="button secondary" id="workbuddy-devtools"></button>
+                <button type="button" class="button quiet" id="reset-workbuddy" data-i18n="claude.reset"></button>
+              </div>
+              <label class="stack" id="workbuddy-code-fallback" hidden><span data-i18n="claude.fallback"></span>
+                <textarea id="workbuddy-code" rows="4" dir="ltr" readonly spellcheck="false"></textarea>
+              </label>
+              <details class="guide" id="workbuddy-guide">
+                <summary data-i18n="workbuddy.guide.title"></summary>
+                <div class="guide-body">
+                  <ol>
+                    <li data-i18n-rich="workbuddy.guide.1"></li>
+                    <li data-i18n-rich="workbuddy.guide.2"></li>
+                    <li data-i18n-rich="workbuddy.guide.3"></li>
+                  </ol>
+                  <p data-i18n-rich="workbuddy.guide.after"></p>
+                  <p data-i18n-rich="workbuddy.guide.undo"></p>
+                </div>
+              </details>
+            </div>
+
+            <div id="codex-tools" hidden>
+              <details class="guide">
+                <summary data-i18n="codex.guide.title">Step-by-step: set the look in Codex Desktop</summary>
+                <div class="guide-body">
+                  <ol>
+                    <li data-i18n-rich="codex.guide.1"></li>
+                    <li data-i18n-rich="codex.guide.2"></li>
+                    <li data-i18n-rich="codex.guide.3"></li>
+                    <li data-i18n-rich="codex.guide.4"></li>
+                  </ol>
+                  <p data-i18n-rich="codex.guide.note"></p>
+                </div>
+              </details>
+            </div>
+
+            <div class="buttons process-actions" id="process-actions" hidden>
+              <button type="button" class="button secondary" id="close-app" data-i18n="process.close">Close the app</button>
+              <button type="button" class="button quiet danger" id="force-close" hidden data-i18n="process.force">Force-end processes</button>
+            </div>
+            <p class="muted process-hint" id="process-hint" hidden></p>
+            <p id="target-notice" class="notice" role="status" aria-live="polite" hidden></p>
+          </section>
+
+          <section class="card settings" aria-labelledby="settings-title">
+            <div class="card-head"><h2 id="settings-title" data-i18n="settings.title">Chat appearance</h2></div>
+            <form id="settings-form">
+              <fieldset id="fields">
+                <div class="form-grid">
+                  <label class="stack" id="direction-row"><span data-i18n="settings.direction">Text direction</span>
+                    <select name="direction">
+                      <option value="auto" data-i18n="settings.direction.auto">Automatic</option>
+                      <option value="rtl" data-i18n="settings.direction.rtl">Right-to-left</option>
+                      <option value="ltr" data-i18n="settings.direction.ltr">Left-to-right</option>
+                      <option value="original" data-i18n="settings.direction.original">App default</option>
+                    </select>
+                  </label>
+                  <label class="stack"><span data-i18n="settings.font">Font</span>
+                    <select name="font">
+                      <option value="vazirmatn" data-font="vazirmatn">Vazirmatn</option>
+                      <option value="original" data-i18n="settings.font.original">App default font</option>
+                      <option value="custom" data-i18n="settings.font.custom">Windows font</option>
+                    </select>
+                  </label>
+                </div>
+                <label class="stack" id="custom-row" hidden><span data-i18n="settings.customFont">Windows font name</span>
+                  <input name="customFont" maxlength="70" dir="auto" autocomplete="off" placeholder="Tahoma">
+                </label>
+                <div class="form-grid">
+                  <div class="slider">
+                    <label for="fontSize"><span id="size-label" data-i18n="settings.size">Text size</span> <output id="size-value" dir="ltr">15 px</output></label>
+                    <input id="fontSize" name="fontSize" type="range" min="12" max="26" step="1" value="15">
+                  </div>
+                  <div class="slider" id="spacing-row">
+                    <label for="lineHeight"><span data-i18n="settings.spacing">Line spacing</span> <output id="height-value" dir="ltr">1.85</output></label>
+                    <input id="lineHeight" name="lineHeight" type="range" min="1.35" max="2.5" step="0.05" value="1.85">
+                  </div>
+                </div>
+                <div class="form-grid" id="layout-row">
+                  <label class="stack"><span data-i18n="settings.layout">Chat width</span>
+                    <select name="layout">
+                      <option value="wide" data-i18n="settings.layout.wide">Custom width</option>
+                      <option value="fit" data-i18n="settings.layout.fit">Fill the window</option>
+                      <option value="original" data-i18n="settings.layout.original">App default width</option>
+                    </select>
+                  </label>
+                  <div class="slider" id="width-row">
+                    <label for="width"><span data-i18n="settings.maxWidth">Maximum width</span> <output id="width-value" dir="ltr">1080 px</output></label>
+                    <input id="width" name="width" type="range" min="680" max="1800" step="10" value="1080">
+                  </div>
+                </div>
+                <button type="submit" class="button primary save" id="save" hidden data-i18n="settings.save">Save settings</button>
+              </fieldset>
+            </form>
+            <form id="codex-theme-form" class="codex-theme-form" hidden>
+              <label class="stack" for="codex-theme"><span data-i18n="codex.theme.current">Current Codex theme</span>
+                <textarea id="codex-theme" rows="2" dir="ltr" required maxlength="6000" spellcheck="false" placeholder="codex-theme-v1:…"></textarea>
+              </label>
+              <button type="submit" class="button secondary" data-i18n="codex.theme.copy">Copy theme with chosen font</button>
+              <label class="stack" id="codex-theme-fallback" hidden><span data-i18n="codex.theme.ready">Theme ready to import into Codex</span>
+                <textarea id="codex-theme-output" rows="2" dir="ltr" readonly spellcheck="false"></textarea>
+              </label>
+            </form>
+            <p id="settings-notice" class="notice" role="status" aria-live="polite" hidden></p>
+          </section>
+        </div>
+
+        <section class="card preview" id="preview" aria-labelledby="preview-title">
+          <div class="card-head preview-head">
+            <div><h2 id="preview-title" data-i18n="preview.title">Live preview</h2><p data-i18n="preview.sub">Persian, English and code</p></div>
+            <span class="live"><i aria-hidden="true"></i> <span data-i18n="preview.live">Live</span></span>
+          </div>
+          <div class="example" dir="ltr">
+            <div class="example-top">
+              <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span dir="auto" id="preview-window-title" data-i18n="preview.window">Sample conversation</span>
+            </div>
+            <div class="example-content" data-testid="conversation-view">
+              <div class="conversation-sample">
+                <div data-testid="user-message-content" class="sample-question"><div data-quotable dir="auto">چطور از پروژه یک نسخهٔ پشتیبان بگیرم؟</div></div>
+                <div class="sample-reply">
+                  <div class="sample-sender" aria-hidden="true"><span class="app-icon sample-icon" id="preview-icon"></span><span id="preview-harness"></span></div>
+                  <div data-markdown-root class="sample-answer">
+                    <h3 dir="auto">راهنمای پشتیبان‌گیری</h3>
+                    <p dir="auto">نسخهٔ جدید به‌صورت محلی ذخیره می‌شود. برای شروع، این دو مرحله را انجام بده.</p>
+                    <ul>
+                      <li dir="auto"><strong>Export:</strong> مسیر ذخیره را انتخاب کن و فایل را در پوشهٔ پروژه قرار بده.</li>
+                      <li dir="auto">با دستور زیر بررسی کن فایل در پوشهٔ پشتیبان وجود دارد.</li>
+                    </ul>
+                    <pre dir="ltr"><code>Get-ChildItem -Path .\backups</code></pre>
+                    <p dir="ltr" class="sample-english">The command lists the files in your backup folder.</p>
+                  </div>
+                </div>
+                <div data-testid="agent-input-box" class="sample-composer">
+                  <div data-lexical-editor contenteditable="true" role="textbox" aria-label="Typing sample" data-i18n-attr="aria-label:preview.composerLabel" aria-multiline="true"><p dir="auto">اینجا متن دلخواهت را امتحان کن…</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <span data-i18n="footer.local">Everything runs locally on your computer. Nothing is sent anywhere.</span>
+    <span class="fonts-status"><span id="fonts-status" role="status" aria-live="polite"></span> <button type="button" class="link-button" id="fonts-reinstall" hidden data-i18n="fonts.reinstall">Reinstall fonts</button></span>
+    <span dir="ltr">docs/README.md</span>
+  </footer>
+</body>
+</html>

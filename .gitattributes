@@ -1,0 +1,12 @@
+# Normalize text files in the repository; keep Windows scripts and binaries intact.
+* text=auto
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+*.ttf binary
+*.otf binary
+*.woff2 binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.zip binary

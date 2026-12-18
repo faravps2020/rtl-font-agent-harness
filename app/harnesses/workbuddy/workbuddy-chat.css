@@ -1,0 +1,67 @@
+html[data-rtl-es-workbuddy] :is(__WORKBUDDY_MESSAGES__, __WORKBUDDY_EDITOR__) {
+  font-size: var(--rtl-es-size) !important;
+  line-height: var(--rtl-es-leading) !important;
+}
+
+html[data-rtl-es-workbuddy][data-rtl-es-font] :is(__WORKBUDDY_TEXT__) {
+  font-family: var(--rtl-es-font) !important;
+}
+
+html[data-rtl-es-workbuddy] [data-rtl-es-dir="rtl"] {
+  direction: rtl !important;
+  unicode-bidi: isolate !important;
+  text-align: right !important;
+}
+
+html[data-rtl-es-workbuddy] [data-rtl-es-dir="ltr"] {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  text-align: left !important;
+}
+
+html[data-rtl-es-workbuddy] :is(ul, ol)[data-rtl-es-dir] {
+  padding-inline: 1.6em 0 !important;
+}
+
+html[data-rtl-es-workbuddy][data-rtl-es-dir] :is(__WORKBUDDY_MESSAGES__, __WORKBUDDY_EDITOR__) :is(pre, code, kbd, samp) {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  text-align: left !important;
+}
+
+html[data-rtl-es-workbuddy][data-rtl-es-font] :is(__WORKBUDDY_MESSAGES__, __WORKBUDDY_EDITOR__) :is(pre, code, kbd, samp) {
+  font-family: ui-monospace, Consolas, monospace !important;
+}
+
+html[data-rtl-es-workbuddy] :is(.cb-markdown-table-wrapper, .cr-markdown) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+html[data-rtl-es-workbuddy] .cb-markdown-table-wrapper {
+  overflow-x: auto;
+}
+
+html[data-rtl-es-workbuddy] .cb-markdown-table-wrapper:has(> table[data-rtl-es-dir="rtl"]) {
+  direction: rtl;
+}
+
+html[data-rtl-es-workbuddy][data-rtl-es-layout] :is(.conversation-shell, .conversation-shell__main) {
+  --wb-conversation-panel-min-width: 0px !important;
+}
+
+html[data-rtl-es-workbuddy][data-rtl-es-layout] :is(.conversation-timeline, .conversation-input-area) {
+  --cr-message-list-max-content-width: var(--rtl-es-width) !important;
+  --cr-message-list-content-inline-padding: clamp(12px, 2.5%, 32px);
+}
+
+html[data-rtl-es-workbuddy][data-rtl-es-layout] :is(
+  .conversation-timeline .cr-message-list__content, .conversation-input-area, .wb-home-route__input-wrap
+) {
+  max-inline-size: min(100%, var(--rtl-es-width)) !important;
+  margin-inline: auto;
+}
+
+html[data-rtl-es-workbuddy][data-rtl-es-layout] .main-content--chat [class*="_cbChat_"] {
+  --cb-chat-max-content-width: var(--rtl-es-width) !important;
+}

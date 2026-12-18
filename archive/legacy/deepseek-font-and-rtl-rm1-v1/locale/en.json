@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Font & RTL Direction",
+    "description": "Select custom fonts (Vazirmatn, Shabnam, etc.) in Settings and enable automatic RTL direction (dir=auto) for Persian chat bubbles and input textarea."
+  }
+}

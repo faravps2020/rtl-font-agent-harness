@@ -1,0 +1,91 @@
+/* Chat selectors mapped to the Antigravity Desktop Hub. */
+html[data-rtl-es-layout] {
+  --max-conversation-width: var(--rtl-es-width) !important;
+}
+
+html[data-rtl-es-layout] [style*="max-width: max(30vw, var(--max-conversation-width"] {
+  max-width: min(100%, var(--rtl-es-width)) !important;
+}
+
+:is([data-testid="conversation-view"], [data-testid="subagent-tab-conversation"], [data-testid="side-question-tab-conversation"]) {
+  min-inline-size: 0;
+}
+
+html[data-rtl-es-font] :is([data-testid="conversation-view"], [data-testid="subagent-tab-conversation"], [data-testid="side-question-tab-conversation"])
+  :is([data-markdown-root], [data-markdown-virtualized]),
+html[data-rtl-es-font] [data-testid="user-message-content"] [data-quotable],
+html[data-rtl-es-font] :is([data-testid="agent-input-box"], [data-agent-composer-root])
+  :is([data-lexical-editor], textarea[aria-multiline="true"]) {
+  font-family: var(--rtl-es-font) !important;
+}
+
+:is([data-testid="conversation-view"], [data-testid="subagent-tab-conversation"], [data-testid="side-question-tab-conversation"])
+  :is([data-markdown-root], [data-markdown-virtualized]),
+:is([data-testid="conversation-view"], [data-testid="subagent-tab-conversation"], [data-testid="side-question-tab-conversation"])
+  :is([data-markdown-root], [data-markdown-virtualized]) :where(p, li, blockquote, th, td):not(:where(pre *, .code-block *, .monaco-editor *)),
+[data-testid="user-message-content"] [data-quotable],
+:is([data-testid="agent-input-box"], [data-agent-composer-root])
+  :is([data-lexical-editor], textarea[aria-multiline="true"], [data-lexical-editor] p) {
+  font-size: var(--rtl-es-size) !important;
+  line-height: var(--rtl-es-leading) !important;
+}
+
+html[data-rtl-es-font] :is([data-testid="conversation-view"], [data-testid="subagent-tab-conversation"], [data-testid="side-question-tab-conversation"])
+  :is([data-markdown-root], [data-markdown-virtualized])
+  :is(p, h1, h2, h3, h4, h5, h6, li, th, td):not(:where(pre *, .code-block *, .monaco-editor *)) {
+  font-family: inherit !important;
+}
+
+html[data-rtl-es-dir] [data-rtl-es-dir="rtl"] {
+  direction: rtl !important;
+  text-align: start !important;
+  unicode-bidi: isolate !important;
+}
+
+html[data-rtl-es-dir] [data-rtl-es-dir="ltr"] {
+  direction: ltr !important;
+  text-align: start !important;
+  unicode-bidi: isolate !important;
+}
+
+html[data-rtl-es-dir] :is(ul, ol)[data-rtl-es-dir] {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  padding-inline-start: 1.65em !important;
+}
+
+html[data-rtl-es-dir] .markdown-alert[data-rtl-es-dir] > .markdown-alert-title {
+  direction: inherit !important;
+  text-align: start !important;
+}
+
+html[data-rtl-es-dir] :is(
+  :is([data-testid="conversation-view"], [data-testid="subagent-tab-conversation"], [data-testid="side-question-tab-conversation"])
+    :is([data-markdown-root], [data-markdown-virtualized]),
+  [data-testid="user-message-content"] [data-quotable]
+)
+  :is(pre, code, kbd, samp, .code-block, .monaco-editor) {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate !important;
+}
+
+html[data-rtl-es-font] :is(
+  :is([data-testid="conversation-view"], [data-testid="subagent-tab-conversation"], [data-testid="side-question-tab-conversation"])
+    :is([data-markdown-root], [data-markdown-virtualized]),
+  [data-testid="user-message-content"] [data-quotable]
+)
+  :is(pre, code, kbd, samp, .code-block) {
+  font-family: var(--font-mono, ui-monospace, Consolas, monospace) !important;
+}
+
+:is([data-testid="conversation-view"], [data-testid="subagent-tab-conversation"], [data-testid="side-question-tab-conversation"])
+  :is([data-markdown-root], [data-markdown-virtualized]) :is(img, video) {
+  max-inline-size: 100%;
+}
+
+:is([data-testid="conversation-view"], [data-testid="subagent-tab-conversation"], [data-testid="side-question-tab-conversation"])
+  :is([data-markdown-root], [data-markdown-virtualized]) :is(pre, .md-table-scroll) {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}

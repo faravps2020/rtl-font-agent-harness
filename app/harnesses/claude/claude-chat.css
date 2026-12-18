@@ -1,0 +1,42 @@
+/* Claude's transcript and composer already clamp their content to the pane and its gutters. */
+html[data-rtl-es-claude][data-rtl-es-layout="wide"] {
+  --rtl-es-claude-measure: var(--rtl-es-width);
+}
+html[data-rtl-es-claude][data-rtl-es-layout="fit"] {
+  --rtl-es-claude-measure: max(0px, calc(100cqi - 2rem));
+}
+html[data-rtl-es-claude][data-rtl-es-layout],
+html[data-rtl-es-claude][data-rtl-es-layout] :is(.epitaxy-root, [data-epitaxy-chat-column], [data-testid="chat-column"], [data-chat-column], [data-transcript-width]) {
+  --transcript-width: var(--rtl-es-claude-measure) !important;
+  --transcript-measure: var(--rtl-es-claude-measure) !important;
+  --chat-column-measure: var(--rtl-es-claude-measure) !important;
+}
+
+html[data-rtl-es-claude] :is(__CLAUDE_TEXT_TARGETS__) {
+  font-size: var(--rtl-es-size) !important;
+  line-height: var(--rtl-es-leading) !important;
+}
+html[data-rtl-es-claude][data-rtl-es-font] :is(__CLAUDE_TEXT_TARGETS__) {
+  font-family: var(--rtl-es-font) !important;
+}
+html[data-rtl-es-claude] [data-rtl-es-dir="rtl"] {
+  direction: rtl !important;
+  text-align: start !important;
+  unicode-bidi: isolate !important;
+}
+html[data-rtl-es-claude] [data-rtl-es-dir="ltr"] {
+  direction: ltr !important;
+  text-align: start !important;
+  unicode-bidi: isolate !important;
+}
+html[data-rtl-es-claude] :is(ul, ol)[data-rtl-es-dir] {
+  padding-inline: 1.6em 0 !important;
+}
+html[data-rtl-es-claude][data-rtl-es-font] :is(__CLAUDE_TEXT_TARGETS__) :is(code, kbd, samp) {
+  font-family: var(--font-mono, ui-monospace, Consolas, monospace) !important;
+}
+html[data-rtl-es-claude][data-rtl-es-dir] :is([data-testid="chat-column"], [data-chat-column], [data-epitaxy-chat-column], .epitaxy-chat-panel, [data-epitaxy-transcript-region], [data-testid="epitaxy-virtual-transcript"], [data-testid="assistant-message"]) :is(pre, code, kbd, samp, .katex, .monaco-editor, .mermaid) {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate !important;
+}

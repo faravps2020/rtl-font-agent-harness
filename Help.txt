@@ -1,0 +1,3 @@
+Double-click Start-RTL-Panel.cmd: it starts a small local server and opens the control panel in your browser, where you do everything else (needs Node.js 20 or later).
+On the first run it also installs the bundled Persian fonts for your Windows account (no administrator rights; remove them with: node app\server\server.mjs fonts uninstall).
+Developers and AI agents: read docs\README.md first.

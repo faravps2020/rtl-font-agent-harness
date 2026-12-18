@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bgGrad)"/>
+  <!-- Letter A -->
+  <text x="21" y="36" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">A</text>
+  <!-- Persian letter Fa / Alef -->
+  <text x="43" y="37" font-family="'Vazirmatn', 'Tahoma', sans-serif" font-size="22" font-weight="700" fill="#67e8f9" text-anchor="middle">ف</text>
+  <!-- RTL / LTR double arrow below -->
+  <path d="M18 46 L46 46" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M23 42 L17 46 L23 50" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M41 42 L47 46 L41 50" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
