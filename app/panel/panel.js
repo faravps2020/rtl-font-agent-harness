@@ -19,6 +19,7 @@ const fallbackHarnesses = [
   { id: 'opencode', title: 'OpenCode Desktop', executable: 'OpenCode.exe', kind: 'patch' },
   { id: 'cursor', title: 'Cursor', executable: 'Cursor.exe', kind: 'patch' },
   { id: 'kiro', title: 'Kiro', executable: 'Kiro.exe', kind: 'patch' },
+  { id: 'vibe', title: 'Vibe', executable: 'Vibe.exe', kind: 'patch' },
   { id: 'craftanything', title: 'Craft Anything', executable: 'craft-anything.exe', kind: 'diagnostics' },
   { id: 'kimi', title: 'Kimi Desktop', executable: 'Kimi.exe', kind: 'diagnostics' },
   { id: 'gemini', title: 'Gemini Desktop', executable: 'Gemini.exe', kind: 'diagnostics' },

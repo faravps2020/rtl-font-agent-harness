@@ -22,6 +22,7 @@ owner's installed apps. Nothing was launched or modified.
 | OpenCode Desktop (`opencode`) | `patch` (asar) | r1 / 2.4.5 | 2.4.5 (2026-12-07) | `ready`, `check` passes | [opencode.md](opencode.md) |
 | Cursor (`cursor`) | `patch` (workbench window hook) | r1 / 3.32.24 | 3.32.24 (2026-12-08) | `ready`, `check` passes | [cursor.md](cursor.md) |
 | Kiro (`kiro`) | `patch` (bundled chat extension hook) | r1 / 1.4.178 | 1.4.178 (2026-12-08) | `ready`, `check` passes | [kiro.md](kiro.md) |
+| Vibe (`vibe`) | `patch` (ASAR and executable header checksum) | r2 / 1.13.0 | 1.13.0 (2026-12-19) | Owner tested the patch in Vibe and confirmed it works. Restore verified on a copy. | [vibe.md](vibe.md) |
 | Craft Anything (`craftanything`) | `diagnostics` (native egui) | none / 0.6.1 | 0.6.1 (2026-12-08) | Windows executable and version verified, appearance patch unavailable | [craftanything.md](craftanything.md) |
 | AutoClaw (`autoclaw`) | `patch` (unpacked file) | r3 / 2.6.1 | 2.6.1 (2026-11-30) | `ready`, `check` passes, apply and restore tested on a copy | [autoclaw.md](autoclaw.md) |
 | Kimi Desktop (`kimi`) | `diagnostics` | none / 3.2.28 | 3.2.28 | `unsupported`, reason `archive-protected`; no appearance support | [kimi.md](kimi.md) |

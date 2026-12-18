@@ -43,7 +43,8 @@ export function readArchive(bytes) {
     return contents;
   }
 
-  return { header, data, entry, get };
+  const headerHash = () => sha256(bytes.subarray(16, 16 + jsonSize));
+  return { header, data, entry, get, headerHash };
 }
 
 export function appendToArchive(archive, files) {

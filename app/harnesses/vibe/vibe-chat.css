@@ -1,0 +1,54 @@
+/* Mistral Vibe Desktop (le-chat-desktop): RTL direction, Persian font and chat width.
+   The chat surfaces (Code sessions, Chat, Work, Bots) render messages with
+   [data-message-author-role], [data-message-part-type], .markdown-container-style and a
+   composer under [data-composer-editor]. User messages are .group/user-message bubbles whose
+   text is a read-only ProseMirror editor (.rich-text-editor). Every chat column is centered
+   with the Tailwind class max-w-[50.625rem] (810px). Vibe uses Tailwind v4 cascade layers,
+   so these unlayered rules take precedence over its @layer utilities. */
+
+:root[data-rtl-es-layout] .max-w-\[50\.625rem\] {
+  max-width: var(--rtl-es-width) !important;
+}
+
+:root[data-rtl-es-font] :is(__RTL_TEXT_TARGETS__) {
+  font-family: var(--rtl-es-font) !important;
+}
+
+:root[data-rtl-es-font] :is(.markdown-container-style, [data-message-part-type], [data-composer-editor], .rich-text-editor)
+  :is(code, pre, kbd, samp) {
+  font-family: var(--rtl-es-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace) !important;
+}
+
+:root :is(__RTL_TEXT_TARGETS__) {
+  font-size: var(--rtl-es-size) !important;
+  line-height: var(--rtl-es-leading) !important;
+  min-inline-size: 0;
+}
+
+:root[data-rtl-es-dir] :is(__RTL_TEXT_TARGETS__)[data-rtl-es-dir="rtl"] {
+  direction: rtl !important;
+  text-align: start !important;
+  unicode-bidi: isolate !important;
+}
+
+:root[data-rtl-es-dir] :is(__RTL_TEXT_TARGETS__)[data-rtl-es-dir="ltr"] {
+  direction: ltr !important;
+  text-align: start !important;
+  unicode-bidi: isolate !important;
+}
+
+:root[data-rtl-es-dir] :is(.markdown-container-style, [data-message-part-type], [data-composer-editor], .rich-text-editor)
+  :is(pre, code, kbd, samp) {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate !important;
+}
+
+:root[data-rtl-es-layout] .markdown-table {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+:root[data-rtl-es-layout] .markdown-table :is(th, td) {
+  overflow-wrap: anywhere;
+}

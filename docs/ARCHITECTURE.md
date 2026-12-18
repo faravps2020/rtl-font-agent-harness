@@ -29,7 +29,7 @@ folders. The icon endpoint accepts a registered harness id and reads only the ic
 
 | kind | Harnesses | What "Apply" does |
 |---|---|---|
-| `patch` | Antigravity, DeepSeek, QwenWork, AutoClaw, OpenCode, Cursor, Kiro | Backs up the app archive or installed entry file in a SHA-256-named `.bak` and installs the hook and assets. Restore puts the exact original entry back. |
+| `patch` | Antigravity, DeepSeek, QwenWork, AutoClaw, OpenCode, Cursor, Kiro, Vibe | Backs up the app archive or installed entry file in a SHA-256-named `.bak` and installs the hook and assets. Restore puts the exact original entry back. |
 | `plugin` | Hermes Agent | Builds a local Desktop plugin under the user's Hermes home. Remove deletes the managed plugin file. |
 | `snippet` | Claude Desktop, WorkBuddy AI | Builds a JavaScript snippet for DevTools under Sources → Snippets. The snippet runs in the current renderer. WorkBuddy also has an explicit panel action to save its built-in profiling preference for the next launch. |
 | `native` | Codex Desktop | Rewrites the content font inside the app's own exportable theme (`codex-theme-v1`). The user imports it in Appearance. |
@@ -53,6 +53,9 @@ there is any official extension point. See [harnesses/](harnesses/README.md) for
 4. **Write** under a lock file, only if the app is not running, only if the file on disk still equals what was read;
    atomic temp-file + rename. The ASAR integrity fuse is checked for archive replacement. AutoClaw, Cursor and Kiro
    use their installed JavaScript entry files. Kiro's built-in extension renders the chat webviews and uses their existing CSP nonce.
+   Vibe keeps Electron ASAR validation enabled and updates the embedded archive header hash in `Vibe.exe`. The installer
+   verifies the original pair, keeps `Vibe.exe.rtl-es-<sha256>.bak`, and records `exeHash` in `patch.json`. Restore verifies
+   both backups and restores the executable before the archive. [Vibe adapter](harnesses/vibe.md)
 5. **Restore**: read the marker, load the matching backup, verify its hash, put it back.
 
 Revision numbers: `patchRevision` in the registry identifies what a patch writes. The panel shows "Update patch" when

@@ -34,6 +34,7 @@ function trustedUrl(value, markdown, profile, loopbackProtocol) {
   if (profile && typeof value === 'string' && value.startsWith('file:///')) return new URL(value);
   if (profile?.cursorWorkbench && typeof value === 'string' && value.startsWith('vscode-file://vscode-app/')) return new URL(value);
   if (profile?.localPathPattern && value === 'oc://renderer/index.html') return new URL(value);
+  if (profile?.origin && typeof value === 'string' && value.startsWith(profile.origin + '/')) return new URL(value);
   if (markdown) return value === 'dsh-app://app' ? new URL(value) : null;
   if (!Number.isInteger(value) || value < 1 || value > 65535) return null;
   if (loopbackProtocol !== 'https:' && loopbackProtocol !== 'http:') return null;

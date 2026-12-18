@@ -37,6 +37,7 @@
   "harness.kiro.desc": "جهت متن، فونت و عرض گفت‌وگو را در چت داخلی Kiro تنظیم کن. می‌توانی افزونهٔ جداگانهٔ Niro RTL را حذف کنی.",
   "compat.cursor-layout": "ساختار چت Cursor در نمای Agents و ادیتور این نسخه تأیید نشد.",
   "compat.kiro-layout": "ساختار چت داخلی Kiro در این نسخه تأیید نشد.",
+  "harness.vibe.desc": "Mistral Vibe Desktop. جهت متن، فونت و عرض گفت‌وگو را در بخش‌های Code، Chat، Work و Bots تنظیم کن.",
   "harness.opencode.desc": "عرض گفت‌وگو، جهت متن و فونت پیام‌ها، عنوان‌ها، کارت سؤال و کادر تایپ را در OpenCode Desktop تنظیم کن.",
   "compat.opencode-view": "نمای محلی گفت‌وگو در این نسخهٔ OpenCode تأیید نشد.",
   "compat.opencode-layout": "ساختار گفت‌وگو در این نسخهٔ OpenCode تأیید نشد.",
@@ -145,6 +146,9 @@
 
   "compat.deepseek-view": "پنجرهٔ چت DeepSeek در این نسخه قابل تأیید نیست.",
   "compat.deepseek-layout": "ساختار چت DeepSeek در این نسخه قابل تأیید نیست.",
+  "compat.vibe-view": "پنجرهٔ دسکتاپ Vibe یا نشانی محلی برنامه در این نسخه قابل تأیید نیست.",
+  "compat.vibe-layout": "ساختار چت Vibe در این نسخه قابل تأیید نیست.",
+  "compat.vibe-fuses": "تطابق فایل اجرایی Vibe با بستهٔ برنامه یا نسخهٔ پشتیبان تأیید نشد.",
   "compat.qwenwork-view": "پنجرهٔ چت QwenWork در این نسخه قابل تأیید نیست.",
   "compat.qwenwork-layout": "ساختار چت QwenWork در این نسخه قابل تأیید نیست.",
   "compat.autoclaw-view": "پنجرهٔ چت AutoClaw در این نسخه قابل تأیید نیست.",

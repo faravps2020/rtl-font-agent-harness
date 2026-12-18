@@ -37,6 +37,7 @@
   "harness.kiro.desc": "Set text direction, font and conversation width in Kiro's built-in chat. You can remove the separate Niro RTL extension.",
   "compat.cursor-layout": "This version's Cursor Agent and IDE chat layout could not be verified.",
   "compat.kiro-layout": "This version's built-in Kiro chat could not be verified.",
+  "harness.vibe.desc": "Mistral Vibe Desktop. Set text direction, font and conversation width for the Code, Chat, Work and Bots surfaces.",
   "harness.opencode.desc": "OpenCode Desktop. Set conversation width, text direction and font for messages, titles, questions and the composer.",
   "compat.opencode-view": "This OpenCode version's local chat window could not be verified.",
   "compat.opencode-layout": "This OpenCode version's conversation layout could not be verified.",
@@ -145,6 +146,9 @@
 
   "compat.deepseek-view": "This DeepSeek version's chat window could not be verified.",
   "compat.deepseek-layout": "This DeepSeek version's chat layout could not be verified.",
+  "compat.vibe-view": "This Vibe version's desktop window or local app origin could not be verified.",
+  "compat.vibe-layout": "This Vibe version's chat layout could not be verified.",
+  "compat.vibe-fuses": "The Vibe executable could not be matched to its app archive or backup.",
   "compat.qwenwork-view": "This QwenWork version's chat window could not be verified.",
   "compat.qwenwork-layout": "This QwenWork version's chat layout could not be verified.",
   "compat.autoclaw-view": "This AutoClaw version's chat window could not be verified.",

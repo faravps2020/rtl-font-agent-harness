@@ -15,6 +15,7 @@ import { addAutoClawHook, autoClawEntry, autoClawHookFolder, inspectAutoClaw } f
 import { addOpenCodeHook, inspectOpenCode, openCodeEntry } from '../harnesses/opencode/opencode-compat.mjs';
 import { addCursorHook, cursorEntry, inspectCursor } from '../harnesses/cursor/cursor-compat.mjs';
 import { addKiroHook, inspectKiro, kiroEntry, kiroHookFolder } from '../harnesses/kiro/kiro-compat.mjs';
+import { addVibeHook, bindVibeArchive, inspectVibe, inspectVibeExecutable, matchesVibePatch, vibeEntry, vibeHookFolder } from '../harnesses/vibe/vibe-compat.mjs';
 import { createCraftAnythingInstaller } from '../harnesses/craftanything/craftanything.mjs';
 import { geminiVersion, readGeminiBuildVersion, resolveGeminiBuild } from '../harnesses/gemini/gemini.mjs';
 import { buildWorkBuddySnippet, resetWorkBuddySnippet, resolveWorkBuddyRuntime, supportsWorkBuddySnippet,
@@ -81,6 +82,14 @@ export const harnesses = Object.freeze({
     kind: 'patch', profile: 'Kiro built-in chat webviews', inspect: inspectKiro, patch: addKiroHook, stylesheet: 'harnesses/kiro/kiro-chat.css',
     extraAssets: [['kiro-webview.cjs', 'harnesses/kiro/kiro-webview.cjs']],
   }),
+  vibe: Object.freeze({
+    id: 'vibe', title: 'Vibe', executable: 'Vibe.exe', folder: 'le-chat-desktop',
+    packageName: 'le-chat-desktop', main: 'out/main/index.js', target: vibeEntry, archiveFolder: vibeHookFolder,
+    version: /^\d+\.\d+\.\d+$/, testedVersion: '1.13.0', patchRevision: 2, maxArchiveBytes: 512 * 1024 * 1024,
+    kind: 'patch', profile: 'Mistral Vibe Desktop chat', inspect: inspectVibe, patch: addVibeHook,
+    stylesheet: 'harnesses/vibe/vibe-chat.css',
+    archiveIntegrity: { inspect: inspectVibeExecutable, bind: bindVibeArchive, matchesPatch: matchesVibePatch },
+  }),
   craftanything: Object.freeze({
     id: 'craftanything', title: 'Craft Anything', executable: 'craft-anything.exe', folder: 'Craft Anything',
     version: /^\d+\.\d+\.\d+(?:[-+][\w.-]+)?$/, testedVersion: '0.6.1', registryName: 'Craft Anything',
@@ -131,6 +140,9 @@ const compatibilityMessages = {
   'opencode-layout': 'The OpenCode chat layout could not be verified.',
   'cursor-layout': 'The Cursor Agent and IDE chat layout could not be verified.',
   'kiro-layout': 'The built-in Kiro chat webviews could not be verified.',
+  'vibe-view': 'The Vibe desktop window or its local app origin could not be verified.',
+  'vibe-layout': 'The Vibe chat layout could not be verified.',
+  'vibe-fuses': 'The Vibe executable could not be matched to its app archive or backup.',
   'hermes-plugin-api': 'The Hermes Desktop plugin loader could not be verified.',
   'hermes-layout': 'The Hermes Desktop chat layout could not be verified.',
   'hermes-plugin-conflict': 'The Hermes plugin path contains a file this panel does not manage.',
@@ -173,7 +185,8 @@ function verifyPackage(pkg, harness) {
 
 function verifyPatch(patch, version, harness) {
   if (patch && (!hashFormat.test(patch.originalHash) || patch.appVersion !== version ||
-      (patch.harness && patch.harness !== harness.id))) throw new Error('The installed RTL ES patch metadata is invalid.');
+      (patch.harness && patch.harness !== harness.id) ||
+      (patch.exeHash !== undefined && !hashFormat.test(patch.exeHash)))) throw new Error('The installed RTL ES patch metadata is invalid.');
 }
 
 function parseArchive(bytes, harness, buildVersion) {
@@ -196,7 +209,7 @@ export function createInstaller(dir, id = 'antigravity') {
   if (id === 't3code') return createT3CodeInstaller(installDir, harness);
   if (id === 'hermes') return createHermesInstaller(installDir, harness);
   if (id === 'craftanything') return createCraftAnythingInstaller(installDir, harness);
-  const { patchRevision } = harness;
+  const { patchRevision, archiveIntegrity } = harness;
   const diagnosticReason = harness.diagnosticReason ?? 'kimi-renderer';
   const runtime = harness.resolveRuntime?.(installDir);
   const resources = path.join(runtime?.directory ?? installDir, 'resources');
@@ -250,7 +263,30 @@ export function createInstaller(dir, id = 'antigravity') {
     return { file, bytes };
   }
 
-  async function buildPatch(original, bytes) {
+  function exeBackupPath(originalHash) {
+    if (!hashFormat.test(originalHash)) throw new Error('Invalid backup checksum.');
+    return exeFile + '.rtl-es-' + originalHash + '.bak';
+  }
+
+  async function readExeBackup(patch) {
+    const bytes = await readOptional(exeBackupPath(patch.exeHash));
+    if (!bytes) throw new Error('The matching original application file backup is missing.');
+    if (sha256(bytes) !== patch.exeHash) throw new Error('The matching original application file backup failed verification.');
+    return bytes;
+  }
+
+  async function readExecutablePair(info, original) {
+    const current = await fs.readFile(exeFile);
+    const stock = info.patch?.exeHash ? await readExeBackup(info.patch) : current;
+    const integrity = archiveIntegrity.inspect(stock);
+    if (!integrity?.enabled || integrity.archiveHash !== original.archive.headerHash() ||
+        !archiveIntegrity.matchesPatch(current, stock, integrity, info.archive.headerHash())) {
+      throw new Error(compatibilityMessages['vibe-fuses']);
+    }
+    return { current, stock, integrity, hash: info.patch?.exeHash ?? sha256(stock) };
+  }
+
+  async function buildPatch(original, bytes, exeHash) {
     const plan = await inspect(original);
     if (plan.reason) throw new Error(compatibilityMessages[plan.reason] ?? 'Unsupported chat layout.');
     const patchedSource = harness.patch(plan);
@@ -272,7 +308,8 @@ export function createInstaller(dir, id = 'antigravity') {
         ...(font.license ? ['fonts/' + font.license] : []),
       ]).map(file => [file, file]),
     ];
-    const patch = { appVersion: original.version, originalHash: sha256(bytes), revision: patchRevision, harness: id };
+    const patch = { appVersion: original.version, originalHash: sha256(bytes), revision: patchRevision, harness: id,
+      ...(exeHash ? { exeHash } : {}) };
     const files = new Map(harness.unpacked ? [] : [
       [harness.target, Buffer.from(patchedSource)],
       [metadataFile, Buffer.from(JSON.stringify(patch))],
@@ -293,7 +330,7 @@ export function createInstaller(dir, id = 'antigravity') {
     for (const [name, content] of files) {
       if (!archive.get(name)?.equals(content)) throw new Error(`Generated patch failed verification: ${name}`);
     }
-    return { bytes: patched };
+    return { bytes: patched, archive };
   }
 
   async function installAssets(files) {
@@ -382,6 +419,23 @@ export function createInstaller(dir, id = 'antigravity') {
     await writeAtomic(archiveFile, next);
   }
 
+  async function replaceExecutable(current, next) {
+    if (await appRunning()) throw new Error('Close the harness completely before installing or restoring.');
+    if (!(await fs.readFile(exeFile)).equals(current)) {
+      throw new Error('The harness changed on disk. Refresh the panel before trying again.');
+    }
+    await writeAtomic(exeFile, next);
+  }
+
+  async function rollbackAfterError(error, replace, next, previous) {
+    try {
+      await replace(next, previous);
+    } catch (rollbackError) {
+      throw new Error(`${error.message} Rollback failed: ${rollbackError.message}`, { cause: error });
+    }
+    throw error;
+  }
+
   async function status({ inspectExe = false } = {}) {
     const common = { id, installDir, exeFile, archiveFile, testedVersion: harness.testedVersion, revision: patchRevision };
     try {
@@ -409,7 +463,16 @@ export function createInstaller(dir, id = 'antigravity') {
           delivery: 'diagnostics', reason, detail: compatibilityMessages[reason] };
       }
       let reason = info.patch ? undefined : (await inspect(info)).reason;
-      if (!info.patch && !reason && inspectExe && !harness.unpacked && !await embeddingDisabled()) reason = 'archive-protected';
+      let executableMatches = true;
+      if (archiveIntegrity && !reason && (inspectExe || info.patch)) {
+        const integrity = archiveIntegrity.inspect(await fs.readFile(exeFile));
+        executableMatches = Boolean(integrity?.enabled && integrity.archiveHash === info.archive.headerHash());
+        if (!info.patch && !executableMatches) reason = 'vibe-fuses';
+      } else if (!archiveIntegrity && !info.patch && !reason && inspectExe && !harness.unpacked && !await embeddingDisabled()) {
+        reason = 'archive-protected';
+      }
+      const backupVerified = info.patch ? Boolean(await readBackup(info.patch).catch(() => null) &&
+        (!archiveIntegrity || !info.patch.exeHash || await readExeBackup(info.patch).catch(() => null))) : false;
       return {
         ...common,
         version: info.version,
@@ -418,9 +481,9 @@ export function createInstaller(dir, id = 'antigravity') {
         reason,
         detail: compatibilityMessages[reason],
         backup: info.patch ? backupPath(info.patch) : null,
-        backupVerified: info.patch ? Boolean(await readBackup(info.patch).catch(() => null)) : false,
+        backupVerified,
         installedRevision: info.patch?.revision ?? null,
-        needsUpgrade: Boolean(info.patch && info.patch.revision < patchRevision),
+        needsUpgrade: Boolean(info.patch && (info.patch.revision < patchRevision || !executableMatches)),
       };
     } catch (error) {
       return { ...common, state: 'unsupported', detail: error.message };
@@ -440,20 +503,22 @@ export function createInstaller(dir, id = 'antigravity') {
   async function install({ expectedFingerprint } = {}) {
     return withLock(async () => {
       if (await appRunning()) throw new Error('Close the harness completely before installing or restoring.');
+      if (archiveIntegrity) expectedFingerprint ??= await fingerprint();
       if (expectedFingerprint && await fingerprint() !== expectedFingerprint) {
         throw new Error('The harness changed on disk. Refresh the panel before trying again.');
       }
       const verified = await status();
       if (!verified.productVerified) throw new Error('This location is not a verified desktop harness installation.');
       const current = await fs.readFile(archiveFile);
-      if (!harness.unpacked && !(await embeddingDisabled())) {
+      if (!harness.unpacked && !archiveIntegrity && !await embeddingDisabled()) {
         throw new Error(compatibilityMessages['archive-protected']);
       }
       const info = await readProduct(current);
       const base = info.patch ? (await readBackup(info.patch)).bytes : current;
       const original = info.patch ? await readProduct(base) : info;
       if (original.patch) throw new Error('The backup is not an original harness file.');
-      const patched = await buildPatch(original, base);
+      const executable = archiveIntegrity ? await readExecutablePair(info, original) : null;
+      const patched = await buildPatch(original, base, executable?.hash);
       if (expectedFingerprint && await fingerprint() !== expectedFingerprint) {
         throw new Error('The harness changed on disk. Refresh the panel before trying again.');
       }
@@ -462,11 +527,30 @@ export function createInstaller(dir, id = 'antigravity') {
       const existing = await readOptional(backup);
       if (!existing) await writeAtomic(backup, base);
       await readBackup({ originalHash: hash });
+      if (executable && !info.patch?.exeHash) {
+        const exeBackup = exeBackupPath(executable.hash);
+        if (!await readOptional(exeBackup)) await writeAtomic(exeBackup, executable.stock);
+        await readExeBackup({ exeHash: executable.hash });
+      }
       if (id !== 'qwenwork') await writeAtomic(activeSettings, await settingsBytes(await preferences()));
       if (patched.files) await installAssets(patched.files);
-      const changed = !current.equals(patched.bytes);
-      if (changed) await replaceArchive(current, patched.bytes);
-      return { status: await status(), changed };
+      if (expectedFingerprint && await fingerprint() !== expectedFingerprint) {
+        throw new Error('The harness changed on disk. Refresh the panel before trying again.');
+      }
+      const archiveChanged = !current.equals(patched.bytes);
+      const nextExecutable = executable && archiveIntegrity.bind(executable.stock, executable.integrity, patched.archive.headerHash());
+      const executableChanged = Boolean(nextExecutable && !executable.current.equals(nextExecutable));
+      // Write the archive marker first so a retry can find both backups if installation is interrupted.
+      if (archiveChanged) await replaceArchive(current, patched.bytes);
+      if (executableChanged) {
+        try {
+          await replaceExecutable(executable.current, nextExecutable);
+        } catch (error) {
+          if (archiveChanged) await rollbackAfterError(error, replaceArchive, patched.bytes, current);
+          throw error;
+        }
+      }
+      return { status: await status(), changed: archiveChanged || executableChanged };
     });
   }
 
@@ -476,7 +560,15 @@ export function createInstaller(dir, id = 'antigravity') {
       const info = await readProduct(current);
       if (!info.patch) return { status: await status(), changed: false };
       const backup = await readBackup(info.patch);
-      await replaceArchive(current, backup.bytes);
+      const executable = archiveIntegrity && info.patch.exeHash ? await readExecutablePair(info, await readProduct(backup.bytes)) : null;
+      const executableChanged = Boolean(executable && !executable.current.equals(executable.stock));
+      if (executableChanged) await replaceExecutable(executable.current, executable.stock);
+      try {
+        await replaceArchive(current, backup.bytes);
+      } catch (error) {
+        if (executableChanged) await rollbackAfterError(error, replaceExecutable, executable.stock, executable.current);
+        throw error;
+      }
       return { status: await status(), changed: true };
     });
   }
@@ -497,8 +589,9 @@ export function createInstaller(dir, id = 'antigravity') {
     const installed = await readProduct(bytes);
     const base = installed.patch ? (await readBackup(installed.patch)).bytes : bytes;
     const original = await readProduct(base);
-    if (!harness.unpacked && !(await embeddingDisabled())) throw new Error(compatibilityMessages['archive-protected']);
-    const patched = await buildPatch(original, base);
+    const executable = archiveIntegrity ? await readExecutablePair(installed, original) : null;
+    if (!archiveIntegrity && !harness.unpacked && !await embeddingDisabled()) throw new Error(compatibilityMessages['archive-protected']);
+    const patched = await buildPatch(original, base, executable?.hash);
     return { version: original.version, originalBytes: base.length, patchedBytes: patched.bytes.length, profile: harness.profile };
   }
 

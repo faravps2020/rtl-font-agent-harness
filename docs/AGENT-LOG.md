@@ -5,6 +5,19 @@ Attribution of work before 2026-11-27 is **inferred**: [PROJECT-CHAT-HISTORY.md]
 screenshots in ChatGPT/Codex library files (personal archive links removed from the public copy), so the earlier agent is recorded as "Codex (OpenAI Codex/ChatGPT agent, inferred)".
 The history does not say which agent produced which revision, so earlier revisions are attributed as a group.
 
+## 2026-12-19 - Codex (GPT-6) - Repair Vibe support for 1.13.0
+
+- **Harness / revision** Vibe r1 → r2.
+- **Changed** Updated the entry check and WebContents attachment, scoped Vibe editor styling, and paired the rewritten archive with the embedded checksum in `Vibe.exe`. Both original files have verified backups. Existing r1 installations can be updated or restored.
+- **Verified** The project owner tested Vibe 1.13.0 through the panel and confirmed the patch works. `check --harness vibe`, panel detection and the installed icon also passed. On a temporary copy, apply, repeat apply, r1 migration, recovery with the original executable, rejection of a mismatched executable and byte-for-byte restore passed. A simulated web contents verified origin checks and live settings.
+
+## 2026-12-19 - WorkBuddy AI (fast) - Vibe (Mistral Vibe Desktop) harness r1
+
+- **Harness / revision** vibe r1, app version 1.12.0 (`%LOCALAPPDATA%\Programs\le-chat-desktop\Vibe.exe`).
+- **Changed** New `app/harnesses/vibe/vibe-compat.mjs` and `vibe-chat.css`; `app/server/install.mjs` gained the registry entry, `compatibilityMessages` (`vibe-view`, `vibe-layout`, `vibe-fuses`), optional `fusePatch` support (backup `Vibe.exe.rtl-es-<sha256>.bak`, `exeHash` in `patch.json`, fuse-aware status/install/restore/validate); `app/inject/electron-hook.cjs` `trustedUrl` accepts `profile.origin + '/'` prefixes; `app/server/discovery.mjs` override `RTL_ES_VIBE_DIR`; panel `fallbackHarnesses`, `i-vibe` fallback symbol and en/fa keys `harness.vibe.desc`, `compat.vibe-*`; docs `docs/harnesses/vibe.md`, harness matrix, READMEs, ARCHITECTURE.
+- **Verified** `node app/server/server.mjs check --harness vibe` passes against the installed 1.12.0 build. On a temporary copy: install → state `installed`, backup verified (archive and executable), `patch.json` has `exeHash`; restore → executable and asar hashes and fuse string (`010011001`) are byte-identical to the originals; repeated apply works; status reports `needsUpgrade` after a fuse is re-enabled. The real install was not touched.
+- **Open / not verified** Visual check in the running Vibe window is pending (owner to test); the app's updater may replace the patched executable.
+
 ## 2026-12-18 - WorkBuddy AI (DeepSeek-V4.1-Flash) - RTL layout for the Persian guides on GitHub
 
 - **Harness / revision** none (README.fa.md, docs/README.fa.md, docs/github-vazirmatn.user.css, docs/README.md).
