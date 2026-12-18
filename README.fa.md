@@ -8,7 +8,7 @@
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?logo=nodedotjs&logoColor=white)](#پیش‌نیازها)
 [![npm dependencies](https://img.shields.io/badge/npm%20dependencies-none-success)](#پیش‌نیازها)
 [![Local only](https://img.shields.io/badge/network-local--only-blueviolet)](#حریم-خصوصی-و-ایمنی)
-[![Agent harnesses](https://img.shields.io/badge/agent%20harnesses-15-orange)](#برنامه‌های-پشتیبانی‌شده)
+[![Agent harnesses](https://img.shields.io/badge/agent%20harnesses-16-orange)](#برنامه‌های-پشتیبانی‌شده)
 
 **راست‌به‌چپ، فونت فارسی و عرض راحتِ گفت‌وگو برای همان برنامه‌های ایجنت دسکتاپی که هر روز استفاده می‌کنید.**
 
@@ -16,7 +16,30 @@
 
 <div dir="rtl">
 
-پنل RTL Font Agent Harness یک ابزار محلی ویندوز است که به برنامه‌های کدنویسی و گفت‌وگوی ایجنت دسکتاپ — Claude Desktop، Codex، Antigravity، DeepSeek Harness، Cursor، Kiro، OpenCode، Hermes Agent، WorkBuddy AI، QwenWork، AutoClaw و چند برنامهٔ دیگر — کمک می‌کند **گفت‌وگوهای فارسی و راست‌به‌چپ** را درست نشان دهند: جهت خودکار راست‌به‌چپ، ۱۵ فونت فارسی با مجوز آزاد (پیش‌فرض: وزیرمتن) و عرض واکنش‌گرای گفت‌وگو؛ تنظیمات هر برنامه جداگانه ذخیره می‌شود.
+پنل RTL Font Agent Harness یک ابزار محلی ویندوز است که به برنامه‌های کدنویسی و گفت‌وگوی ایجنت دسکتاپ — Claude Desktop، Codex، Antigravity، DeepSeek Harness، Cursor، Kiro، OpenCode، Vibe، Hermes Agent، WorkBuddy AI، QwenWork، AutoClaw و چند برنامهٔ دیگر — کمک می‌کند **گفت‌وگوهای فارسی و راست‌به‌چپ** را درست نشان دهند: جهت خودکار راست‌به‌چپ، ۱۵ فونت فارسی با مجوز آزاد (پیش‌فرض: وزیرمتن) و عرض واکنش‌گرای گفت‌وگو؛ تنظیمات هر برنامه جداگانه ذخیره می‌شود.
+
+<p dir="rtl">
+  <a href="docs/harnesses/claude-desktop.md" title="Claude Desktop"><img src="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/light/claude-color.png" width="36" height="36" alt="Claude Desktop"></a>
+  <a href="docs/harnesses/codex.md" title="Codex Desktop"><img src="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/light/codex-color.png" width="36" height="36" alt="Codex Desktop"></a>
+  <a href="docs/harnesses/gemini.md" title="Gemini Desktop"><img src="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/light/gemini-color.png" width="36" height="36" alt="Gemini Desktop"></a>
+  <a href="docs/harnesses/cursor.md" title="Cursor"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/dark/cursor.png"><img src="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/light/cursor.png" width="36" height="36" alt="Cursor"></picture></a>
+  <a href="docs/harnesses/deepseek.md" title="DeepSeek Harness"><img src="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/light/deepseek-color.png" width="36" height="36" alt="DeepSeek Harness"></a>
+  <a href="docs/harnesses/antigravity.md" title="Antigravity"><img src="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/light/antigravity-color.png" width="36" height="36" alt="Antigravity"></a>
+  <a href="docs/harnesses/opencode.md" title="OpenCode Desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/dark/opencode.png"><img src="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/light/opencode.png" width="36" height="36" alt="OpenCode Desktop"></picture></a>
+  <a href="docs/harnesses/kimi.md" title="Kimi Desktop"><img src="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/light/kimi-color.png" width="36" height="36" alt="Kimi Desktop"></a>
+  <a href="docs/harnesses/qwenwork.md" title="QwenWork"><img src="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/light/qwen-color.png" width="36" height="36" alt="QwenWork"></a>
+  <a href="docs/harnesses/kiro.md" title="Kiro"><img src="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/light/kiro-color.png" width="36" height="36" alt="Kiro"></a>
+  <a href="docs/harnesses/vibe.md" title="Mistral Vibe Desktop"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b9/f3/4d/b9f34d61-235e-d689-c6e6-a3364be326d6/chat-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg" width="36" height="36" alt="Mistral Vibe Desktop"></a>
+  <a href="docs/harnesses/hermes.md" title="Hermes Agent"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/dark/hermesagent.png"><img src="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/light/hermesagent.png" width="36" height="36" alt="Hermes Agent"></picture></a>
+  <a href="docs/harnesses/t3code.md" title="T3 Code"><img src="https://t3.codes/apple-touch-icon.png" width="36" height="36" alt="T3 Code"></a>
+  <a href="docs/harnesses/workbuddy.md" title="WorkBuddy AI"><img src="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/light/workbuddy-color.png" width="36" height="36" alt="WorkBuddy AI"></a>
+  <a href="docs/harnesses/autoclaw.md" title="AutoClaw"><img src="https://autoclaw.z.ai/apple-touch-icon.png" width="36" height="36" alt="AutoClaw"></a>
+  <a href="docs/harnesses/craftanything.md" title="Craft Anything"><img src="https://craft-anything.com/assets/favicon.svg" width="36" height="36" alt="Craft Anything"></a>
+</p>
+
+**بقیه به‌زودی.**
+
+برای ارتباط با مدیر پروژه در تلگرام به [@FaraVPs](https://t.me/FaraVPs) پیام بدهید.
 
 <p align="center"><img src="docs/screenshots/panel-home.jpg" width="760" alt="پنل RTL Font Agent Harness — صفحهٔ اصلی و کارت برنامه‌ها"></p>
 
@@ -47,6 +70,7 @@
 | **OpenCode Desktop** | عرض گفت‌وگو، جهت متن و فونت پیام‌ها، عنوان‌ها، کارت سؤال و کادر تایپ را پچ می‌کند. | 2.4.5 · patch r1 |
 | **Cursor** | نمای Agent و چت داخل IDE را پچ می‌کند: جهت متن، فونت و عرض گفت‌وگو. | 3.32.24 · patch r1 |
 | **Kiro** | وب‌ویوهای گفت‌وگوی داخلی Kiro را پچ می‌کند (دیگر به افزونهٔ جداگانهٔ Niro RTL نیاز نیست). | 1.4.178 · patch r1 |
+| **Vibe** | جهت متن، فونت فارسی و عرض گفت‌وگو را در Mistral Vibe Desktop تنظیم می‌کند. پنل از فایل اجرایی و بستهٔ برنامه پشتیبان می‌گیرد و هش ASAR را در فایل اجرایی به‌روز می‌کند. | 1.13.0 · patch r2 |
 | **WorkBuddy AI** | اسنیپت DevTools برای جهت، فونت و عرض چت می‌سازد و می‌تواند Developer Tools داخلی WorkBuddy را هم فعال کند. | 5.12.5 · snippet r2 |
 | **Claude Desktop** | یک اسنیپت DevTools می‌سازد که **Chat، Cowork و Code** را یکسان تنظیم می‌کند. | 18.35363.2.0 · snippet r4 |
 | **Codex Desktop** | فونت محتوا را در قالب تم رسمی خود Codex عوض می‌کند (**Appearance → Import**). | 26.1117.4957.0 |
@@ -102,7 +126,7 @@ Start-RTL-Panel.cmd ──► node app/server/server.mjs ──► http://127.0.
 
 | نوع | دکمهٔ اعمال چه می‌کند | برنامه‌ها |
 |---|---|---|
-| `patch` | از آرشیو یا فایل ورودی برنامه با نام `.bak` و هش SHA-256 پشتیبان می‌گیرد، بعد هوک و فایل‌های لازم را نصب می‌کند. بازگردانی همان فایل اصلی را برمی‌گرداند. | Antigravity، DeepSeek Harness، QwenWork، AutoClaw، OpenCode، Cursor، Kiro |
+| `patch` | از آرشیو یا فایل ورودی برنامه با نام `.bak` و هش SHA-256 پشتیبان می‌گیرد، بعد هوک و فایل‌های لازم را نصب می‌کند. بازگردانی همان فایل اصلی را برمی‌گرداند. | Antigravity، DeepSeek Harness، QwenWork، AutoClaw، OpenCode، Cursor، Kiro، Vibe |
 | `plugin` | یک افزونهٔ محلی دسکتاپ در پوشهٔ Hermes شما می‌سازد. | Hermes Agent |
 | `snippet` | یک اسنیپت جاوااسکریپت می‌سازد که در DevTools → **Sources → Snippets** می‌چسبانید. | Claude Desktop، WorkBuddy AI |
 | `native` | فونت محتوا را در قالب تم رسمی خود برنامه عوض می‌کند. | Codex Desktop |

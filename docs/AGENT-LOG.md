@@ -5,6 +5,11 @@ Attribution of work before 2026-11-27 is **inferred**: [PROJECT-CHAT-HISTORY.md]
 screenshots in ChatGPT/Codex library files (personal archive links removed from the public copy), so the earlier agent is recorded as "Codex (OpenAI Codex/ChatGPT agent, inferred)".
 The history does not say which agent produced which revision, so earlier revisions are attributed as a group.
 
+## 2026-12-19 - Codex (GPT-6) - Bilingual README harness logos and contact
+
+- **Changed** Added a linked row of harness logos to both landing pages, updated the app count and added the maintainer's Telegram contact.
+- **Verified** All logo URLs returned images, all harness guide links resolve, and GitHub's Markdown renderer kept the gallery and contact link in both languages.
+
 ## 2026-12-19 - Codex (GPT-6) - Repair Vibe support for 1.13.0
 
 - **Harness / revision** Vibe r1 → r2.
