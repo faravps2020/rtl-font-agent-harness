@@ -38,6 +38,7 @@
   "compat.cursor-layout": "This version's Cursor Agent and IDE chat layout could not be verified.",
   "compat.kiro-layout": "This version's built-in Kiro chat could not be verified.",
   "harness.vibe.desc": "Mistral Vibe Desktop. Set text direction, font and conversation width for the Code, Chat, Work and Bots surfaces.",
+  "harness.accio.desc": "Accio Work desktop chat. Set text direction, Persian font and conversation width. An install under Program Files needs an administrator panel for patching.",
   "harness.opencode.desc": "OpenCode Desktop. Set conversation width, text direction and font for messages, titles, questions and the composer.",
   "compat.opencode-view": "This OpenCode version's local chat window could not be verified.",
   "compat.opencode-layout": "This OpenCode version's conversation layout could not be verified.",
@@ -149,6 +150,9 @@
   "compat.vibe-view": "This Vibe version's desktop window or local app origin could not be verified.",
   "compat.vibe-layout": "This Vibe version's chat layout could not be verified.",
   "compat.vibe-fuses": "The Vibe executable could not be matched to its app archive or backup.",
+  "compat.accio-view": "The main Accio chat window could not be verified.",
+  "compat.accio-layout": "The Accio conversation or composer layout could not be verified.",
+  "compat.accio-integrity": "The active Accio executable could not be matched to its app archive or backup.",
   "compat.qwenwork-view": "This QwenWork version's chat window could not be verified.",
   "compat.qwenwork-layout": "This QwenWork version's chat layout could not be verified.",
   "compat.autoclaw-view": "This AutoClaw version's chat window could not be verified.",
@@ -321,7 +325,7 @@
   "err.notVerified": "A valid install of this app (executable and package) was not found in that folder.",
   "err.selectFirst": "The install path changed. Click Scan again and choose the version.",
   "err.backup": "A valid backup for this install was not found.",
-  "err.adminQwen": "To install or restore the patch in Program Files, open the panel with Run as administrator.",
+  "err.adminProgramFiles": "To install or restore the patch in Program Files, open the panel with Run as administrator.",
   "err.noWrite": "Your Windows account cannot write to the selected location.",
   "err.browseFailed": "The file could not be chosen. Enter the executable's path in the box."
 }

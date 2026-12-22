@@ -8,7 +8,7 @@
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?logo=nodedotjs&logoColor=white)](#پیش‌نیازها)
 [![npm dependencies](https://img.shields.io/badge/npm%20dependencies-none-success)](#پیش‌نیازها)
 [![Local only](https://img.shields.io/badge/network-local--only-blueviolet)](#حریم-خصوصی-و-ایمنی)
-[![Agent harnesses](https://img.shields.io/badge/agent%20harnesses-16-orange)](#برنامه‌های-پشتیبانی‌شده)
+[![Agent harnesses](https://img.shields.io/badge/agent%20harnesses-17-orange)](#برنامه‌های-پشتیبانی‌شده)
 
 **راست‌به‌چپ، فونت فارسی و عرض راحتِ گفت‌وگو برای همان برنامه‌های ایجنت دسکتاپی که هر روز استفاده می‌کنید.**
 
@@ -33,6 +33,7 @@
   <a href="docs/harnesses/hermes.md" title="Hermes Agent"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/dark/hermesagent.png"><img src="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/light/hermesagent.png" width="36" height="36" alt="Hermes Agent"></picture></a>
   <a href="docs/harnesses/t3code.md" title="T3 Code"><img src="https://t3.codes/apple-touch-icon.png" width="36" height="36" alt="T3 Code"></a>
   <a href="docs/harnesses/workbuddy.md" title="WorkBuddy AI"><img src="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/light/workbuddy-color.png" width="36" height="36" alt="WorkBuddy AI"></a>
+  <a href="docs/harnesses/accio.md" title="Accio Work"><img src="https://s.alicdn.com/@img/imgextra/i4/O1CN01L3EOoU1IfPQXGpYhJ_!!6000000000920-55-tps-24-24.svg_300x300.jpg" width="36" height="36" alt="Accio Work"></a>
   <a href="docs/harnesses/autoclaw.md" title="AutoClaw"><img src="https://autoclaw.z.ai/apple-touch-icon.png" width="36" height="36" alt="AutoClaw"></a>
   <a href="docs/harnesses/craftanything.md" title="Craft Anything"><img src="https://craft-anything.com/assets/favicon.svg" width="36" height="36" alt="Craft Anything"></a>
 </p>
@@ -71,6 +72,7 @@
 | **Cursor** | نمای Agent و چت داخل IDE را پچ می‌کند: جهت متن، فونت و عرض گفت‌وگو. | 3.32.24 · patch r1 |
 | **Kiro** | وب‌ویوهای گفت‌وگوی داخلی Kiro را پچ می‌کند (دیگر به افزونهٔ جداگانهٔ Niro RTL نیاز نیست). | 1.4.178 · patch r1 |
 | **Vibe** | جهت متن، فونت فارسی و عرض گفت‌وگو را در Mistral Vibe Desktop تنظیم می‌کند. پنل از فایل اجرایی و بستهٔ برنامه پشتیبان می‌گیرد و هش ASAR را در فایل اجرایی به‌روز می‌کند. | 1.13.0 · patch r2 |
+| **Accio Work** | جهت متن، فونت فارسی و عرض گفت‌وگو را در چت و کادر تایپ تنظیم می‌کند. برای نصب در Program Files پنل را با دسترسی مدیر اجرا کنید. | 0.42.1 · patch r1 |
 | **WorkBuddy AI** | اسنیپت DevTools برای جهت، فونت و عرض چت می‌سازد و می‌تواند Developer Tools داخلی WorkBuddy را هم فعال کند. | 5.12.5 · snippet r2 |
 | **Claude Desktop** | یک اسنیپت DevTools می‌سازد که **Chat، Cowork و Code** را یکسان تنظیم می‌کند. | 18.35363.2.0 · snippet r4 |
 | **Codex Desktop** | فونت محتوا را در قالب تم رسمی خود Codex عوض می‌کند (**Appearance → Import**). | 26.1117.4957.0 |
@@ -126,7 +128,7 @@ Start-RTL-Panel.cmd ──► node app/server/server.mjs ──► http://127.0.
 
 | نوع | دکمهٔ اعمال چه می‌کند | برنامه‌ها |
 |---|---|---|
-| `patch` | از آرشیو یا فایل ورودی برنامه با نام `.bak` و هش SHA-256 پشتیبان می‌گیرد، بعد هوک و فایل‌های لازم را نصب می‌کند. بازگردانی همان فایل اصلی را برمی‌گرداند. | Antigravity، DeepSeek Harness، QwenWork، AutoClaw، OpenCode، Cursor، Kiro، Vibe |
+| `patch` | از آرشیو یا فایل ورودی برنامه با نام `.bak` و هش SHA-256 پشتیبان می‌گیرد، بعد هوک و فایل‌های لازم را نصب می‌کند. بازگردانی همان فایل اصلی را برمی‌گرداند. | Antigravity، DeepSeek Harness، QwenWork، AutoClaw، OpenCode، Cursor، Kiro، Vibe، Accio Work |
 | `plugin` | یک افزونهٔ محلی دسکتاپ در پوشهٔ Hermes شما می‌سازد. | Hermes Agent |
 | `snippet` | یک اسنیپت جاوااسکریپت می‌سازد که در DevTools → **Sources → Snippets** می‌چسبانید. | Claude Desktop، WorkBuddy AI |
 | `native` | فونت محتوا را در قالب تم رسمی خود برنامه عوض می‌کند. | Codex Desktop |

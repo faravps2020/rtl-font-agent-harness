@@ -1,0 +1,41 @@
+/* Accio Work conversation transcript and Lexical composer. */
+:root[data-rtl-es-layout] :is(
+  [data-message-scroll-root] .max-w-\[800px\],
+  [data-chat-history-skeleton].max-w-\[800px\],
+  .max-w-\[800px\]:has([data-session-input-card]),
+  .max-w-\[768px\]:has([data-session-input-card])
+) {
+  min-width: 0 !important;
+  max-width: min(100%, var(--rtl-es-width)) !important;
+}
+
+:root :is(__RTL_TEXT_TARGETS__) {
+  font-size: var(--rtl-es-size) !important;
+  line-height: var(--rtl-es-leading) !important;
+}
+
+:root[data-rtl-es-font] :is(__RTL_TEXT_TARGETS__) {
+  font-family: var(--rtl-es-font) !important;
+}
+
+:root[data-rtl-es-dir] :is(__RTL_TEXT_TARGETS__)[data-rtl-es-dir="rtl"] {
+  direction: rtl !important;
+  text-align: start !important;
+  unicode-bidi: isolate !important;
+}
+
+:root[data-rtl-es-dir] :is(__RTL_TEXT_TARGETS__)[data-rtl-es-dir="ltr"] {
+  direction: ltr !important;
+  text-align: start !important;
+  unicode-bidi: isolate !important;
+}
+
+:root[data-rtl-es-dir] [data-message-scroll-root] :is(pre, code, kbd, samp) {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate !important;
+}
+
+:root[data-rtl-es-font] [data-message-scroll-root] :is(pre, code, kbd, samp) {
+  font-family: ui-monospace, Consolas, monospace !important;
+}

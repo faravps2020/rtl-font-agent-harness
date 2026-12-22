@@ -5,6 +5,13 @@ Attribution of work before 2026-11-27 is **inferred**: [PROJECT-CHAT-HISTORY.md]
 screenshots in ChatGPT/Codex library files (personal archive links removed from the public copy), so the earlier agent is recorded as "Codex (OpenAI Codex/ChatGPT agent, inferred)".
 The history does not say which agent produced which revision, so earlier revisions are attributed as a group.
 
+## 2026-12-22 - Codex (GPT-6) - Add Accio Work
+
+- **Harness / revision** Accio Work 0.42.1, r1.
+- **Changed** Added the panel card, localized text, active-version discovery and a chat hook for direction, font and width. Accio and Vibe share Windows ASAR checksum handling.
+- **Verified** Panel discovery and installed icon, `check --harness accio` and `check --harness vibe`. Install, repeat apply, active-version change guard and byte-for-byte restore passed on a copy. A sample conversation in the copied Electron runtime confirmed RTL and LTR, Vazirmatn, width and live settings updates.
+- **Open** Live appearance verification in the owner's signed-in Accio conversation.
+
 ## 2026-12-19 - Codex (GPT-6) - Bilingual README harness logos and contact
 
 - **Changed** Added a linked row of harness logos to both landing pages, updated the app count and added the maintainer's Telegram contact.

@@ -20,6 +20,7 @@ const fallbackHarnesses = [
   { id: 'cursor', title: 'Cursor', executable: 'Cursor.exe', kind: 'patch' },
   { id: 'kiro', title: 'Kiro', executable: 'Kiro.exe', kind: 'patch' },
   { id: 'vibe', title: 'Vibe', executable: 'Vibe.exe', kind: 'patch' },
+  { id: 'accio', title: 'Accio Work', executable: 'Accio.exe', kind: 'patch' },
   { id: 'craftanything', title: 'Craft Anything', executable: 'craft-anything.exe', kind: 'diagnostics' },
   { id: 'kimi', title: 'Kimi Desktop', executable: 'Kimi.exe', kind: 'diagnostics' },
   { id: 'gemini', title: 'Gemini Desktop', executable: 'Gemini.exe', kind: 'diagnostics' },
@@ -554,7 +555,7 @@ const errorMap = [
 function explain(error) {
   const message = error.message;
   if (/^hermes-(?:layout|plugin-api|plugin-conflict)$/.test(message)) return t('compat.' + message);
-  if (/EPERM|EACCES|Write access/.test(message)) return t(harness === 'qwenwork' ? 'err.adminQwen' : 'err.noWrite');
+  if (/EPERM|EACCES|Write access/.test(message)) return t(['qwenwork', 'accio'].includes(harness) ? 'err.adminProgramFiles' : 'err.noWrite');
   const match = errorMap.find(([pattern]) => pattern.test(message));
   return match ? t(match[1]) : message;
 }

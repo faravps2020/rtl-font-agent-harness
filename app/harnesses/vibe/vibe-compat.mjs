@@ -1,3 +1,5 @@
+import { matchesArchiveBinding } from '../../server/windows-asar-integrity.mjs';
+
 export const vibeEntry = 'out/main/index.js';
 export const vibeHookFolder = 'out/main/rtl-es';
 
@@ -72,49 +74,13 @@ export function addVibeHook({ source }) {
   ].join('\n');
 }
 
-const fuseSentinel = Buffer.from('dL7pKGdnNz796PbbjQWNKmHXBZaB9tsX', 'latin1');
-const integrityRecord = Buffer.from(String.raw`[{"file":"resources\\app.asar","alg":"SHA256","value":"`);
-
-function uniqueOffset(bytes, marker) {
-  const offset = bytes.indexOf(marker);
-  return offset >= 0 && bytes.indexOf(marker, offset + 1) < 0 ? offset : -1;
-}
-
-export function inspectVibeExecutable(bytes) {
-  const sentinel = uniqueOffset(bytes, fuseSentinel);
-  const record = uniqueOffset(bytes, integrityRecord);
-  if (sentinel < 0 || record < 0) return null;
-  const wire = sentinel + fuseSentinel.length;
-  const fuseOffset = wire + 2 + 4;
-  const integrityFuse = bytes[fuseOffset];
-  const hashOffset = record + integrityRecord.length;
-  const hashEnd = hashOffset + 64;
-  const archiveHash = bytes.toString('latin1', hashOffset, hashEnd);
-  if (bytes[wire] !== 1 || bytes[wire + 1] < 6 || (integrityFuse !== 0x30 && integrityFuse !== 0x31) ||
-      bytes[fuseOffset + 1] !== 0x31 || !/^[a-f0-9]{64}$/.test(archiveHash) ||
-      bytes.toString('latin1', hashEnd, hashEnd + 3) !== '"}]') return null;
-  return { archiveHash, hashOffset, fuseOffset, enabled: integrityFuse === 0x31 };
-}
-
-export function bindVibeArchive(bytes, { hashOffset }, archiveHash) {
-  const patched = Buffer.from(bytes);
-  patched.write(archiveHash, hashOffset, 64, 'ascii');
-  return patched;
-}
-
-// Revision 1 left the original digest in the executable and disabled the integrity fuse.
+// Revision 1 disabled the archive integrity fuse and retained the original digest.
 export function matchesVibePatch(current, original, integrity, archiveHash) {
-  if (current.equals(original)) return true;
-  if (current.length !== original.length) return false;
-  const { fuseOffset, hashOffset } = integrity;
+  const { fuseOffset } = integrity;
   if (current[fuseOffset] === 0x30) {
-    return (
+    return current.length === original.length &&
       current.subarray(0, fuseOffset).equals(original.subarray(0, fuseOffset)) &&
-      current.subarray(fuseOffset + 1).equals(original.subarray(fuseOffset + 1))
-    );
+      current.subarray(fuseOffset + 1).equals(original.subarray(fuseOffset + 1));
   }
-  const hashEnd = hashOffset + 64;
-  return current.toString('latin1', hashOffset, hashEnd) === archiveHash &&
-    current.subarray(0, hashOffset).equals(original.subarray(0, hashOffset)) &&
-    current.subarray(hashEnd).equals(original.subarray(hashEnd));
+  return matchesArchiveBinding(current, original, integrity, archiveHash);
 }

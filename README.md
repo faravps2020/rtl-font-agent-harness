@@ -6,7 +6,7 @@
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?logo=nodedotjs&logoColor=white)](#requirements)
 [![npm dependencies](https://img.shields.io/badge/npm%20dependencies-none-success)](#requirements)
 [![Local only](https://img.shields.io/badge/network-local--only-blueviolet)](#privacy-and-safety)
-[![Agent harnesses](https://img.shields.io/badge/agent%20harnesses-16-orange)](#supported-apps)
+[![Agent harnesses](https://img.shields.io/badge/agent%20harnesses-17-orange)](#supported-apps)
 
 **Right-to-left text, Persian fonts and a comfortable chat width for the desktop AI agent apps you already use.**
 
@@ -27,6 +27,7 @@ RTL Font Agent Harness is a local Windows control panel that teaches desktop AI 
   <a href="docs/harnesses/hermes.md" title="Hermes Agent"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/dark/hermesagent.png"><img src="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/light/hermesagent.png" width="36" height="36" alt="Hermes Agent"></picture></a>
   <a href="docs/harnesses/t3code.md" title="T3 Code"><img src="https://t3.codes/apple-touch-icon.png" width="36" height="36" alt="T3 Code"></a>
   <a href="docs/harnesses/workbuddy.md" title="WorkBuddy AI"><img src="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/light/workbuddy-color.png" width="36" height="36" alt="WorkBuddy AI"></a>
+  <a href="docs/harnesses/accio.md" title="Accio Work"><img src="https://s.alicdn.com/@img/imgextra/i4/O1CN01L3EOoU1IfPQXGpYhJ_!!6000000000920-55-tps-24-24.svg_300x300.jpg" width="36" height="36" alt="Accio Work"></a>
   <a href="docs/harnesses/autoclaw.md" title="AutoClaw"><img src="https://autoclaw.z.ai/apple-touch-icon.png" width="36" height="36" alt="AutoClaw"></a>
   <a href="docs/harnesses/craftanything.md" title="Craft Anything"><img src="https://craft-anything.com/assets/favicon.svg" width="36" height="36" alt="Craft Anything"></a>
 </p>
@@ -65,6 +66,7 @@ Most AI desktop apps are built for English. Paste a Persian question and you get
 | **Cursor** | Patches the Agent view and IDE chat: text direction, font and conversation width. | 3.32.24 · patch r1 |
 | **Kiro** | Patches Kiro's built-in chat webviews (so the separate Niro RTL extension is no longer needed). | 1.4.178 · patch r1 |
 | **Vibe** | Sets text direction, Persian font and chat width in Mistral Vibe Desktop. The panel backs up the executable and archive, then updates the executable's embedded ASAR checksum. | 1.13.0 · patch r2 |
+| **Accio Work** | Sets text direction, Persian font and width in the desktop conversation and composer. Apply with administrator rights for a Program Files install. | 0.42.1 · patch r1 |
 | **WorkBuddy AI** | Generates a DevTools snippet for direction, font and chat width, and can enable WorkBuddy's built-in Developer Tools. | 5.12.5 · snippet r2 |
 | **Claude Desktop** | Generates one DevTools snippet that styles **Chat, Cowork and Code** alike. | 18.35363.2.0 · snippet r4 |
 | **Codex Desktop** | Rewrites the content font inside Codex's own exportable theme (**Appearance → Import**). | 26.1117.4957.0 |
@@ -116,7 +118,7 @@ Each app gets one of six delivery kinds:
 
 | Kind | What Apply does | Apps |
 |---|---|---|
-| `patch` | Backs up the app archive or entry file in a SHA-256-named `.bak`, then installs the hook and assets. Restore puts the exact original back. | Antigravity, DeepSeek Harness, QwenWork, AutoClaw, OpenCode, Cursor, Kiro, Vibe |
+| `patch` | Backs up the app archive or entry file in a SHA-256-named `.bak`, then installs the hook and assets. Restore puts the exact original back. | Antigravity, DeepSeek Harness, QwenWork, AutoClaw, OpenCode, Cursor, Kiro, Vibe, Accio Work |
 | `plugin` | Builds a local desktop plugin under your Hermes home folder. | Hermes Agent |
 | `snippet` | Builds a JavaScript snippet you paste into DevTools → **Sources → Snippets**. | Claude Desktop, WorkBuddy AI |
 | `native` | Rewrites the content font in the app's own exportable theme. | Codex Desktop |

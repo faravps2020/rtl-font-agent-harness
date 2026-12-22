@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Script } from 'node:vm';
 import { appendToArchive, readArchive, sha256 } from './asar.mjs';
+import { windowsAsarIntegrity } from './windows-asar-integrity.mjs';
 import { createClaudeInstaller } from '../harnesses/claude/claude.mjs';
 import { createCodexInstaller } from '../harnesses/codex/codex.mjs';
 import { createT3CodeInstaller } from '../harnesses/t3code/t3code.mjs';
@@ -15,7 +16,8 @@ import { addAutoClawHook, autoClawEntry, autoClawHookFolder, inspectAutoClaw } f
 import { addOpenCodeHook, inspectOpenCode, openCodeEntry } from '../harnesses/opencode/opencode-compat.mjs';
 import { addCursorHook, cursorEntry, inspectCursor } from '../harnesses/cursor/cursor-compat.mjs';
 import { addKiroHook, inspectKiro, kiroEntry, kiroHookFolder } from '../harnesses/kiro/kiro-compat.mjs';
-import { addVibeHook, bindVibeArchive, inspectVibe, inspectVibeExecutable, matchesVibePatch, vibeEntry, vibeHookFolder } from '../harnesses/vibe/vibe-compat.mjs';
+import { addVibeHook, inspectVibe, matchesVibePatch, vibeEntry, vibeHookFolder } from '../harnesses/vibe/vibe-compat.mjs';
+import { accioEntry, accioInstallRoot, addAccioHook, inspectAccio, resolveAccioRuntime } from '../harnesses/accio/accio-compat.mjs';
 import { createCraftAnythingInstaller } from '../harnesses/craftanything/craftanything.mjs';
 import { geminiVersion, readGeminiBuildVersion, resolveGeminiBuild } from '../harnesses/gemini/gemini.mjs';
 import { buildWorkBuddySnippet, resetWorkBuddySnippet, resolveWorkBuddyRuntime, supportsWorkBuddySnippet,
@@ -88,7 +90,15 @@ export const harnesses = Object.freeze({
     version: /^\d+\.\d+\.\d+$/, testedVersion: '1.13.0', patchRevision: 2, maxArchiveBytes: 512 * 1024 * 1024,
     kind: 'patch', profile: 'Mistral Vibe Desktop chat', inspect: inspectVibe, patch: addVibeHook,
     stylesheet: 'harnesses/vibe/vibe-chat.css',
-    archiveIntegrity: { inspect: inspectVibeExecutable, bind: bindVibeArchive, matchesPatch: matchesVibePatch },
+    archiveIntegrity: { ...windowsAsarIntegrity, matchesPatch: matchesVibePatch, reason: 'vibe-fuses' },
+  }),
+  accio: Object.freeze({
+    id: 'accio', title: 'Accio Work', executable: 'Accio.exe', folder: 'Accio',
+    packageName: '@phoenix/desktop', main: accioEntry, target: accioEntry, archiveFolder: 'out/main/rtl-es',
+    version: /^\d+\.\d+\.\d+$/, testedVersion: '0.42.1', patchRevision: 1, kind: 'patch',
+    profile: 'Accio Work desktop conversations', inspect: inspectAccio, patch: addAccioHook,
+    resolveInstall: accioInstallRoot, resolveRuntime: resolveAccioRuntime, stylesheet: 'harnesses/accio/accio-chat.css',
+    archiveIntegrity: { ...windowsAsarIntegrity, reason: 'accio-integrity' },
   }),
   craftanything: Object.freeze({
     id: 'craftanything', title: 'Craft Anything', executable: 'craft-anything.exe', folder: 'Craft Anything',
@@ -143,6 +153,9 @@ const compatibilityMessages = {
   'vibe-view': 'The Vibe desktop window or its local app origin could not be verified.',
   'vibe-layout': 'The Vibe chat layout could not be verified.',
   'vibe-fuses': 'The Vibe executable could not be matched to its app archive or backup.',
+  'accio-view': 'The main Accio chat window could not be verified.',
+  'accio-layout': 'The Accio conversation or composer layout could not be verified.',
+  'accio-integrity': 'The active Accio executable could not be matched to its app archive or backup.',
   'hermes-plugin-api': 'The Hermes Desktop plugin loader could not be verified.',
   'hermes-layout': 'The Hermes Desktop chat layout could not be verified.',
   'hermes-plugin-conflict': 'The Hermes plugin path contains a file this panel does not manage.',
@@ -265,7 +278,7 @@ export function createInstaller(dir, id = 'antigravity') {
 
   function exeBackupPath(originalHash) {
     if (!hashFormat.test(originalHash)) throw new Error('Invalid backup checksum.');
-    return exeFile + '.rtl-es-' + originalHash + '.bak';
+    return runtimeExeFile + '.rtl-es-' + originalHash + '.bak';
   }
 
   async function readExeBackup(patch) {
@@ -276,12 +289,12 @@ export function createInstaller(dir, id = 'antigravity') {
   }
 
   async function readExecutablePair(info, original) {
-    const current = await fs.readFile(exeFile);
+    const current = await fs.readFile(runtimeExeFile);
     const stock = info.patch?.exeHash ? await readExeBackup(info.patch) : current;
     const integrity = archiveIntegrity.inspect(stock);
     if (!integrity?.enabled || integrity.archiveHash !== original.archive.headerHash() ||
         !archiveIntegrity.matchesPatch(current, stock, integrity, info.archive.headerHash())) {
-      throw new Error(compatibilityMessages['vibe-fuses']);
+      throw new Error(compatibilityMessages[archiveIntegrity.reason]);
     }
     return { current, stock, integrity, hash: info.patch?.exeHash ?? sha256(stock) };
   }
@@ -368,8 +381,11 @@ export function createInstaller(dir, id = 'antigravity') {
     }
   }
 
-  async function processes() {
-    return inspectProcesses(exeFile);
+  async function processes(action) {
+    if (runtimeExeFile === exeFile) return inspectProcesses(exeFile, action);
+    const [launcher, active] = await Promise.all([exeFile, runtimeExeFile].map(file => inspectProcesses(file, action)));
+    return { matched: launcher.matched + active.matched, unknown: Math.max(launcher.unknown, active.unknown),
+      acted: launcher.acted + active.acted };
   }
 
   async function appRunning() {
@@ -378,20 +394,25 @@ export function createInstaller(dir, id = 'antigravity') {
   }
 
   async function fingerprint() {
-    const files = await Promise.all([exeFile, archiveFile].map(file => fs.stat(file)));
-    return files.every(file => file.isFile()) ? files.map(file =>
-      `${file.dev}:${file.ino}:${file.size}:${file.mtimeMs}:${file.ctimeMs}`).join('/') : null;
+    if (runtime && harness.resolveRuntime(installDir)?.executable !== runtimeExeFile) return null;
+    const paths = [...new Set([exeFile, runtimeExeFile, archiveFile])];
+    const files = await Promise.all(paths.map(file => fs.stat(file)));
+    return files.every(file => file.isFile()) ? [runtimeExeFile, ...files.map(file =>
+      `${file.dev}:${file.ino}:${file.size}:${file.mtimeMs}:${file.ctimeMs}`)].join('/') : null;
   }
 
   async function close(force = false) {
     const current = await status();
     if (!current.productVerified) throw new Error('Select a verified harness installation.');
-    const result = await inspectProcesses(exeFile, force ? 'force' : 'close');
+    const result = await processes(force ? 'force' : 'close');
     await new Promise(resolve => setTimeout(resolve, 600));
     return { ...await processes(), acted: result.acted };
   }
 
   async function withLock(action) {
+    if (runtime && harness.resolveRuntime(installDir)?.executable !== runtimeExeFile) {
+      throw new Error('The harness changed on disk. Refresh the panel before trying again.');
+    }
     let handle;
     try {
       await fs.access(resources, fileAccess.W_OK);
@@ -421,10 +442,10 @@ export function createInstaller(dir, id = 'antigravity') {
 
   async function replaceExecutable(current, next) {
     if (await appRunning()) throw new Error('Close the harness completely before installing or restoring.');
-    if (!(await fs.readFile(exeFile)).equals(current)) {
+    if (!(await fs.readFile(runtimeExeFile)).equals(current)) {
       throw new Error('The harness changed on disk. Refresh the panel before trying again.');
     }
-    await writeAtomic(exeFile, next);
+    await writeAtomic(runtimeExeFile, next);
   }
 
   async function rollbackAfterError(error, replace, next, previous) {
@@ -465,9 +486,9 @@ export function createInstaller(dir, id = 'antigravity') {
       let reason = info.patch ? undefined : (await inspect(info)).reason;
       let executableMatches = true;
       if (archiveIntegrity && !reason && (inspectExe || info.patch)) {
-        const integrity = archiveIntegrity.inspect(await fs.readFile(exeFile));
+        const integrity = archiveIntegrity.inspect(await fs.readFile(runtimeExeFile));
         executableMatches = Boolean(integrity?.enabled && integrity.archiveHash === info.archive.headerHash());
-        if (!info.patch && !executableMatches) reason = 'vibe-fuses';
+        if (!info.patch && !executableMatches) reason = archiveIntegrity.reason;
       } else if (!archiveIntegrity && !info.patch && !reason && inspectExe && !harness.unpacked && !await embeddingDisabled()) {
         reason = 'archive-protected';
       }
@@ -503,7 +524,10 @@ export function createInstaller(dir, id = 'antigravity') {
   async function install({ expectedFingerprint } = {}) {
     return withLock(async () => {
       if (await appRunning()) throw new Error('Close the harness completely before installing or restoring.');
-      if (archiveIntegrity) expectedFingerprint ??= await fingerprint();
+      if (archiveIntegrity && !expectedFingerprint) {
+        expectedFingerprint = await fingerprint();
+        if (!expectedFingerprint) throw new Error('The harness changed on disk. Refresh the panel before trying again.');
+      }
       if (expectedFingerprint && await fingerprint() !== expectedFingerprint) {
         throw new Error('The harness changed on disk. Refresh the panel before trying again.');
       }

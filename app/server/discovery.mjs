@@ -166,7 +166,7 @@ async function activeQwenWork(candidates, remembered) {
   return chosen;
 }
 
-const installOverrides = { t3code: 'RTL_ES_T3CODE_DIR', hermes: 'RTL_ES_HERMES_DIR', antigravity: 'RTL_ES_INSTALL_DIR', deepseek: 'RTL_ES_DEEPSEEK_DIR', qwenwork: 'RTL_ES_QWENWORK_DIR', autoclaw: 'RTL_ES_AUTOCLAW_DIR', opencode: 'RTL_ES_OPENCODE_DIR', cursor: 'RTL_ES_CURSOR_DIR', kiro: 'RTL_ES_KIRO_DIR', vibe: 'RTL_ES_VIBE_DIR', craftanything: 'RTL_ES_CRAFTANYTHING_DIR', kimi: 'RTL_ES_KIMI_DIR', gemini: 'RTL_ES_GEMINI_DIR', workbuddy: 'RTL_ES_WORKBUDDY_DIR', claude: 'RTL_ES_CLAUDE_DIR', codex: 'RTL_ES_CODEX_DIR' };
+const installOverrides = { t3code: 'RTL_ES_T3CODE_DIR', hermes: 'RTL_ES_HERMES_DIR', antigravity: 'RTL_ES_INSTALL_DIR', deepseek: 'RTL_ES_DEEPSEEK_DIR', qwenwork: 'RTL_ES_QWENWORK_DIR', autoclaw: 'RTL_ES_AUTOCLAW_DIR', opencode: 'RTL_ES_OPENCODE_DIR', cursor: 'RTL_ES_CURSOR_DIR', kiro: 'RTL_ES_KIRO_DIR', vibe: 'RTL_ES_VIBE_DIR', accio: 'RTL_ES_ACCIO_DIR', craftanything: 'RTL_ES_CRAFTANYTHING_DIR', kimi: 'RTL_ES_KIMI_DIR', gemini: 'RTL_ES_GEMINI_DIR', workbuddy: 'RTL_ES_WORKBUDDY_DIR', claude: 'RTL_ES_CLAUDE_DIR', codex: 'RTL_ES_CODEX_DIR' };
 
 export async function discoverInstallation(id = 'antigravity', override = process.env[installOverrides[id]]) {
   const harness = getHarness(id);
