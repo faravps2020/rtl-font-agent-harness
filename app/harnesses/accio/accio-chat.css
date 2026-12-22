@@ -1,12 +1,23 @@
 /* Accio Work conversation transcript and Lexical composer. */
+/* The transcript's resize observer writes width inline. The session input
+   frame also gets an inline width, separate from the input's own max-width. */
 :root[data-rtl-es-layout] :is(
   [data-message-scroll-root] .max-w-\[800px\],
   [data-chat-history-skeleton].max-w-\[800px\],
+  .session-chat-input > .isolate:has([data-session-input-card]),
   .max-w-\[800px\]:has([data-session-input-card]),
   .max-w-\[768px\]:has([data-session-input-card])
 ) {
   min-width: 0 !important;
-  max-width: min(100%, var(--rtl-es-width)) !important;
+  width: min(100%, var(--rtl-es-width)) !important;
+  max-width: 100% !important;
+}
+
+:root[data-rtl-es-layout] :is(
+  .session-chat-input .chat-scroll-sync-input-inner,
+  [data-message-scroll-root] [data-message-id] .message-typography.max-w-3xl
+) {
+  max-width: 100% !important;
 }
 
 :root :is(__RTL_TEXT_TARGETS__) {

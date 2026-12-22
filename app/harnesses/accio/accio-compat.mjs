@@ -54,7 +54,8 @@ export function inspectAccio(archive) {
   if (loads.length !== 1 || !source.includes('"--phoenix-window-role=main"') ||
       !archive.get(renderer)?.includes('<div id="root"')) return { reason: 'accio-view' };
   if (!hasMarkers(archive, 'message-list', ['data-message-scroll-root', 'data-message-id', 'message-typography', 'max-w-[800px]']) ||
-      !hasMarkers(archive, 'desktop-home-chat-input', ['data-session-input-card', 'data-chat-input-interaction-layer', 'contentEditable:']) ||
+      !hasMarkers(archive, 'use-bottom-stack-height', ['session-chat-input', 'relative isolate mx-auto w-full']) ||
+      !hasMarkers(archive, 'desktop-home-chat-input', ['data-session-input-card', 'chat-scroll-sync-input-inner', 'data-chat-input-interaction-layer', 'contentEditable:']) ||
       !hasMarkers(archive, 'vendor-editor', ['data-lexical-editor'])) return { reason: 'accio-layout' };
   const [{ index, 1: devRenderer, 2: window }] = loads;
   return { source, index, devRenderer, window };

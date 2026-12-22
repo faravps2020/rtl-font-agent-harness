@@ -95,7 +95,7 @@ export const harnesses = Object.freeze({
   accio: Object.freeze({
     id: 'accio', title: 'Accio Work', executable: 'Accio.exe', folder: 'Accio',
     packageName: '@phoenix/desktop', main: accioEntry, target: accioEntry, archiveFolder: 'out/main/rtl-es',
-    version: /^\d+\.\d+\.\d+$/, testedVersion: '0.42.1', patchRevision: 1, kind: 'patch',
+    version: /^\d+\.\d+\.\d+$/, testedVersion: '0.42.1', patchRevision: 2, kind: 'patch',
     profile: 'Accio Work desktop conversations', inspect: inspectAccio, patch: addAccioHook,
     resolveInstall: accioInstallRoot, resolveRuntime: resolveAccioRuntime, stylesheet: 'harnesses/accio/accio-chat.css',
     archiveIntegrity: { ...windowsAsarIntegrity, reason: 'accio-integrity' },

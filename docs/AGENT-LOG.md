@@ -5,6 +5,13 @@ Attribution of work before 2026-11-27 is **inferred**: [PROJECT-CHAT-HISTORY.md]
 screenshots in ChatGPT/Codex library files (personal archive links removed from the public copy), so the earlier agent is recorded as "Codex (OpenAI Codex/ChatGPT agent, inferred)".
 The history does not say which agent produced which revision, so earlier revisions are attributed as a group.
 
+## 2026-12-22 - Codex (GPT-6) - Fix Accio Work fill width
+
+- **Harness / revision** Accio Work 0.42.1, r1 → r2.
+- **Changed** Overrode the transcript resize observer's inline width and both composer width caps. The fit and custom modes use the space available inside the chat pane.
+- **Verified** The panel detects the installed r1 patch and offers an update. On a copy, r1 → r2 preserves verified backups. The Accio Electron sample reproduced the 800 px cap on r1 and measured full width on r2 at two window sizes. Custom width and original mode also passed.
+- **Open** Visual confirmation in the owner's signed-in chat after updating the patch.
+
 ## 2026-12-22 - Codex (GPT-6) - Add Accio Work
 
 - **Harness / revision** Accio Work 0.42.1, r1.

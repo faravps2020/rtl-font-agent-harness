@@ -66,7 +66,7 @@ Most AI desktop apps are built for English. Paste a Persian question and you get
 | **Cursor** | Patches the Agent view and IDE chat: text direction, font and conversation width. | 3.32.24 · patch r1 |
 | **Kiro** | Patches Kiro's built-in chat webviews (so the separate Niro RTL extension is no longer needed). | 1.4.178 · patch r1 |
 | **Vibe** | Sets text direction, Persian font and chat width in Mistral Vibe Desktop. The panel backs up the executable and archive, then updates the executable's embedded ASAR checksum. | 1.13.0 · patch r2 |
-| **Accio Work** | Sets text direction, Persian font and width in the desktop conversation and composer. Apply with administrator rights for a Program Files install. | 0.42.1 · patch r1 |
+| **Accio Work** | Sets text direction, Persian font and width in the desktop conversation and composer. Apply with administrator rights for a Program Files install. | 0.42.1 · patch r2 |
 | **WorkBuddy AI** | Generates a DevTools snippet for direction, font and chat width, and can enable WorkBuddy's built-in Developer Tools. | 5.12.5 · snippet r2 |
 | **Claude Desktop** | Generates one DevTools snippet that styles **Chat, Cowork and Code** alike. | 18.35363.2.0 · snippet r4 |
 | **Codex Desktop** | Rewrites the content font inside Codex's own exportable theme (**Appearance → Import**). | 26.1117.4957.0 |
