@@ -2,6 +2,11 @@
   --composer-width: var(--rtl-es-width) !important;
 }
 
+:root[data-rtl-es-layout][data-shell="portal"]:not([data-onboarding-demo]) :is([data-chat-surface], [data-room-surface]) {
+  --portal-conversation-width: var(--rtl-es-width) !important;
+  --portal-landing-composer-width: var(--rtl-es-width) !important;
+}
+
 :root[data-rtl-es-font] :is(__HERMES_TEXT_TARGETS__):not(:is(pre, code, kbd, samp, .katex, .mermaid) *) {
   font-family: var(--rtl-es-font) !important;
 }

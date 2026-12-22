@@ -11,6 +11,8 @@ import { createInstaller, getHarness, harnesses, normalizeInstallPath } from './
 import { cachedIcon, getPanelIcon, observeInstallationIcon } from './icons.mjs';
 import { getSettings, getUiPreferences, savePreferences, saveUiPreferences, setAutoRepairPath, uiThemes } from './state.mjs';
 import { createPatchMaintenance, managedPatchPath, stopManagingPatch } from './auto-repair.mjs';
+import { chromeProfiles, openWebChat } from './web-chat.mjs';
+import { activeCodexDirectory } from '../harnesses/codex/codex.mjs';
 import { qwenWorkCurrentInstall } from '../harnesses/qwenwork/qwenwork-compat.mjs';
 import config from '../inject/config.cjs';
 
@@ -111,13 +113,21 @@ async function selectedStatus(id) {
   const current = selections.get(id);
   if (!current) return scan(id);
   const { installDir, source } = current.installation;
-  if (!installDir || busy) return current;
+  if (busy) return current;
+  if (id === 'codex' && source !== 'override' && source !== 'manual') {
+    const active = await activeCodexDirectory();
+    if (selections.get(id) !== current || busy) return selections.get(id);
+    if (active && (!installDir || !samePath(active, installDir))) return scan(id);
+  }
+  if (!installDir) return current;
   if (id === 'qwenwork' && source !== 'manual' && source !== 'override') {
     const active = await qwenWorkCurrentInstall(installDir);
     if (selections.get(id) !== current || busy) return selections.get(id);
     if (active && !samePath(installDir, active)) return scan(id);
   }
   const status = await createInstaller(installDir, id).status({ inspectExe: true });
+  if (id === 'codex' && !status.productVerified && source !== 'override' &&
+      selections.get(id) === current && !busy) return scan(id);
   const result = await withProcesses(id, { ...current, installation: { ...status, source } });
   if (selections.get(id) !== current || busy) return selections.get(id);
   selections.set(id, result);
@@ -199,7 +209,12 @@ const actions = new Map([
     if (data.harness !== 'codex') throw new Error('Select Codex Desktop.');
     return target(data).theme(data.theme, data.settings);
   }],
+  ['/api/codex-display', async data => {
+    if (data.harness !== 'codex') throw new Error('Select Codex Desktop.');
+    return target(data).launchDisplay(data.settings);
+  }],
   ['/api/launch', async data => { await target(data).launch(); return { launched: true }; }],
+  ['/api/web-chat', async data => { await openWebChat(data.harness, data.profile, data.mode); return { launched: true }; }],
   ['/api/close', async data => {
     const installer = target(data);
     const { id } = getHarness(data.harness);
@@ -265,6 +280,10 @@ const server = createServer(async (request, response) => {
         send(response, 200, { ...fontStatus(), busy: fontJob !== null });
         return;
       }
+      if (route === '/api/web-chat-profiles') {
+        send(response, 200, { profiles: await chromeProfiles(url.searchParams.get('harness')) });
+        return;
+      }
       if (route === '/api/harnesses') {
         send(response, 200, { harnesses: await harnessList(), languages: languages(), preferences: await getUiPreferences(), token: nonce });
         return;
@@ -302,7 +321,7 @@ const server = createServer(async (request, response) => {
     }
     send(response, 404, { error: 'Page not found.' });
   } catch (error) {
-    if (!response.headersSent) send(response, 400, { error: error.message });
+    if (!response.headersSent) send(response, 400, { error: error.message, launchLog: error.launchLog });
   }
 });
 
@@ -335,7 +354,7 @@ async function checkForUpdates() {
 }
 
 const command = process.argv[2];
-const commands = { status: 'status', install: 'install', restore: 'restore', launch: 'launch', check: 'validate' };
+const commands = { status: 'status', install: 'install', restore: 'restore', launch: 'launch', display: 'launchDisplay', check: 'validate' };
 if (command === 'fonts') {
   const action = process.argv[3] ?? 'status';
   try {
@@ -355,16 +374,17 @@ if (command === 'fonts') {
     options.set(argv[i], argv[i + 1]);
   }
   if (invalid) {
-    console.error('Usage: node app/server/server.mjs [status | install | restore | launch | check] [--harness ' + Object.keys(harnesses).join(' | ') + '] [--path "C:/path/to/app"]');
+    console.error('Usage: node app/server/server.mjs [status | install | restore | launch | display | check] [--harness ' + Object.keys(harnesses).join(' | ') + '] [--path "C:/path/to/app"]');
     process.exitCode = 2;
   } else {
     try {
       const { id } = getHarness(options.get('--harness'));
+      if (command === 'display' && id !== 'codex') throw new Error('The display command is available for Codex Desktop.');
       const location = options.get('--path');
       const result = location ? null : await discoverInstallation(id);
       const dir = location || result?.installation.installDir;
       if (!dir && command !== 'status') throw new Error('Select an installation in the panel or pass --path.');
-      const output = dir ? await createInstaller(dir, id)[commands[command]]({ inspectExe: true }) : result;
+      const output = dir ? await createInstaller(dir, id)[commands[command]](command === 'display' ? undefined : { inspectExe: true }) : result;
       if (command === 'install') {
         const key = await observeInstallationIcon(output?.status, getHarness(id));
         if (key) await getPanelIcon(id, key);
@@ -373,6 +393,7 @@ if (command === 'fonts') {
       console.log(JSON.stringify(output ?? { launched: true }, null, 2));
     } catch (error) {
       console.error(error.message);
+      if (error.launchLog) console.error(error.launchLog);
       process.exitCode = 1;
     }
   }

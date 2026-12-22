@@ -24,6 +24,8 @@ appearance settings are saved. Overview: [README.md](README.md). Rules: [../CONT
 
 | App version | Rev | Mechanism | Agent | Date | Status / notes |
 |---|---|---|---|---|---|
+| 3.2.31 | - | Separate Windows launch and Chrome web profile controls | Codex (GPT-6) | 2026-12-22 | Web tab and window use the same selected profile. The panel prefers a profile where it detects an enabled RTL AI Studio extension targeting Kimi. |
+| 3.2.31 | - | Desktop diagnostics plus a Chrome chat window using RTL AI Studio | Codex (GPT-6) | 2026-12-22 | Verified the installed desktop version and the production debugging-flag restriction. The panel can launch Kimi's web chat using the selected Chrome profile. |
 | 3.2.31 | - | Diagnostics and review of external runtime theming | Codex (GPT-6) | 2026-12-17 | The installed stable build gates its chat DevTools menu on development builds. The external CDP method was reviewed separately. |
 | 3.2.28 | - | diagnostics only (no patch) | Codex (OpenAI Codex/ChatGPT agent, inferred from chat-history links) | 2026-11-24 | `testedVersion`. Update from 3.2.21 finished about 00:34 on 2026-11-24 (install folder time; history: exit code 0); diagnostics snapshot zip 00:39. Status `archive-protected`. Re-checked read-only 2026-11-27 by Claude: `status` gives `archive-protected`, fuses read directly from `Kimi.exe` (integrity 1, only-load-from-asar 1); `check` refuses by design |
 | 3.2.21 | - | diagnostics only (no patch) | Codex (OpenAI Codex/ChatGPT agent, inferred from chat-history links) | 2026-11-23 | First version inspected (`Kimi.exe` and `resources\app.asar` read). Same protection per the history. No longer installed; not re-checked |
@@ -38,7 +40,7 @@ There is no hook, stylesheet or settings file for Kimi. What the code does:
   option index 4) says integrity validation is **on**; otherwise `kimi-renderer` ("The installed Kimi desktop build has no supported path for renderer styling.").
 - Panel states (history, 2026-11-24): "path not found", "installation check failed", "version found and patch unavailable". The old ambiguous "installation unavailable" was removed.
 - `/api/save` rejects Kimi ("This harness does not support appearance settings."); `install`, `restore`, `close`, `saveSettings` and `check` throw the `kimi-renderer` message.
-- RTL, font and width: **none**. The Kimi Work UI has no official font or direction setting (history, 2026-11-23/24).
+- The Kimi Work UI has no verified native method for RTL, font or width in the installed build. In the panel, select the Chrome profile with RTL AI Studio and use **Open web chat in a Chrome window**. The current extension supports direction and font on Kimi's web chat. Its wide-layout host list does not include Kimi. Kimi Work sessions are available separately in the Windows app.
 
 ## Legacy and history
 

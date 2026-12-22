@@ -57,7 +57,7 @@ Most AI desktop apps are built for English. Paste a Persian question and you get
 | App | What the panel does | Verified against |
 |---|---|---|
 | **T3 Code** | Detects and launches the app and points you to its built-in **Settings → Appearance** (fonts, sizes, chat width, themes). Nothing is patched. | 0.1.12 (Beta) |
-| **Hermes Agent** | Builds a local desktop appearance plugin (plus a DevTools snippet) for chat width, typography and RTL. | MSIX 2026.8388.516.0 · r2 |
+| **Hermes Agent** | The local plugin adds RTL, Persian fonts and **Fill window** for the conversation and composer, including the new-chat screen. Hermes loads it on regular starts. | Desktop 1.0.8 · MSIX 2026.8478.2506.0 · plugin r3 |
 | **Antigravity** | Patches the app's chat Hub: RTL direction, Persian font and chat width. | 2.40.0 · patch r4 |
 | **DeepSeek Harness** | Patches the chat view: direction, font and a fill-the-window width. | 0.3.0-rc.2 · patch r5 |
 | **QwenWork** | Patches chats, sessions, titles and the sidebar. Needs **Run as administrator** when the app lives in Program Files. | 2.1.0 · patch r7 |
@@ -69,9 +69,9 @@ Most AI desktop apps are built for English. Paste a Persian question and you get
 | **Accio Work** | Sets text direction, Persian font and width in the desktop conversation and composer. Apply with administrator rights for a Program Files install. | 0.42.1 · patch r2 |
 | **WorkBuddy AI** | Generates a DevTools snippet for direction, font and chat width, and can enable WorkBuddy's built-in Developer Tools. | 5.12.5 · snippet r2 |
 | **Claude Desktop** | Generates one DevTools snippet that styles **Chat, Cowork and Code** alike. | 18.35363.2.0 · snippet r4 |
-| **Codex Desktop** | Rewrites the content font inside Codex's own exportable theme (**Appearance → Import**). | 26.1117.4957.0 |
-| **Kimi Desktop** | Detects the install and reports compatibility. The archive is integrity-protected, so appearance cannot be patched. | 3.2.28 |
-| **Gemini Desktop** | Detects the install and guides you through Gemini Web as an app with the RTL AI Studio extension. | 1.24.1 |
+| **Codex Desktop** | **Open with chat settings** applies RTL to existing and new messages and adjusts the width of the conversation and composer for that session. The panel rechecks compatibility after Store updates. Import an Appearance theme to change the content font. | 26.1215.9514.0 |
+| **Kimi Desktop** | Launches the Windows app and offers a separate web chat in a Chrome window or tab. RTL AI Studio adds text direction and fonts to the web chat. | 3.2.31 |
+| **Gemini Desktop** | Launches the Windows app and offers a separate web chat in a Chrome window or tab. RTL AI Studio adds text direction, fonts and adjustable width to the web chat. | 1.29.2 |
 | **Craft Anything** | Detects, verifies and launches the app; its native UI cannot be patched. | 0.6.1 |
 
 Versions above are the builds the compatibility checks were verified against. Newer builds are checked again at apply time: if an update moved the anchors the panel hooks into, it reports the build as unsupported instead of writing anything.
@@ -86,7 +86,9 @@ Versions above are the builds the compatibility checks were verified against. Ne
 4. Pick the app card you want to improve and check the detected version and path. If detection misses, choose the executable or type the path by hand.
 5. Close the app, click **Apply settings** (it reads **Update patch** when a newer revision is available), then reopen the app from the panel or your usual shortcut.
 
-Claude Desktop, WorkBuddy AI, Codex Desktop, Hermes Agent and T3 Code are not file-patched: the panel shows step-by-step guidance for each app's own extension points instead.
+- For **Codex Desktop**, quit the app from the system tray and choose **Open with chat settings**. To reuse saved settings outside the panel, run the standalone launcher and leave its console open during the session. For launch errors, open **Latest launch report** on the Codex card. [Standalone Codex launcher](app/harnesses/codex/Open%20Codex%20with%20chat%20settings.cmd)
+- For **Hermes Agent**, choose **Apply chat settings and open** to install or update the local plugin. Hermes loads it the next time you open the app.
+- For **Gemini and Kimi**, choose the Chrome profile where RTL AI Studio is enabled, then open the web chat from the panel.
 
 > Do not open `app/panel/index.html` directly. Only the page opened by `Start-RTL-Panel.cmd` can detect installations and change files.
 
@@ -121,7 +123,7 @@ Each app gets one of six delivery kinds:
 | `patch` | Backs up the app archive or entry file in a SHA-256-named `.bak`, then installs the hook and assets. Restore puts the exact original back. | Antigravity, DeepSeek Harness, QwenWork, AutoClaw, OpenCode, Cursor, Kiro, Vibe, Accio Work |
 | `plugin` | Builds a local desktop plugin under your Hermes home folder. | Hermes Agent |
 | `snippet` | Builds a JavaScript snippet you paste into DevTools → **Sources → Snippets**. | Claude Desktop, WorkBuddy AI |
-| `native` | Rewrites the content font in the app's own exportable theme. | Codex Desktop |
+| `native` | Exports a content font theme and offers a session launch for chat direction and width. | Codex Desktop |
 | `builtin` | Nothing to patch — the app already has these settings; the panel detects, launches and guides. | T3 Code |
 | `diagnostics` | Detects the install, verifies the version and reports what is possible. | Kimi Desktop, Gemini Desktop, Craft Anything |
 

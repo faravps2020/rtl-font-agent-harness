@@ -8,7 +8,7 @@ Start-RTL-Panel.cmd ──► node app/server/server.mjs ──► opens http://
         browser panel (app/panel)  │  JSON API, one-time token per server run
         harness cards → settings → │  /api/harnesses  /api/state  /api/scan  /api/select  /api/save
         live preview               │  /api/install    /api/restore /api/launch /api/close
-                                   │  /api/claude-snippet  /api/codex-theme  /api/preferences  /api/fonts
+                                   │  /api/claude-snippet  /api/codex-theme  /api/codex-display  /api/preferences  /api/fonts
                                    ▼
         app/server: discovery.mjs (find installs) · install.mjs (registry + patch/restore) · state.mjs (user data)
                     asar.mjs (read/append ASAR) · msix.mjs (WindowsApps packages) · windows-processes.mjs
@@ -32,9 +32,9 @@ folders. The icon endpoint accepts a registered harness id and reads only the ic
 | `patch` | Antigravity, DeepSeek, QwenWork, AutoClaw, OpenCode, Cursor, Kiro, Vibe, Accio Work | Backs up the app archive or installed entry file in a SHA-256-named `.bak` and installs the hook and assets. Restore puts the exact original entry back. |
 | `plugin` | Hermes Agent | Builds a local Desktop plugin under the user's Hermes home. Remove deletes the managed plugin file. |
 | `snippet` | Claude Desktop, WorkBuddy AI | Builds a JavaScript snippet for DevTools under Sources → Snippets. The snippet runs in the current renderer. WorkBuddy also has an explicit panel action to save its built-in profiling preference for the next launch. |
-| `native` | Codex Desktop | Rewrites the content font inside the app's own exportable theme (`codex-theme-v1`). The user imports it in Appearance. |
+| `native` | Codex Desktop | Rewrites the content font in an exportable Appearance theme. A separate launch applies chat direction and width over a private Chromium pipe during that session. |
 | `builtin` | T3 Code | Nothing. The app has fonts, sizes, chat width and themes in its own Settings → Appearance; the panel detects it, launches it and points the user there. |
-| `diagnostics` | Kimi Desktop, Gemini Desktop, Craft Anything | Detects path and version and reports appearance compatibility. |
+| `diagnostics` | Kimi Desktop, Gemini Desktop, Craft Anything | Detects path and version and reports appearance compatibility. Kimi and Gemini also have a Chrome web-chat launcher with a profile selector. |
 
 Why different kinds exist: apps differ in whether their ASAR integrity fuse is on, whether files are writable, and whether
 there is any official extension point. See [harnesses/](harnesses/README.md) for the facts per app.

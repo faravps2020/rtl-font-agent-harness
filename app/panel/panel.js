@@ -386,14 +386,14 @@ function values() {
 
 function updatePreview() {
   const draft = values();
-  const native = harness === 'codex';
+  const themeOnly = harness === 'codex' && !installation.displaySupported;
   $('custom-row').hidden = draft.font !== 'custom';
   field('customFont').required = draft.font === 'custom';
-  $('width-row').hidden = native || draft.layout !== 'wide';
+  $('width-row').hidden = themeOnly || draft.layout !== 'wide';
   $('size-value').value = draft.fontSize + ' px';
   $('height-value').value = draft.lineHeight.toFixed(2);
   $('width-value').value = draft.width + ' px';
-  const preview = native ? { ...draft, direction: 'auto', layout: 'original' } : draft;
+  const preview = themeOnly ? { ...draft, direction: 'auto', layout: 'original' } : draft;
   rtlEsApply(preview);
 }
 
@@ -409,9 +409,11 @@ function controls() {
   const verified = Boolean(installation.productVerified);
   const snippet = verified && installation.delivery === 'snippet';
   const native = verified && installation.delivery === 'native';
+  const codexDisplay = harness === 'codex' && verified && installation.displaySupported;
   const kind = meta(harness)?.kind;
   const builtin = kind === 'builtin';
   const plugin = kind === 'plugin';
+  const hermesDisplay = harness === 'hermes' && verified && (state === 'ready' || state === 'installed');
   // Harnesses without editable chat settings (detection only, or the app has the options itself) hide the form and preview.
   const diagnostics = kind === 'diagnostics' || builtin;
   const blocked = Boolean(installation.processes?.matched || installation.processes?.unknown);
@@ -421,6 +423,8 @@ function controls() {
   form.closest('section').hidden = diagnostics;
   $('preview').hidden = diagnostics;
   $('fields').disabled = inactive || diagnostics;
+  $('direction-row').hidden = harness === 'codex' && !codexDisplay;
+  $('layout-row').hidden = harness === 'codex' && !codexDisplay;
   $('process-actions').hidden = !verified || snippet || native || diagnostics || plugin;
   $('close-app').disabled = inactive || !matched;
   $('force-close').hidden = !forceAvailable || !matched;
@@ -442,7 +446,12 @@ function controls() {
   if (waitingNote.textContent !== waitingText) waitingNote.textContent = waitingText;
   $('builtin-card').hidden = !builtin;
   $('hermes-guide').hidden = harness !== 'hermes';
-  $('gemini-web').hidden = harness !== 'gemini';
+  $('web-chat').hidden = harness !== 'kimi' && harness !== 'gemini';
+  $('web-chat-launch').disabled = inactive || !available;
+  $('web-chat-tab').disabled = inactive || !available;
+  $('web-chat-profile').disabled = inactive || !available;
+  $('hermes-display').hidden = !hermesDisplay;
+  $('hermes-display').disabled = inactive || !available || !hermesDisplay;
   $('workspace').toggleAttribute('data-solo', diagnostics);
   $('claude-tools').hidden = !snippet || harness !== 'claude';
   $('workbuddy-tools').hidden = harness !== 'workbuddy' || state !== 'snippet';
@@ -455,6 +464,15 @@ function controls() {
   devTools.disabled = inactive || !available || typeof installation.profiling !== 'boolean';
   devTools.textContent = installation.profiling ? t('workbuddy.disable') : t('workbuddy.enable');
   $('codex-tools').hidden = harness !== 'codex';
+  $('codex-display').hidden = !codexDisplay;
+  $('codex-display').disabled = inactive || !available || !codexDisplay;
+  $('codex-display-help').hidden = !codexDisplay;
+  $('codex-compatibility').hidden = harness !== 'codex' || !verified;
+  if (harness === 'codex' && verified) {
+    $('codex-compatibility').textContent = codexCompatibilityMessage(installation);
+  }
+  $('launch').textContent = t(codexDisplay ? 'codex.display.normalLaunch' :
+    (harness === 'kimi' || harness === 'gemini') ? 'webChat.openDesktop' : 'install.launch');
   $('codex-theme-form').hidden = !native;
   $('codex-theme').disabled = inactive || !available || !native;
   $('codex-theme-form').querySelector('button').disabled = inactive || !available || !native;
@@ -472,8 +490,21 @@ function controls() {
   $('restore').disabled = inactive || blocked || !canReplace;
 }
 
+function codexCompatibilityMessage(info) {
+  if (info.displaySupported) return t('codex.check.ready');
+  if (info.displayReason === 'renderer' && info.displayMissing?.length) {
+    const missing = [...new Set(info.displayMissing.map(key =>
+      t('codex.check.' + (key === 'prose' ? 'assistant' : key))))];
+    return t('codex.check.renderer', { missing: missing.join(languageCode === 'fa' ? '، ' : ', ') });
+  }
+  if (['package', 'archive'].includes(info.displayReason)) return t('codex.check.' + info.displayReason);
+  return t('codex.display.unsupported');
+}
+
 function setDiscovery(result) {
+  const displayChanged = Boolean(installation.displaySupported) !== Boolean(result.installation.displaySupported);
   installation = result.installation;
+  if (displayChanged && settings) updatePreview();
   $('auto-repair').checked = Boolean(installation.autoRepair);
   candidates = result.candidates ?? candidates;
   if (harness && !['pending', 'offline'].includes(installation.state)) {
@@ -505,7 +536,7 @@ function setDiscovery(result) {
   $('version').textContent = installation.version ? 'v' + installation.version : '';
   $('hero-version').textContent = installation.version ? 'v' + installation.version : '';
   $('install-path').textContent = installation.exeFile || '';
-  $('install').textContent = plugin ? t('hermes.apply')
+  $('install').textContent = plugin ? t(installation.needsUpgrade ? 'hermes.upgrade' : 'hermes.apply')
     : installation.needsUpgrade ? t('install.upgrade') : installation.state === 'installed' ? t('install.reinstall') : t('install.apply');
   $('restore').textContent = t(plugin ? 'hermes.remove' : 'install.restore');
 
@@ -540,6 +571,21 @@ const errorMap = [
   [/Exit WorkBuddy AI completely/, 'workbuddy.exitFirst'],
   [/name of an installed/, 'err.fontName'],
   [/theme exported using Copy theme/, 'err.codexTheme'],
+  [/Quit Codex from the system tray/, 'codex.display.exitFirst'],
+  [/Codex stayed open after closing the private connection/, 'codex.display.stayedOpen'],
+  [/Both verified Codex launch paths failed/, 'codex.display.bothFailed'],
+  [/Codex closed the private connection during startup/, 'codex.display.pipeEnded'],
+  [/selected Codex installation is no longer registered/, 'codex.display.storeChanged'],
+  [/Codex launch alias could not be verified/, 'codex.display.aliasMissing'],
+  [/Codex did not present a chat window/, 'codex.display.noWindow'],
+  [/Windows could not start Codex/, 'codex.display.startFailed'],
+  [/Google Chrome was not found/, 'webChat.noChrome'],
+  [/selected Chrome profile could not be found/, 'webChat.noProfile'],
+  [/registered Microsoft Store installation/, 'codex.display.store'],
+  [/has not been verified for chat display/, 'codex.display.unsupported'],
+  [/Codex display compatibility failed: archive/, 'codex.check.archive'],
+  [/Codex display compatibility failed: package/, 'codex.check.package'],
+  [/Codex display compatibility failed/, 'codex.display.unsupported'],
   [/absolute Windows/, 'err.absolute'],
   [/not a verified desktop harness/, 'err.notVerified'],
   [/Select and verify/, 'err.selectFirst'],
@@ -555,9 +601,10 @@ const errorMap = [
 function explain(error) {
   const message = error.message;
   if (/^hermes-(?:layout|plugin-api|plugin-conflict)$/.test(message)) return t('compat.' + message);
-  if (/EPERM|EACCES|Write access/.test(message)) return t(['qwenwork', 'accio'].includes(harness) ? 'err.adminProgramFiles' : 'err.noWrite');
   const match = errorMap.find(([pattern]) => pattern.test(message));
-  return match ? t(match[1]) : message;
+  if (match) return t(match[1]);
+  if (/EPERM|EACCES|Write access/.test(message)) return t(['qwenwork', 'accio'].includes(harness) ? 'err.adminProgramFiles' : 'err.noWrite');
+  return message;
 }
 
 async function api(action, body, id = harness) {
@@ -568,6 +615,14 @@ async function api(action, body, id = harness) {
   };
   const response = await fetch('./api/' + action + '?harness=' + encodeURIComponent(id), options);
   const data = await response.json();
+  if (action === 'codex-display' && !data.launchLog && /Both verified Codex launch paths failed|Codex closed the private connection/.test(data.error)) {
+    throw new Error(t('codex.log.restart'));
+  }
+  if (action === 'codex-display' && data.launchLog) {
+    $('codex-log-output').value = data.launchLog;
+    $('codex-log').hidden = false;
+    $('codex-log').open = !response.ok;
+  }
   if (!response.ok) throw new Error(data.error);
   return data;
 }
@@ -610,7 +665,7 @@ form.addEventListener('submit', event => {
     const result = await api('save', { ...selectedPath(), settings: values() });
     setSettings(result.settings);
     if (harness === 'claude') return t('saved.claude');
-    if (harness === 'codex') return t('saved.codex');
+    if (harness === 'codex') return t(installation.displaySupported ? 'codex.display.saved' : 'saved.codex');
     return result.installed ? t('saved.live') : t('saved.later');
   });
 });
@@ -696,19 +751,46 @@ $('codex-theme-form').addEventListener('submit', event => {
   });
 });
 
+async function applyAppearance() {
+  const draft = values();
+  if (keys.some(key => draft[key] !== settings[key])) {
+    setSettings((await api('save', { ...selectedPath(), settings: draft })).settings);
+  }
+  const result = await api('install', selectedPath());
+  updatedInstallation(result.status);
+  return result;
+}
+
 $('install').addEventListener('click', () => {
   if (!form.reportValidity()) return;
   run('target', t('run.installing'), async () => {
-    const draft = values();
-    if (keys.some(key => draft[key] !== settings[key])) {
-      setSettings((await api('save', { ...selectedPath(), settings: draft })).settings);
-    }
-    const result = await api('install', selectedPath());
-    updatedInstallation(result.status);
+    const result = await applyAppearance();
     if (harness === 'hermes') return t('hermes.applied');
     return result.changed ? t('install.done') : t('install.already');
   });
 });
+
+$('hermes-display').addEventListener('click', () => {
+  if (!form.reportValidity()) return;
+  run('target', t('run.installing'), async () => {
+    await applyAppearance();
+    await api('launch', selectedPath());
+    return t('hermes.display.launched');
+  });
+});
+
+const openWebChat = mode => run('web', t('run.launching'), async () => {
+  await api('web-chat', { profile: $('web-chat-profile').value, mode });
+  return t('webChat.launched');
+});
+$('web-chat-launch').addEventListener('click', () => openWebChat('window'));
+$('web-chat-tab').addEventListener('click', () => openWebChat('tab'));
+$('web-chat-profile').addEventListener('change', updateWebProfileHint);
+
+function updateWebProfileHint() {
+  const profile = $('web-chat-profile').selectedOptions[0];
+  $('web-chat-profile-hint').hidden = !profile || profile.dataset.rtlReady === 'true';
+}
 
 $('restore').addEventListener('click', () => run('target', t('run.restoring'), async () => {
   updatedInstallation((await api('restore', selectedPath())).status);
@@ -728,6 +810,30 @@ $('launch').addEventListener('click', () => run('target', t('run.launching'), as
   await api('launch', selectedPath());
   return t('install.launched');
 }));
+
+$('codex-display').addEventListener('click', () => run('target', t('run.launching'), async () => {
+  $('codex-log').hidden = true;
+  $('codex-log-output').value = '';
+  $('codex-log-status').textContent = '';
+  // The Store may have switched builds while this panel was open.
+  setDiscovery(await api('installation'));
+  if (!installation.displaySupported) throw new Error(codexCompatibilityMessage(installation));
+  const { direction, layout, width } = values();
+  await api('codex-display', { ...selectedPath(), settings: { direction, layout, width } });
+  return t('codex.display.launched');
+}));
+
+$('codex-log-copy').addEventListener('click', async () => {
+  const output = $('codex-log-output');
+  try {
+    await navigator.clipboard.writeText(output.value);
+    $('codex-log-status').textContent = t('codex.log.copied');
+  } catch {
+    output.focus();
+    output.select();
+    $('codex-log-status').textContent = t('codex.log.manual');
+  }
+});
 
 $('close-app').addEventListener('click', () => run('target', t('run.closing'), async () => {
   const result = await api('close', { ...selectedPath(), force: false });
@@ -752,10 +858,14 @@ form.addEventListener('submit', () => drafts.delete(harness));
 function renderHarnessHeader() {
   const item = meta(harness);
   const native = harness === 'codex';
+  $('workspace').toggleAttribute('data-web-chat', harness === 'kimi' || harness === 'gemini');
+  if (harness === 'kimi' || harness === 'gemini') {
+    $('web-chat-lead').textContent = t(harness === 'kimi' ? 'webChat.kimi' : 'webChat.gemini');
+    $('web-chat-kimi-appearance').hidden = harness !== 'kimi';
+    $('web-chat-gemini-appearance').hidden = harness !== 'gemini';
+  }
   form.toggleAttribute('data-native', native);
-  $('direction-row').hidden = native;
   $('spacing-row').hidden = native;
-  $('layout-row').hidden = native;
   $('size-label').textContent = t(native ? 'settings.sizeNative' : 'settings.size');
   field('fontSize').min = native ? '11' : '12';
   field('fontSize').max = native ? '16' : '26';
@@ -787,9 +897,26 @@ async function loadHarness() {
   forceAvailable = false;
   candidates = [];
   renderHarnessHeader();
+  $('web-chat-profile-row').hidden = true;
+  $('web-chat-profile').replaceChildren();
+  updateWebProfileHint();
   setDiscovery({ installation: { state: 'pending' }, candidates: [] });
   try {
-    const data = await api('state');
+    const browser = harness === 'kimi' || harness === 'gemini';
+    const [data, profiles] = await Promise.all([
+      api('state'),
+      browser ? api('web-chat-profiles').then(result => result.profiles).catch(() => []) : [],
+    ]);
+    if (profiles.length) {
+      const preferred = profiles.find(item => item.rtlReady && item.current) ?? profiles.find(item => item.rtlReady) ?? profiles.find(item => item.current);
+      $('web-chat-profile').replaceChildren(...profiles.map(({ id, name, rtlReady }) => {
+        const option = new Option(rtlReady ? t('webChat.profileWithRtl', { name }) : name, id, false, id === preferred?.id);
+        option.dataset.rtlReady = String(Boolean(rtlReady));
+        return option;
+      }));
+      $('web-chat-profile-row').hidden = false;
+      updateWebProfileHint();
+    }
     token = data.token;
     setSettings(data.settings);
     setDiscovery(data);
@@ -825,6 +952,7 @@ async function openHarness(id) {
   $('codex-theme-fallback').hidden = true;
   notice('target', '');
   notice('settings', '');
+  notice('web', '');
   renderSwitcher();
   window.scrollTo(0, 0);
   await loadHarness();
@@ -914,7 +1042,7 @@ async function boot() {
     refreshFonts();
     scanCards();
     async function refreshInstallation() {
-      if (!token || busy || switching || refreshing || !harness || !installation.installDir) return;
+      if (!token || busy || switching || refreshing || !harness || (!installation.installDir && harness !== 'codex')) return;
       refreshing = true;
       const previous = installation;
       try {
@@ -928,7 +1056,7 @@ async function boot() {
     }
     window.addEventListener('focus', refreshInstallation);
     setInterval(() => {
-      if (installation.autoRepair && !document.hidden) void refreshInstallation();
+      if ((installation.autoRepair || harness === 'codex') && !document.hidden) void refreshInstallation();
     }, 20000);
   }
 }

@@ -48,7 +48,8 @@ async function store(file, value) {
 
 export async function getSettings(id, activeSettings) {
   const saved = await readState(path.join(stateDir, id + '-settings.json'));
-  return config.normalize(saved ?? (activeSettings ? await readState(activeSettings) : null), id);
+  const active = !saved && activeSettings ? await readState(activeSettings) : null;
+  return config.normalize(saved ?? active ?? (id === 'codex' ? { layout: 'fit' } : null), id);
 }
 
 export async function savePreferences(id, input) {

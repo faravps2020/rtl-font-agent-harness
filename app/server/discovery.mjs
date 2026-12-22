@@ -8,6 +8,7 @@ import { rememberInstallPath, savedInstallPath } from './state.mjs';
 import { hermesInstallHints } from '../harnesses/hermes/hermes.mjs';
 import { qwenWorkCurrentInstall } from '../harnesses/qwenwork/qwenwork-compat.mjs';
 import { geminiInstallRoot } from '../harnesses/gemini/gemini.mjs';
+import { activeCodexDirectory } from '../harnesses/codex/codex.mjs';
 
 const exec = promisify(execFile);
 const powershell = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
@@ -170,13 +171,15 @@ const installOverrides = { t3code: 'RTL_ES_T3CODE_DIR', hermes: 'RTL_ES_HERMES_D
 
 export async function discoverInstallation(id = 'antigravity', override = process.env[installOverrides[id]]) {
   const harness = getHarness(id);
-  const [remembered, hints, standard, launchHints] = await Promise.all([
+  const [remembered, hints, standard, launchHints, codexDir] = await Promise.all([
     savedInstallPath(id), windowsHints(harness), conventionalPaths(harness),
     id === 'hermes' && !override ? hermesInstallHints().catch(() => []) : [],
+    id === 'codex' && !override ? activeCodexDirectory() : null,
   ]);
   const activeSibling = id === 'qwenwork' && !override && remembered ? await qwenWorkCurrentInstall(remembered) : null;
   const locations = [
     ...(override ? [{ path: override, source: 'override' }] : []),
+    ...(codexDir ? [{ path: codexDir, source: 'appx' }] : []),
     ...(remembered ? [{ path: remembered, source: 'remembered' }] : []),
     ...(activeSibling ? [{ path: activeSibling, source: 'updater' }] : []),
     ...hints,
@@ -194,7 +197,8 @@ export async function discoverInstallation(id = 'antigravity', override = proces
   }
   const compatible = candidates.filter(item => ['ready', 'installed', 'snippet', 'native', 'builtin'].includes(item.state));
   const explicit = candidates.find(item => item.source === 'override' || item.source === 'remembered');
-  const active = id === 'qwenwork' && !override ? await activeQwenWork(candidates, explicit) : null;
+  const active = id === 'qwenwork' && !override ? await activeQwenWork(candidates, explicit) :
+    codexDir && candidates.find(item => samePath(item.path, codexDir));
   const pool = compatible.length ? compatible : candidates;
   const chosen = override ? candidates.find(item => item.source === 'override') :
     active || explicit || (pool.length === 1 ? pool[0] : (harness.msix || harness.versionedFolder) ? pool.find(item => item.source === 'running') : null);

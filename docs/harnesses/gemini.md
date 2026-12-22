@@ -15,13 +15,15 @@
 
 | App version | Rev | Mechanism | Agent | Date | Status / notes |
 |---|---|---|---|---|---|
+| 1.29.2 (Windows x64, prod) | - | Separate Windows launch and Chrome web profile controls | Codex (GPT-6) | 2026-12-22 | Web tab and window use the same selected profile. The panel prefers a profile where it detects an enabled RTL AI Studio extension targeting Gemini. |
+| 1.29.2 (Windows x64, prod) | - | Desktop diagnostics plus a Chrome chat window using RTL AI Studio | Codex (GPT-6) | 2026-12-22 | Verified the desktop version and its startup debugging restrictions. The panel opens the URL using the selected Chrome profile. |
 | 1.24.1 (Windows x64, prod) | - | Desktop diagnostics and Chrome web-app setup | Codex (GPT-6) | 2026-12-04 | Package and version verified. Desktop status is `archive-protected`. |
 
 ## How it works today
 
 The panel resolves the install root to a complete version folder and verifies the executable and archive. An explicitly selected build is used for the current session. The saved path points at its root so the next scan can find a fresh version after an update. The version is kept in the build-info file in this release. [gemini.mjs](../../app/harnesses/gemini/gemini.mjs)
 
-For the browser route, use the Chrome profile where **RTL AI Studio** is enabled. Open [Gemini](https://gemini.google.com/app), select your font, direction and wide view in the extension, and choose **⋮ → Cast, save, and share → Install page as app**. The extension owns the chat styling. The installed web app can be opened from Start. [Chrome web app guide](https://support.google.com/chrome/answer/9658361)
+Select the Chrome profile where **RTL AI Studio** is enabled, then choose **Open web chat in a Chrome window** in the panel. Choose the font, direction and width in RTL AI Studio. To add a Start menu entry, open [Gemini](https://gemini.google.com/app) in a Chrome tab and select **⋮ → Cast, save, and share → Install page as app**. [Chrome web app guide](https://support.google.com/chrome/answer/9658361)
 
 The adjacent RTL AI Studio project's built manifest matches `gemini.google.com` for text styling and its Gemini width module. That module handles table wrappers and horizontal overflow. The panel links to the same site and shows setup steps in English and Persian.
 

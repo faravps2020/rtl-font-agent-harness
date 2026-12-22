@@ -68,6 +68,14 @@ async function inspectHermes(archiveFile) {
   const mainChunk = chunks.find(name => /^electron-chunk-main-[\w-]+\.mjs$/.test(name));
   const entry = mainChunk ? await readEntry(archive, archiveFile, 'dist/' + mainChunk) : main;
   const names = Object.keys(archive.entry('dist/assets')?.files ?? {});
+  let pluginLoader = main.includes('desktop-plugins');
+  for (const name of names.filter(name => /^sdk-[\w-]+\.js$/.test(name))) {
+    const sdk = await readEntry(archive, archiveFile, 'dist/assets/' + name);
+    if (sdk.includes('desktopPluginsRoot') && sdk.includes('plugin.js') && sdk.includes('onDispose')) {
+      pluginLoader = true;
+      break;
+    }
+  }
   const targets = ['aui_thread-content', 'aui_assistant-message-content', 'aui_user-message-text',
     'composer-rich-input'];
   const remaining = new Set(targets);
@@ -81,7 +89,7 @@ async function inspectHermes(archiveFile) {
   const layout = width && !remaining.size;
   return { version: pkg.version, snippetReady: layout && entry.includes('installDevToolsShortcut') &&
     entry.includes('openDevTools') && entry.includes('before-input-event'),
-    reason: !layout ? 'hermes-layout' : !main.includes('desktop-plugins') ? 'hermes-plugin-api' : undefined };
+    reason: !layout ? 'hermes-layout' : !pluginLoader ? 'hermes-plugin-api' : undefined };
 }
 
 async function buildPlugin(settings, revision, snippet = false) {
@@ -167,13 +175,12 @@ export function createHermesInstaller(installDir, harness) {
   async function validate() {
     const info = await desktop.verified();
     const renderer = await inspectHermes(desktop.archiveFile);
-    if (renderer.snippetReady) {
-      const code = await buildPlugin(await preferences(), harness.patchRevision, true);
-      return { version: info.version, desktopVersion: renderer.version, profile: harness.profile, snippetBytes: Buffer.byteLength(code) };
-    }
-    if (renderer.reason) throw new Error(renderer.reason);
-    const source = await buildPlugin(await preferences(), harness.patchRevision);
-    return { version: info.version, desktopVersion: renderer.version, profile: harness.profile, pluginBytes: Buffer.byteLength(source) };
+    if (renderer.reason && !renderer.snippetReady) throw new Error(renderer.reason);
+    const settings = await preferences();
+    const result = { version: info.version, desktopVersion: renderer.version, profile: harness.profile };
+    if (!renderer.reason) result.pluginBytes = Buffer.byteLength(await buildPlugin(settings, harness.patchRevision));
+    if (renderer.snippetReady) result.snippetBytes = Buffer.byteLength(await buildPlugin(settings, harness.patchRevision, true));
+    return result;
   }
 
   async function withPlugin(action) {

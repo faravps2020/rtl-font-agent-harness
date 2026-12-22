@@ -5,6 +5,53 @@ Attribution of work before 2026-11-27 is **inferred**: [PROJECT-CHAT-HISTORY.md]
 screenshots in ChatGPT/Codex library files (personal archive links removed from the public copy), so the earlier agent is recorded as "Codex (OpenAI Codex/ChatGPT agent, inferred)".
 The history does not say which agent produced which revision, so earlier revisions are attributed as a group.
 
+## 2026-12-22 - Codex (GPT-6.2 Sol) - Update the English and Persian project guides
+
+- **Changed** Added the Codex launch workflow, the Hermes r3 width fix and the Chrome workflows for Gemini and Kimi to both public READMEs.
+- **Verified** The owner confirmed the Codex session display and Hermes full width on the installed Windows builds. The latest Codex compatibility check was verified against the installed package and simulated upgrades.
+
+## 2026-12-22 - Codex (GPT-6) - Detect compatible Codex updates automatically
+
+- **Harness / revision** Codex Desktop 26.1215.9514.0, session launcher.
+- **Changed** Replaced the two-version gate with a read-only package and renderer check in discovery, status, check and display launch. Prefer the active Store alias, recheck the visible card and explain missing markers in English and Persian.
+- **Verified** The installed build passed Windows discovery and the static check. Synthetic upgrades covered new versions, disappearing selectors, stale CSS, wrong package identity, damaged archives and recovery.
+- **Open** The owner confirmed the previous launch on 26.1215.9514.0. No later live build or live launch with this new check was tested.
+
+## 2026-12-22 - Codex (GPT-6) - Separate launch diagnostics for the two Codex paths
+
+- **Harness / revision** Codex 26.1215.9514.0, session launcher.
+- **Changed** Added a bounded, copyable report to the local display response and the English and Persian panel. Include elapsed time, elevation, process checks and independent launch events.
+- **Verified** Simulated denied spawn followed by pipe EOF and a delayed exit. Checked the panel handler, automatic expansion, copying and early stop with a running instance. The owner confirmed Hermes r3 width.
+- **Open** Await the actual Windows launch report before diagnosing the two failures.
+
+## 2026-12-22 - Codex (GPT-6) - Correct Codex package activation and Hermes Portal width
+
+- **Harness / revision** Codex 26.1215.9514.0, hermes r3 on 1.0.8, Kimi 3.2.31, Gemini 1.29.2.
+- **Changed** Prefer Codex's verified package alias and gate fallback by process identity across versions. Widen the actual Portal transcript and both composer variants in Hermes. Separate the Windows and web launch actions and select a Chrome profile where RTL AI Studio is detected when possible.
+- **Verified** Read the registered Codex package and alias destination, Hermes's stock Portal CSS and the profile extension settings for Kimi and Gemini.
+- **Open** The updated Codex's live display transport must be verified after the user closes the current session.
+
+## 2026-12-22 - Codex (GPT-6) - Handle Codex startup exits and add chat launch controls
+
+- **Harness / revision** Codex 26.1215.8310.0 session display, Hermes 1.0.8 / r2, Kimi 3.2.31 and Gemini 1.29.2 web-chat launch.
+- **Changed** Added a direct Codex display launcher that reads saved settings. New launches allow the tray process to quit and retry a closed connection once when Codex exited. Updated Hermes detection for the installed renderer SDK and exposed apply-and-open. Added Chrome chat windows with a profile selector for Kimi and Gemini.
+- **Verified** Checked the packaged Hermes SDK and used a temporary home to build, update and remove the plugin. Tested Codex startup and retry using a fixture. Read the installed Kimi and Gemini packages and verified the web targets against the RTL AI Studio manifest.
+- **Open** Live confirmation of the reported Codex startup case and any Chrome profile-specific extension behavior in the user's signed-in chats.
+
+## 2026-12-22 - Codex (GPT-6) - Reduce direction work while scrolling Codex history
+
+- **Harness / revision** Codex Desktop 26.1215.8310.0, session display.
+- **Changed** Update only affected text blocks in the DOM mutation batch, before the next rendering pass. Skip identity-only changes on virtualized rows and document the session-scoped settings in the panel.
+- **Verified** The owner's screenshot confirms fill width in the official app. A Chromium fixture using the installed CSS reduced text scans for a single paragraph edit from 38 to 1. Recycled rows received direction before the next frame and the fixture's scroll position stayed fixed over row replacements.
+- **Open** Scroll behavior on the owner's long conversation after restarting the updated session.
+
+## 2026-12-22 - Codex (GPT-6) - Add Codex chat direction and width to the panel
+
+- **Harness / revision** Codex Desktop 26.1215.8310.0, session display alongside the native theme.
+- **Changed** Added an explicit display launch using a private Chromium pipe. Updated automatic direction for paragraphs beginning with English labels and filenames. Added the transcript and composer sizing rules for app default, custom and fill widths.
+- **Verified** The owner reported partial improvement with the standalone prototype. The new display code passed a Chromium fixture using the installed stylesheet, with mixed paragraphs, existing messages, all three width modes, and window resizing. A panel fixture verified the Persian controls, the display launch request, and the fallback on other app versions. The read-only Codex package check passed.
+- **Open** Live confirmation of the updated mixed paragraphs and full-width layout in the owner's Codex window.
+
 ## 2026-12-22 - Codex (GPT-6) - Fix Accio Work fill width
 
 - **Harness / revision** Accio Work 0.42.1, r1 → r2.

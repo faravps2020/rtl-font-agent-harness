@@ -38,7 +38,7 @@ export const harnesses = Object.freeze({
   hermes: Object.freeze({
     id: 'hermes', title: 'Hermes Agent', executable: 'Hermes Agent.exe', folder: 'Hermes Agent',
     msix: { name: 'NousResearchInc.HermesAgent', publisher: 'sznbd6dv1j3v4', appId: 'HermesBundled' },
-    testedVersion: '2026.8388.516.0', kind: 'plugin', patchRevision: 2, profile: 'Hermes Desktop appearance plugin and DevTools snippet',
+    testedVersion: '2026.8478.2506.0', kind: 'plugin', patchRevision: 3, profile: 'Hermes Desktop appearance plugin and DevTools snippet',
   }),
   antigravity: Object.freeze({
     id: 'antigravity', title: 'Antigravity', executable: 'Antigravity.exe', folder: 'antigravity',
@@ -130,7 +130,7 @@ export const harnesses = Object.freeze({
   codex: Object.freeze({
     id: 'codex', title: 'Codex Desktop', executable: 'ChatGPT.exe', folder: 'Codex',
     msix: { name: 'OpenAI.Codex', publisher: '2p2nqsd0c76g0', appId: 'App' },
-    testedVersion: '26.1117.4957.0', kind: 'native', profile: 'Codex Desktop (native Appearance)',
+    testedVersion: '26.1215.9514.0', kind: 'native', profile: 'Codex Desktop (Appearance theme and chat display)',
   }),
 });
 const hashFormat = /^[a-f0-9]{64}$/;

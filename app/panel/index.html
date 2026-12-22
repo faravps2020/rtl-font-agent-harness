@@ -232,17 +232,28 @@
             </ul>
           </details>
 
-          <section class="card callout" id="gemini-web" hidden aria-labelledby="gemini-web-title">
-            <h2 id="gemini-web-title" data-i18n="gemini.web.title"></h2>
-            <p data-i18n="gemini.web.lead"></p>
-            <ol class="steps">
-              <li data-i18n-rich="gemini.web.profile"></li>
-              <li data-i18n-rich="gemini.web.appearance"></li>
-              <li data-i18n-rich="gemini.web.install"></li>
-            </ol>
+          <section class="card callout" id="web-chat" hidden aria-labelledby="web-chat-title">
+            <h2 id="web-chat-title" data-i18n="webChat.title"></h2>
+            <p id="web-chat-lead"></p>
+            <label class="stack" id="web-chat-profile-row" hidden>
+              <span data-i18n="webChat.profileLabel"></span>
+              <select id="web-chat-profile"></select>
+            </label>
+            <p class="muted" id="web-chat-profile-hint" hidden data-i18n="webChat.extensionUnknown"></p>
             <div class="buttons">
-              <a class="button primary" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" data-i18n="gemini.web.open"></a>
+              <button type="button" class="button primary" id="web-chat-launch" data-i18n="webChat.launch"></button>
+              <button type="button" class="button secondary" id="web-chat-tab" data-i18n="webChat.openSite"></button>
             </div>
+            <details class="guide">
+              <summary data-i18n="webChat.guide"></summary>
+              <ol class="steps">
+                <li data-i18n-rich="webChat.profile"></li>
+                <li id="web-chat-gemini-appearance" data-i18n-rich="webChat.geminiAppearance"></li>
+                <li id="web-chat-kimi-appearance" data-i18n-rich="webChat.kimiAppearance" hidden></li>
+                <li data-i18n-rich="webChat.install"></li>
+              </ol>
+            </details>
+            <p id="web-notice" class="notice" role="status" aria-live="polite" hidden></p>
           </section>
 
           <section class="card installation" id="installation" aria-labelledby="installation-title">
@@ -274,6 +285,8 @@
             </details>
             <div class="buttons install-buttons" id="install-buttons" hidden>
               <button type="button" class="button primary" id="install" disabled data-i18n="install.apply">Apply settings</button>
+              <button type="button" class="button primary" id="codex-display" hidden disabled data-i18n="codex.display.launch">Open with chat settings</button>
+              <button type="button" class="button secondary" id="hermes-display" hidden disabled data-i18n="hermes.display.launch"></button>
               <button type="button" class="button secondary" id="launch" disabled data-i18n="install.launch">Launch app</button>
               <button type="button" class="button quiet" id="restore" hidden disabled data-i18n="install.restore">Restore original</button>
             </div>
@@ -360,6 +373,18 @@
             </div>
 
             <div id="codex-tools" hidden>
+              <p class="muted" id="codex-display-help" hidden data-i18n="codex.display.help"></p>
+              <p class="muted" id="codex-compatibility" hidden></p>
+              <details class="guide" id="codex-log" hidden>
+                <summary id="codex-log-title" data-i18n="codex.log.title">Latest launch report</summary>
+                <div class="guide-body">
+                  <textarea id="codex-log-output" rows="10" dir="ltr" readonly spellcheck="false" aria-labelledby="codex-log-title"></textarea>
+                  <div class="buttons">
+                    <button class="button secondary" type="button" id="codex-log-copy" data-i18n="codex.log.copy">Copy report</button>
+                    <span id="codex-log-status" role="status" class="muted"></span>
+                  </div>
+                </div>
+              </details>
               <details class="guide">
                 <summary data-i18n="codex.guide.title">Step-by-step: set the look in Codex Desktop</summary>
                 <div class="guide-body">
