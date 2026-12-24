@@ -361,6 +361,9 @@ summary { width: fit-content; cursor: pointer; }
 .guide ol { list-style: decimal; padding-inline-start: 1.5em; }
 .guide li + li, .guide p { margin-block-start: 8px; }
 .guide kbd { white-space: nowrap; padding: 1px 5px; border: 1px solid var(--line-strong); border-radius: 5px; background: var(--paper); font: 11px ui-monospace, Consolas, monospace; }
+.native-note { display: grid; gap: 5px; padding: 10px 12px; border: 1px solid var(--line); border-inline-start: 3px solid var(--accent); border-radius: 10px; background: var(--sunken); font-size: 12px; line-height: 1.75; color: var(--subtle); }
+.native-note strong { color: var(--ink); }
+.native-note kbd { padding: 1px 5px; border: 1px solid var(--line-strong); border-radius: 5px; background: var(--paper); color: var(--ink); font: 11px ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
 #claude-code-fallback { margin-block-start: 10px; }
 .codex-theme-form { display: grid; gap: 7px; margin-block-start: 13px; padding-block-start: 11px; border-block-start: 1px solid var(--line); }
 .codex-theme-form button { justify-self: start; }

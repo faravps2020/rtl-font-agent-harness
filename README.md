@@ -58,7 +58,7 @@ Most AI desktop apps are built for English. Paste a Persian question and you get
 |---|---|---|
 | **T3 Code** | Detects and launches the app and points you to its built-in **Settings → Appearance** (fonts, sizes, chat width, themes). Nothing is patched. | 0.1.12 (Beta) |
 | **Hermes Agent** | The local plugin adds RTL, Persian fonts and **Fill window** for the conversation and composer, including the new-chat screen. Hermes loads it on regular starts. | Desktop 1.0.8 · MSIX 2026.8478.2506.0 · plugin r3 |
-| **Antigravity** | Patches the app's chat Hub: RTL direction, Persian font and chat width. | 2.40.0 · patch r4 |
+| **Antigravity** | Patches the app's chat Hub for RTL direction and Persian font. Conversation width (Narrow, Default, Wide, Fill) is now built into Antigravity, so the patch leaves it untouched. | 2.43.1 · patch r5 |
 | **DeepSeek Harness** | Patches the chat view: direction, font and a fill-the-window width. | 0.3.0-rc.2 · patch r5 |
 | **QwenWork** | Patches chats, sessions, titles and the sidebar. Needs **Run as administrator** when the app lives in Program Files. | 2.1.0 · patch r7 |
 | **AutoClaw** | Patches Tasks: chat titles, tables, messages and the composer. | 2.6.1 · patch r3 |

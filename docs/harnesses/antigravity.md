@@ -16,7 +16,7 @@ the whole project. Overview of all harnesses: [README.md](README.md). Rules for 
 | Discovery | override `RTL_ES_INSTALL_DIR`, remembered path, running process, registry (App Paths, Uninstall keys), shortcuts, then `%LOCALAPPDATA%\Programs\antigravity`, `...\Google\Antigravity`, `Program Files` ([discovery.mjs](../../app/server/discovery.mjs)) |
 | Fuses / ASAR integrity | `Antigravity.exe`: EnableEmbeddedAsarIntegrityValidation = 0, OnlyLoadAppFromAsar = 0 (seen). `install()` refuses with `archive-protected` if the fuse is on |
 | Admin rights | not needed (per-user folder); the panel only needs write access to `resources\` |
-| `patchRevision` / `testedVersion` | **4** / `2.40.0` ([install.mjs](../../app/server/install.mjs)) |
+| `patchRevision` / `testedVersion` | **5** / `2.43.1` ([install.mjs](../../app/server/install.mjs)) |
 | Installed 2026-11-27 (seen) | **2.35.2**, patch **r3** (`patch.json`: `appVersion 2.35.2`, `revision 3`), backup `resources\app.asar.rtl-es-e0571155...b2d0.bak`, verified |
 | Sizes (seen) | original `app.asar` 6 729 546 B, patched 7 864 864 B (fonts included); limit for non-QwenWork harnesses is 256 MiB |
 | Settings file read at run time | `resources\rtl-es-settings.json` (copy of the panel's `antigravity-settings.json`) |
@@ -25,7 +25,8 @@ the whole project. Overview of all harnesses: [README.md](README.md). Rules for 
 
 | App version | Rev | Mechanism | Agent | Date | Status / notes |
 |---|---|---|---|---|---|
-| 2.40.0 | r4 | ASAR patch + verified loopback protocol | Codex (GPT-6) | 2026-12-12 | The vendor moved the local Hub from HTTPS to HTTP. `check` passed on the installed archive. Auto-reapply and restore passed on a temporary copy. |
+| 2.43.1 | r5 | asar patch + electron-hook (width left to Antigravity) | Gemini (Gemini Helium) | 2026-12-24 | Antigravity added native `Narrow`, `Default`, `Wide`, and `Fill` conversation width options. Removed the panel Chat width control, removed the `--max-conversation-width` rules from `app/inject/chat.css`, passed `{ harness: "antigravity" }` to `electron-hook.cjs`, and forced `layout: "original"` in config/runtime so width is untouched. Verified with `check`, unit tests, and temp-copy install/restore; not yet visually verified on the live app. |
+| 2.40.0 | r4 | ASAR patch + verified loopback protocol | Codex (GPT-6) | 2026-12-12 | The vendor moved the local Hub from HTTPS to HTTP. `check` passed on the installed archive. Auto-reapply and restore passed on a temporary copy. Superseded by r5. |
 | 2.35.2 | r3 | asar patch + electron-hook | Codex (OpenAI Codex/ChatGPT agent, inferred from chat-history links) | 2026-11-25 | Active on owner's machine. App update to 2.35.2 (files dated 01:23) replaced the archive; patched `app.asar` and its backup were written 23:19 (file times, seen). `hub-compat.mjs` is unchanged since V1, so no code change was needed for 2.35.2. Re-checked read-only on 2026-11-27 by Claude: `status` installed, backup verified, `check` passes. Not visually verified on 2.35.2 (the history records none) |
 | 2.34.0 | r3 | asar patch + electron-hook | Codex (OpenAI Codex/ChatGPT agent, inferred from chat-history links) | 2026-11-22 | `testedVersion`. The snapshot zip of 2026-11-22 16:02 already has `testedVersion 2.34.0`, `patchRevision 3` (seen). History: install and restore tried on a test copy. Superseded on the owner's machine by the 2.35.2 update |
 | 2.34.0 | r2 | asar patch + electron-hook (RTL ES V1 prototype) | Codex (OpenAI Codex/ChatGPT agent, inferred from chat-history links) | 2026-11-21 | First panel, [archive/legacy/antigravity-rtl-es-v1](../../archive/legacy/antigravity-rtl-es-v1/) (`patchRevision = 2`). V1 era is 2026-11-20 to 21; date is the latest V1 file times. Superseded by r3 |
@@ -39,8 +40,7 @@ font swap by name and weight, extra `ignore` selectors), `hub-compat.mjs` and `c
 
 **Hook placement.** [hub-compat.mjs](../../app/harnesses/antigravity/hub-compat.mjs) finds the single top-level `createWindow` in
 `dist/utils.js` and inserts, right after the `getHubWebContents` binding, a `try` block that calls
-`require("./rtl-es/electron-hook.cjs")(hubContents, () => require("./languageServer").getLsPort())` (seen in the installed 2.35.2
-archive, variable name `hubContents`). The hook attaches before the first load and does not replace app navigation.
+`require("./rtl-es/electron-hook.cjs")(hubContents, () => require("./languageServer").getLsPort(), "", undefined, "http:", { harness: "antigravity" })` (protocol verified from `dist/constants.js` at patch time; variable name `hubContents` seen in the installed archive). The hook attaches before the first load and does not replace app navigation.
 
 **Runtime** ([electron-hook.cjs](../../app/inject/electron-hook.cjs)). On every `dom-ready` the hook checks the exact `127.0.0.1` origin,
 the current `getLsPort()` port and the `http:` or `https:` protocol verified in `dist/constants.js` when the patch was built. It calls
@@ -63,10 +63,12 @@ Each target gets `data-rtl-es-dir="rtl|ltr"` from `detect()` (rules in [README.m
 `font-family: var(--rtl-es-font) !important` to the markdown roots, the user bubble and the composer (only when `data-rtl-es-font` is set),
 and `font-size/line-height` from `--rtl-es-size` / `--rtl-es-leading`. No network access.
 
-**Responsive width.** `html[data-rtl-es-layout] { --max-conversation-width: var(--rtl-es-width) !important }` overrides the app's own
-variable, plus an override for the inline style the app writes, `[style*="max-width: max(30vw, var(--max-conversation-width"]`, to
-`max-width: min(100%, var(--rtl-es-width))`. `fit` = `100%`, `wide` = the chosen pixel width. Images, video, `pre` and `.md-table-scroll`
-are capped at `max-inline-size: 100%` with horizontal scroll.
+**Conversation width.** Managed natively inside Antigravity under `Settings → Appearance → Advanced Settings → Chat Layout → Conversation width`
+(`Narrow`, `Default`, `Wide`, `Fill`). Starting with r5, the panel hides the Chat width controls and shows a notice pointing to that path.
+`config.normalize(input, 'antigravity')` always forces `layout: 'original'` (both in the panel/server and at runtime via the `{ harness: "antigravity" }`
+option passed to `electron-hook.cjs`), `renderer.js` removes `--rtl-es-width` and `data-rtl-es-layout` when `layout === 'original'`, and
+[chat.css](../../app/inject/chat.css) contains no `--max-conversation-width` override. Images, video, `pre` and `.md-table-scroll` stay capped at
+`max-inline-size: 100%` with horizontal scroll so wide content cannot overflow whichever width Antigravity selects.
 
 **Anchors the inspector requires** (`inspectHub`):
 
@@ -82,6 +84,9 @@ The package check also requires `package.json` `name: "antigravity"`, `main: dis
 
 ## Legacy and history
 
+- **Removed in r5 (width override).** Prior to r5, `app/inject/chat.css` overrode `--max-conversation-width: var(--rtl-es-width) !important`
+  and `[style*="max-width: max(30vw, var(--max-conversation-width"]` with `max-width: min(100%, var(--rtl-es-width)) !important` (`fit` = `100%`,
+  `wide` = chosen pixel width). Antigravity added native `Narrow`, `Default`, `Wide`, and `Fill` options in `Settings → Appearance → Advanced Settings → Chat Layout → Conversation width`, so r5 removed the override and panel control to avoid conflicting with the app's own setting.
 - **Origin.** The V1 panel (2026-11-20 to 21, validated 2.33.0 and 2.34.0) is archived in
   [archive/legacy/antigravity-rtl-es-v1](../../archive/legacy/antigravity-rtl-es-v1/); analysis in
   [LEGACY-APPROACHES 3.1](../LEGACY-APPROACHES.md#31-antigravity-rtl-es-v1-the-base-of-the-current-panel). V1 used the same anchors
@@ -120,12 +125,12 @@ The package check also requires `package.json` `name: "antigravity"`, `main: dis
 
 ## Known limits and open items
 
-- **Not visually verified on 2.35.2** (no record in the history; 2026-11-27 checks were `status` and `check` only).
-- **Selectors are carried over from 2.34.0 and cannot be checked statically**: none of `--max-conversation-width`, `data-markdown-root`,
+- **Not visually verified on 2.43.1** (static `check`, unit tests, and temp-copy install/restore only; the live Antigravity install was left untouched).
+- **Selectors are carried over from 2.34.0 and cannot be checked statically**: none of `data-markdown-root`,
   `data-markdown-virtualized`, `conversation-view`, `user-message-content`, `agent-input-box`, `data-agent-composer-root`, `data-quotable`,
   `subagent-tab-conversation` appears in the 1 167 files of `app.asar` or in `resources\bin\language_server.exe` (seen 2026-11-27). The UI
   is served at runtime (inferred); checking needs a running Hub.
-- The origin guard hard-codes `https://127.0.0.1`; a port-less or `localhost` origin would silently disable styling (no error shown).
+- The origin guard accepts the verified `http://127.0.0.1` or `https://127.0.0.1` loopback protocol since r4; a port-less or `localhost` origin would silently disable styling (no error shown).
 - An app update removes the patch each time (auto-updater `app-update.yml` is present); the panel shows `ready` again.
 - The revision number was not bumped for later engine edits (renderer 8 391 B to 8 445 B on 2026-11-22). The installed copy equals the
   current sources (seen, SHA-256), so there is no drift here, unlike [deepseek.md](deepseek.md).

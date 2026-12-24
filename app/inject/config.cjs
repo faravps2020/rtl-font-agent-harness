@@ -23,13 +23,14 @@ function normalize(input = {}, harness = '') {
   };
   const customFont = typeof input.customFont === 'string' ? input.customFont.trim() : '';
   const nativeCodex = harness === 'codex';
+  const nativeWidth = harness === 'antigravity';
   return {
     direction: choice('direction', ['auto', 'rtl', 'ltr', 'original']),
     font: choice('font', ['original', 'custom', ...Object.keys(fonts)]),
     customFont: /^[\p{L}\p{N} _.-]{1,70}$/u.test(customFont) ? customFont : '',
     fontSize: nativeCodex ? number('fontSize', 11, 16) : number('fontSize', 12, 26),
     lineHeight: number('lineHeight', 1.35, 2.5, 100),
-    layout: choice('layout', ['original', 'wide', 'fit']),
+    layout: nativeWidth ? 'original' : choice('layout', ['original', 'wide', 'fit']),
     width: number('width', 680, 1800),
   };
 }

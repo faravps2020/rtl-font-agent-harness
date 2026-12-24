@@ -109,7 +109,9 @@
   "kind.diagnostics": "Detection only",
   "kind.builtin": "Built-in settings",
 
-  "harness.antigravity.desc": "Antigravity Desktop. Patches the chat Hub: RTL direction, your font and the chat width.",
+  "harness.antigravity.desc": "Antigravity Desktop. Patches the chat Hub for RTL direction and your font. Conversation width (including Fill) is built into Antigravity.",
+  "antigravity.widthTitle": "Conversation width is built into Antigravity",
+  "antigravity.widthNote": "Antigravity now includes **Narrow**, **Default**, **Wide** and **Fill** under `Settings → Appearance → Advanced Settings → Chat Layout → Conversation width`. This control was removed here and the patch leaves chat width untouched so it never conflicts with the app's own setting.",
   "harness.deepseek.desc": "DeepSeek Harness Desktop. Patches the chat view: direction, font and a fill-the-window width.",
   "harness.qwenwork.desc": "QwenWork Desktop. Patches chat, sessions, titles and the sidebar. Needs administrator rights (it lives in Program Files).",
   "harness.autoclaw.desc": "AutoClaw Desktop. Patches Tasks chat, titles, tables and the composer.",

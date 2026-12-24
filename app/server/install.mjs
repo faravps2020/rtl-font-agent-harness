@@ -43,7 +43,7 @@ export const harnesses = Object.freeze({
   antigravity: Object.freeze({
     id: 'antigravity', title: 'Antigravity', executable: 'Antigravity.exe', folder: 'antigravity',
     packageName: 'antigravity', main: 'dist/main.js', archiveFolder: 'dist/rtl-es',
-    version: /^2\.\d+\.\d+/, testedVersion: '2.40.0', patchRevision: 4,
+    version: /^2\.\d+\.\d+/, testedVersion: '2.43.1', patchRevision: 5,
     kind: 'patch', profile: 'Windows Desktop Hub', target: hubModule, inspect: inspectHub, patch: addHubHook,
   }),
   deepseek: Object.freeze({

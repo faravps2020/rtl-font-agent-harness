@@ -34,7 +34,7 @@ export function addHubHook({ source, indent, contents, point, protocol }) {
     '// RTL ES: watch the Hub view without replacing app navigation.',
     'try {',
     '    if (' + contents + ') {',
-    '        require("./rtl-es/electron-hook.cjs")(' + contents + ', () => require("./languageServer").getLsPort(), "", undefined, ' + JSON.stringify(protocol) + ');',
+    '        require("./rtl-es/electron-hook.cjs")(' + contents + ', () => require("./languageServer").getLsPort(), "", undefined, ' + JSON.stringify(protocol) + ', { harness: "antigravity" });',
     '    }',
     '} catch (error) {',
     '    console.warn("[RTL ES] Unable to initialize chat styling:", error.message);',

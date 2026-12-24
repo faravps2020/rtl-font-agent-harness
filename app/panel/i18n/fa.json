@@ -109,7 +109,9 @@
   "kind.diagnostics": "فقط تشخیص",
   "kind.builtin": "تنظیمات داخلی",
 
-  "harness.antigravity.desc": "Antigravity Desktop. هاب گفت‌وگو را پچ می‌کند: جهت راست‌به‌چپ، فونت و عرض چت.",
+  "harness.antigravity.desc": "Antigravity Desktop. هاب گفت‌وگو را برای جهت راست‌به‌چپ و فونت پچ می‌کند. تنظیم عرض گفت‌وگو (شامل Fill) حالا در خود Antigravity قرار دارد.",
+  "antigravity.widthTitle": "عرض گفت‌وگو در خود Antigravity تنظیم می‌شود",
+  "antigravity.widthNote": "در نسخهٔ جدید Antigravity گزینه‌های **Narrow**، **Default**، **Wide** و **Fill** در مسیر `Settings → Appearance → Advanced Settings → Chat Layout → Conversation width` اضافه شده است. برای جلوگیری از تداخل با تنظیمات خود برنامه، این بخش از پنل حذف شده و پچ هیچ تغییری روی عرض گفت‌وگو اعمال نمی‌کند.",
   "harness.deepseek.desc": "DeepSeek Harness Desktop. نمای چت را پچ می‌کند: جهت، فونت و عرض «پر کردن پنجره».",
   "harness.qwenwork.desc": "QwenWork Desktop. گفت‌وگو، نشست‌ها، عنوان‌ها و نوار کناری را پچ می‌کند. چون در Program Files است به دسترسی مدیر نیاز دارد.",
   "harness.autoclaw.desc": "AutoClaw Desktop. چت Tasks، عنوان‌ها، جدول‌ها و کادر تایپ را پچ می‌کند.",

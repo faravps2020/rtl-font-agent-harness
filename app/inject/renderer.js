@@ -53,7 +53,8 @@ function rtlEsApply(settings, fontFaces = [], deepSeekMarkdown = '', profile) {
 
   html.style.setProperty('--rtl-es-size', `${settings.fontSize}px`);
   html.style.setProperty('--rtl-es-leading', String(settings.lineHeight));
-  html.style.setProperty('--rtl-es-width', settings.layout === 'fit' ? '100%' : `${settings.width}px`);
+  if (settings.layout === 'original') html.style.removeProperty('--rtl-es-width');
+  else html.style.setProperty('--rtl-es-width', settings.layout === 'fit' ? '100%' : `${settings.width}px`);
   rootValue(layoutMarker, settings.layout === 'original' ? '' : settings.layout);
 
   const directionChanged = state.direction !== settings.direction;

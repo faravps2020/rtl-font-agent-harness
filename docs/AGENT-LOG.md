@@ -5,6 +5,12 @@ Attribution of work before 2026-11-27 is **inferred**: [PROJECT-CHAT-HISTORY.md]
 screenshots in ChatGPT/Codex library files (personal archive links removed from the public copy), so the earlier agent is recorded as "Codex (OpenAI Codex/ChatGPT agent, inferred)".
 The history does not say which agent produced which revision, so earlier revisions are attributed as a group.
 
+## 2026-12-24 · Gemini (Gemini Helium) · Remove Antigravity width control and point to built-in Fill setting
+- **Harness / revision:** antigravity r4 → r5 (2.43.1; conversation width handed back to Antigravity)
+- **Changed:** `app/inject/config.cjs`, `app/inject/chat.css`, `app/inject/electron-hook.cjs`, `app/inject/renderer.js`, `app/harnesses/antigravity/hub-compat.mjs`, `app/server/install.mjs`, `app/panel/index.html`, `app/panel/panel.css`, `app/panel/panel.js`, `app/panel/i18n/en.json`, `app/panel/i18n/fa.json`, `app/tools/antigravity-width.test.mjs`, `docs/harnesses/antigravity.md`, `docs/harnesses/README.md`, `README.md`, `README.fa.md`
+- **Verified:** All 7 unit tests (`antigravity-width.test.mjs`, `codex-compat.test.mjs`), JS syntax checks, `check --harness antigravity` (2.43.1), `verify-docs` (0 errors; only the 2 expected local-only font warnings), temp-copy r5 install/repeat/saveSettings/restore round-trip with SHA-256 verification, and HTTP panel smoke test (`/`, `/chat.css`, `/api/state?harness=antigravity`, `/i18n/*.json`) passed.
+- **Open / not verified:** Live Antigravity `2.43.1` install was not modified and the updated r5 patch/panel notice were not visually verified in the running app.
+
 ## 2026-12-22 - Codex (GPT-6.2 Sol) - Update the English and Persian project guides
 
 - **Changed** Added the Codex launch workflow, the Hermes r3 width fix and the Chrome workflows for Gemini and Kimi to both public READMEs.

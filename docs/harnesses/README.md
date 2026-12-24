@@ -16,7 +16,7 @@ owner's installed apps. Nothing was launched or modified.
 |---|---|---|---|---|---|
 | T3 Code (`t3code`) | `builtin` (the app's own Appearance settings) | none / 0.1.12 | 0.1.12 (Beta, `%LOCALAPPDATA%Programs	3code`) | state `builtin`, `check` passes; nothing is patched; not visually verified | [t3code.md](t3code.md) |
 | Hermes Agent (`hermes`) | DevTools snippet and local Desktop plugin | r2 / MSIX 2026.8388.516.0 | 1.0.5 (MSIX 2026.8388.516.0) | Snippet check passes for the installed build | [hermes.md](hermes.md) |
-| Antigravity (`antigravity`) | `patch` (asar) | r3 / 2.34.0 | 2.35.2, patch r3 | `installed`, backup verified, `check` passes | [antigravity.md](antigravity.md) |
+| Antigravity (`antigravity`) | `patch` (asar) | r5 / 2.43.1 | 2.43.1 (width now native in app) | `ready`, `check` passes, r5 removes width override | [antigravity.md](antigravity.md) |
 | DeepSeek Harness (`deepseek`) | `patch` (asar) | r5 / 0.3.0-rc.2 | 0.3.0-rc.2 | `ready`, `check` passes | [deepseek.md](deepseek.md) |
 | QwenWork (`qwenwork`) | `patch` (asar, needs admin) | r7 / 2.1.0 | 2.1.0 (build folder 2.1.0-26120204) | r6 installed, r7 available in the panel, `check` passes | [qwenwork.md](qwenwork.md) |
 | OpenCode Desktop (`opencode`) | `patch` (asar) | r1 / 2.4.5 | 2.4.5 (2026-12-07) | `ready`, `check` passes | [opencode.md](opencode.md) |

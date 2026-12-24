@@ -11,12 +11,12 @@ const assets = new Map();
 const attached = new WeakSet();
 const panelWorld = 1977;
 
-function readSettings(settingsFile) {
+function readSettings(settingsFile, harness = '') {
   try {
     const raw = JSON.parse(fs.readFileSync(settingsFile, 'utf8'));
-    return { settings: normalize(raw), privateFaces: Array.isArray(raw.privateFaces) ? raw.privateFaces : [] };
+    return { settings: normalize(raw, harness), privateFaces: Array.isArray(raw.privateFaces) ? raw.privateFaces : [] };
   } catch {
-    return { settings: defaults, privateFaces: [] };
+    return { settings: harness ? normalize({}, harness) : defaults, privateFaces: [] };
   }
 }
 
@@ -41,10 +41,11 @@ function trustedUrl(value, markdown, profile, loopbackProtocol) {
   return new URL(loopbackProtocol + '//127.0.0.1:' + value);
 }
 
-module.exports = function attachRtlEs(contents, getOrigin, markdown = '', profile, loopbackProtocol = 'https:') {
+module.exports = function attachRtlEs(contents, getOrigin, markdown = '', profile, loopbackProtocol = 'https:', options = {}) {
   if (attached.has(contents)) return;
   if (markdown && !/^[a-zA-Z_][\w-]{0,95}$/.test(markdown)) return;
   attached.add(contents);
+  const harness = typeof options?.harness === 'string' ? options.harness : '';
   const localData = process.env.LOCALAPPDATA || path.join(homedir(), 'AppData', 'Local');
   const settingsFile = profile && !profile.settingsInResources
     ? path.join(process.env.RTL_ES_STATE_DIR || path.join(localData, 'RTL Font Agent Harness'), 'qwenwork-settings.json')
@@ -68,7 +69,7 @@ module.exports = function attachRtlEs(contents, getOrigin, markdown = '', profil
       if (current.protocol !== expected.protocol || current.host !== expected.host || current.username || current.password ||
           (profile && (localPath ? !localPath.test(current.pathname) : normalizePath(current.pathname) !== normalizePath(expected.pathname)))) return;
 
-      const { settings, privateFaces } = readSettings(settingsFile);
+      const { settings, privateFaces } = readSettings(settingsFile, harness);
       const serialized = JSON.stringify(settings);
       const faces = getFontFaces(settings.font, privateFaces);
       const version = serialized + faces.map(face => face.file).join(',');

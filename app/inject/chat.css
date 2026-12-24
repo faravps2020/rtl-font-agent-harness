@@ -1,12 +1,5 @@
-/* Chat selectors mapped to the Antigravity Desktop Hub. */
-html[data-rtl-es-layout] {
-  --max-conversation-width: var(--rtl-es-width) !important;
-}
-
-html[data-rtl-es-layout] [style*="max-width: max(30vw, var(--max-conversation-width"] {
-  max-width: min(100%, var(--rtl-es-width)) !important;
-}
-
+/* Chat selectors mapped to the Antigravity Desktop Hub.
+   Conversation width (Narrow, Default, Wide, Fill) is managed natively in Antigravity. */
 :is([data-testid="conversation-view"], [data-testid="subagent-tab-conversation"], [data-testid="side-question-tab-conversation"]) {
   min-inline-size: 0;
 }

@@ -379,7 +379,7 @@ function values() {
     customFont: field('customFont').value.trim(),
     fontSize: Number(field('fontSize').value),
     lineHeight: Number(field('lineHeight').value),
-    layout: field('layout').value,
+    layout: harness === 'antigravity' ? 'original' : field('layout').value,
     width: Number(field('width').value),
   };
 }
@@ -387,13 +387,14 @@ function values() {
 function updatePreview() {
   const draft = values();
   const themeOnly = harness === 'codex' && !installation.displaySupported;
+  const nativeWidth = harness === 'antigravity';
   $('custom-row').hidden = draft.font !== 'custom';
   field('customFont').required = draft.font === 'custom';
-  $('width-row').hidden = themeOnly || draft.layout !== 'wide';
+  $('width-row').hidden = themeOnly || nativeWidth || draft.layout !== 'wide';
   $('size-value').value = draft.fontSize + ' px';
   $('height-value').value = draft.lineHeight.toFixed(2);
   $('width-value').value = draft.width + ' px';
-  const preview = themeOnly ? { ...draft, direction: 'auto', layout: 'original' } : draft;
+  const preview = themeOnly ? { ...draft, direction: 'auto', layout: 'original' } : nativeWidth ? { ...draft, layout: 'original' } : draft;
   rtlEsApply(preview);
 }
 
@@ -423,8 +424,10 @@ function controls() {
   form.closest('section').hidden = diagnostics;
   $('preview').hidden = diagnostics;
   $('fields').disabled = inactive || diagnostics;
+  const nativeWidth = harness === 'antigravity';
   $('direction-row').hidden = harness === 'codex' && !codexDisplay;
-  $('layout-row').hidden = harness === 'codex' && !codexDisplay;
+  $('layout-row').hidden = nativeWidth || (harness === 'codex' && !codexDisplay);
+  $('antigravity-width-note').hidden = !nativeWidth;
   $('process-actions').hidden = !verified || snippet || native || diagnostics || plugin;
   $('close-app').disabled = inactive || !matched;
   $('force-close').hidden = !forceAvailable || !matched;
